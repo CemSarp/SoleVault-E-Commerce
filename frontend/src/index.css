@@ -1,50 +1,50 @@
 /* ==========================================================================
-   SoleVault Sport-Lab Design System — Black Plum, Haze Lavender & Acid Citron
-   4px grid · Space Grotesk + DM Sans + JetBrains Mono · Athletic precision
+   SoleVault Sport-Lab Design System — Haze Lavender, Black Plum & Acid Citron
+   Light lavender canvas (#dcd2f4) · Black Plum ink (#2a1937) · Acid Citron (#dfff66)
    ========================================================================== */
 
 :root {
-  /* Deep Black Plum neutral ramp */
-  --bg-deep: #110a18;
-  --bg: #170e20;
-  --surface: #21142d;
-  --surface-raised: #2a1937;
-  --surface-hover: #362147;
+  /* Light Haze Lavender neutral ramp */
+  --bg-deep: #cdc0ec;
+  --bg: #dcd2f4;
+  --surface: #f5f2fc;
+  --surface-raised: #ffffff;
+  --surface-hover: #eae2fa;
 
-  /* Cool studio stone pedestal (pairs with mix-blend-mode: multiply) */
-  --pedestal: #f3f0fa;
+  /* Pure white studio pedestal (pairs with mix-blend-mode: multiply) */
+  --pedestal: #ffffff;
 
-  /* Haze Lavender hairlines & borders */
-  --border: rgba(220, 210, 244, 0.11);
-  --border-strong: rgba(220, 210, 244, 0.2);
-  --border-hover: rgba(220, 210, 244, 0.34);
+  /* Black Plum hairlines & borders */
+  --border: rgba(42, 25, 55, 0.12);
+  --border-strong: rgba(42, 25, 55, 0.22);
+  --border-hover: rgba(42, 25, 55, 0.38);
 
-  /* Text hierarchy anchored in Haze Lavender */
-  --text-primary: #f4f0fc;
-  --text-secondary: #dcd2f4;
-  --text-muted: #9c8eb4;
+  /* Text hierarchy anchored in Black Plum */
+  --text-primary: #2a1937;
+  --text-secondary: #4a355b;
+  --text-muted: #6c587f;
 
-  /* Aligned accents: Black Plum + Haze Lavender */
+  /* Aligned accents: Haze Lavender + Black Plum */
   --plum: #2a1937;
   --lavender: #dcd2f4;
-  --lavender-soft: rgba(220, 210, 244, 0.12);
-  --lavender-border: rgba(220, 210, 244, 0.28);
+  --lavender-soft: rgba(42, 25, 55, 0.06);
+  --lavender-border: rgba(42, 25, 55, 0.18);
 
   /* Standout athletic accent: Acid Citron */
   --accent: #dfff66;
-  --accent-hover: #ecff94;
-  --accent-ink: #dfff66;
-  --accent-on: #150d1d;
-  --accent-soft: rgba(223, 255, 102, 0.13);
-  --accent-border: rgba(223, 255, 102, 0.42);
+  --accent-hover: #d2f54e;
+  --accent-ink: #2a1937;
+  --accent-on: #2a1937;
+  --accent-soft: rgba(223, 255, 102, 0.55);
+  --accent-border: rgba(42, 25, 55, 0.24);
 
-  /* Semantic tones tuned for Black Plum */
-  --positive: #5ce09e;
-  --positive-soft: rgba(92, 224, 158, 0.14);
-  --warning: #f2be54;
-  --warning-soft: rgba(242, 190, 84, 0.14);
-  --negative: #ff6b81;
-  --negative-soft: rgba(255, 107, 129, 0.14);
+  /* Semantic tones tuned for light Haze Lavender canvas */
+  --positive: #16804b;
+  --positive-soft: rgba(22, 128, 75, 0.12);
+  --warning: #a86800;
+  --warning-soft: rgba(168, 104, 0, 0.12);
+  --negative: #c82848;
+  --negative-soft: rgba(200, 40, 72, 0.11);
 
   /* Sportier Typography */
   --font-display: "Space Grotesk", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -77,7 +77,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -220,19 +220,19 @@ h3,
 .sv-btn-danger,
 .manager-danger-btn {
   background: var(--negative-soft);
-  color: #f38b8b;
-  border-color: rgba(229, 83, 83, 0.32);
+  color: var(--negative);
+  border-color: rgba(200, 40, 72, 0.3);
 }
 
 .sv-btn-danger:hover:not(:disabled),
 .manager-danger-btn:hover:not(:disabled) {
-  background: rgba(229, 83, 83, 0.22);
-  border-color: rgba(229, 83, 83, 0.5);
+  background: rgba(200, 40, 72, 0.2);
+  border-color: rgba(200, 40, 72, 0.5);
 }
 
 .sv-btn-danger-ghost {
   background: transparent;
-  color: #f08a8a;
+  color: var(--negative);
   border-color: var(--border);
   min-height: 36px;
   padding: 0 12px;
@@ -241,7 +241,7 @@ h3,
 
 .sv-btn-danger-ghost:hover:not(:disabled) {
   background: var(--negative-soft);
-  border-color: rgba(229, 83, 83, 0.35);
+  border-color: rgba(200, 40, 72, 0.35);
 }
 
 button:active:not(:disabled) {
@@ -314,7 +314,7 @@ button:disabled {
   top: 0;
   z-index: 40;
   height: var(--nav-height);
-  background: rgba(23, 14, 32, 0.9);
+  background: rgba(220, 210, 244, 0.88);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
@@ -375,9 +375,9 @@ button:disabled {
 }
 
 .nav-link[aria-current="page"] {
-  color: var(--text-primary);
-  background: var(--surface-raised);
-  box-shadow: inset 0 1px 0 rgba(220, 210, 244, 0.14);
+  color: #f4f0fc;
+  background: var(--plum);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .nav-count {
@@ -386,8 +386,9 @@ button:disabled {
   font-variant-numeric: tabular-nums;
   padding: 1px 6px;
   border-radius: var(--r-xs);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  background: var(--accent);
+  color: var(--plum);
+  font-weight: 600;
 }
 
 .nav-cta {
@@ -692,8 +693,8 @@ button:disabled {
   left: 12px;
   padding: 4px 10px;
   border-radius: var(--r-xs);
-  background: rgba(22, 21, 19, 0.85);
-  color: var(--text-primary);
+  background: var(--plum);
+  color: #f4f0fc;
   font-size: 12px;
   font-weight: 500;
 }
@@ -940,7 +941,7 @@ button:disabled {
   border-radius: var(--r-sm);
   background: var(--negative-soft);
   border: 1px solid rgba(229, 83, 83, 0.3);
-  color: #f4a3a3;
+  color: var(--negative);
   font-size: 14px;
 }
 
@@ -950,7 +951,7 @@ button:disabled {
   border-radius: var(--r-sm);
   background: var(--positive-soft);
   border: 1px solid rgba(76, 195, 138, 0.3);
-  color: #8ee0b7;
+  color: var(--positive);
   font-size: 14px;
 }
 
@@ -1053,35 +1054,35 @@ button:disabled {
   height: 24px;
   padding: 0 8px;
   border-radius: var(--r-xs);
-  background: rgba(22, 21, 19, 0.88);
+  background: var(--plum);
   font-size: 12px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: #f4f0fc;
 }
 
 .sneaker-stock-tag.in .status-dot {
-  color: var(--positive);
+  color: #dfff66;
 }
 
 .sneaker-stock-tag.low .status-dot {
-  color: var(--warning);
+  color: #f2be54;
 }
 
 .sneaker-stock-tag.out {
-  color: var(--text-muted);
+  color: #dcd2f4;
 }
 
 .sneaker-stock-tag.out .status-dot {
-  color: var(--negative);
+  color: #ff6b81;
 }
 
 .wishlist-heart-btn {
   width: 32px;
   height: 32px;
   border-radius: var(--r-xs);
-  border: 1px solid rgba(22, 21, 19, 0.14);
-  background: rgba(22, 21, 19, 0.82);
-  color: var(--text-primary);
+  border: 1px solid rgba(42, 25, 55, 0.16);
+  background: var(--plum);
+  color: #f4f0fc;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1089,7 +1090,7 @@ button:disabled {
 }
 
 .wishlist-heart-btn:hover {
-  background: var(--bg-deep);
+  background: #3a234c;
 }
 
 .wishlist-heart-btn.is-active {
@@ -1420,9 +1421,10 @@ button:disabled {
 }
 
 .detail-size-btn.is-active {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--text-primary);
+  background: var(--accent);
+  border-color: var(--plum);
+  color: var(--plum);
+  font-weight: 700;
 }
 
 .detail-size-btn.is-out {
@@ -2004,7 +2006,7 @@ button:disabled {
 
 .order-status-badge.status-delivered {
   background: var(--positive-soft);
-  color: #8ee0b7;
+  color: var(--positive);
   border-color: rgba(76, 195, 138, 0.3);
 }
 
@@ -2017,14 +2019,14 @@ button:disabled {
 
 .order-status-badge.status-pending {
   background: var(--warning-soft);
-  color: #f0c26b;
+  color: var(--warning);
   border-color: rgba(229, 169, 60, 0.3);
 }
 
 .order-status-badge.status-cancelled,
 .order-status-badge.status-failed {
   background: var(--negative-soft);
-  color: #f38b8b;
+  color: var(--negative);
   border-color: rgba(229, 83, 83, 0.3);
 }
 
@@ -2099,12 +2101,12 @@ button:disabled {
   padding: 2px 8px;
   border-radius: var(--r-xs);
   background: var(--warning-soft);
-  color: #f0c26b;
+  color: var(--warning);
 }
 
 .order-return-tag.tone-approved {
   background: var(--positive-soft);
-  color: #8ee0b7;
+  color: var(--positive);
 }
 
 .order-item-right {
@@ -2244,8 +2246,9 @@ dialog.sv-dialog::backdrop {
 }
 
 .size-picker-option.is-selected {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--plum);
+  background: var(--accent);
+  color: var(--plum);
 }
 
 .size-picker-label {
@@ -2515,10 +2518,11 @@ dialog.sv-dialog::backdrop {
 }
 
 .sales-chart-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--plum);
+  border: 1px solid var(--plum);
   border-radius: var(--r-lg);
   padding: 20px;
+  color: #f4f0fc;
 }
 
 /* Tables (sticky header, tabular numerals, clean borders) */
@@ -2602,13 +2606,13 @@ dialog.sv-dialog::backdrop {
 
 .manager-action-btn.approve {
   border-color: rgba(76, 195, 138, 0.35);
-  color: #8ee0b7;
+  color: var(--positive);
 }
 
 .manager-action-btn.reject,
 .manager-action-btn.danger {
   border-color: rgba(229, 83, 83, 0.35);
-  color: #f38b8b;
+  color: var(--negative);
 }
 
 .manager-status-badge {
@@ -2628,7 +2632,7 @@ dialog.sv-dialog::backdrop {
 .sales-return-approved,
 .manager-status-delivered {
   background: var(--positive-soft);
-  color: #8ee0b7;
+  color: var(--positive);
 }
 
 .manager-review-pending,
@@ -2638,7 +2642,7 @@ dialog.sv-dialog::backdrop {
 .manager-status-processing,
 .manager-status-in_transit {
   background: var(--warning-soft);
-  color: #f0c26b;
+  color: var(--warning);
 }
 
 .manager-review-rejected,
@@ -2646,7 +2650,7 @@ dialog.sv-dialog::backdrop {
 .manager-status-cancelled,
 .manager-status-failed {
   background: var(--negative-soft);
-  color: #f38b8b;
+  color: var(--negative);
 }
 
 /* Editor Cards, Catalog Split, Images, Reviews, Modals */
@@ -3014,9 +3018,9 @@ dialog.sv-dialog::backdrop {
 }
 
 .checkout-stepper-item.is-current {
-  background: var(--surface-raised);
-  border-color: var(--accent-border);
-  color: var(--text-primary);
+  background: var(--plum);
+  border-color: var(--plum);
+  color: #f4f0fc;
 }
 
 .checkout-stepper-item.is-current .checkout-stepper-num {
@@ -3024,8 +3028,9 @@ dialog.sv-dialog::backdrop {
 }
 
 .checkout-stepper-item.is-complete {
-  border-color: var(--lavender-border);
-  color: var(--lavender);
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--plum);
 }
 
 .checkout-workspace {
@@ -3054,8 +3059,8 @@ dialog.sv-dialog::backdrop {
   width: 38px;
   height: 38px;
   border-radius: var(--r-sm);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
+  background: var(--plum);
+  border: 1px solid var(--plum);
   color: var(--accent);
   flex-shrink: 0;
 }
@@ -3073,15 +3078,15 @@ dialog.sv-dialog::backdrop {
   padding: 12px 14px;
   margin-bottom: 20px;
   border-radius: var(--r-sm);
-  background: var(--lavender-soft);
-  border: 1px solid var(--lavender-border);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
   font-size: 13px;
-  color: var(--lavender);
+  color: var(--text-primary);
 }
 
 .checkout-guest-banner a {
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--plum);
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -3104,7 +3109,7 @@ dialog.sv-dialog::backdrop {
 }
 
 .checkout-shipping-method svg {
-  color: var(--accent);
+  color: var(--plum);
   flex-shrink: 0;
 }
 
@@ -3128,11 +3133,11 @@ dialog.sv-dialog::backdrop {
 .checkout-free-badge {
   padding: 3px 8px;
   border-radius: var(--r-xs);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
+  background: var(--accent);
+  border: 1px solid rgba(42, 25, 55, 0.18);
+  color: var(--plum);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
 }
 
@@ -3234,7 +3239,7 @@ dialog.sv-dialog::backdrop {
 .checkout-sidebar-item-price {
   font-size: 13px;
   font-weight: 600;
-  color: var(--lavender);
+  color: var(--plum);
 }
 
 .checkout-sidebar-totals {
@@ -3262,7 +3267,7 @@ dialog.sv-dialog::backdrop {
 
 .checkout-sidebar-row-total strong {
   font-size: 20px;
-  color: var(--accent);
+  color: var(--plum);
 }
 
 .checkout-trust-row {
@@ -3276,7 +3281,7 @@ dialog.sv-dialog::backdrop {
 }
 
 .checkout-trust-row svg {
-  color: var(--accent);
+  color: var(--plum);
   flex-shrink: 0;
 }
 
@@ -3454,7 +3459,7 @@ dialog.sv-dialog::backdrop {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--text-primary);
+  color: #f4f0fc;
 }
 
 .card-3d-holder {
@@ -3538,8 +3543,8 @@ dialog.sv-dialog::backdrop {
 .card-3d-cvv-box {
   height: 38px;
   border-radius: var(--r-xs);
-  background: var(--bg-deep);
-  border: 1px solid var(--border-strong);
+  background: #140b1d;
+  border: 1px solid rgba(220, 210, 244, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3550,7 +3555,7 @@ dialog.sv-dialog::backdrop {
 .card-3d-cvv-label {
   font-size: 8px;
   letter-spacing: 0.12em;
-  color: var(--text-muted);
+  color: rgba(220, 210, 244, 0.7);
 }
 
 .card-3d-cvv-value {
