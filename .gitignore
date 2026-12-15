@@ -39,3 +39,5 @@ frontend/.vite/
 .ua/tmp/
 .ua/intermediate/
 
+
+.memsearch/
