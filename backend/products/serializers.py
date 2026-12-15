@@ -1,27 +1,6 @@
-from django.conf import settings
 from rest_framework import serializers
 from .models import Brand, Category, Sneaker, SneakerSize, SneakerImage, Wishlist, Review
-
-
-def build_media_url(request, file_field):
-    if not file_field:
-        return None
-    if isinstance(file_field, str):
-        if file_field.startswith(('http://', 'https://')):
-            return file_field
-        if request is None:
-            return file_field
-        media_url = settings.MEDIA_URL
-        if not media_url.endswith('/'):
-            media_url = f'{media_url}/'
-        return request.build_absolute_uri(f'{media_url}{file_field.lstrip("/")}')
-    name = getattr(file_field, 'name', '')
-    if isinstance(name, str) and name.startswith(('http://', 'https://')):
-        return name
-    url = file_field.url
-    if request is None:
-        return url
-    return request.build_absolute_uri(url)
+from .pricing import build_media_url, is_manager_user
 
 
 class BrandSerializer(serializers.ModelSerializer):
@@ -166,6 +145,14 @@ class SneakerListSerializer(serializers.ModelSerializer):
             'latest_approved_comment', 'created_at'
         ]
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if request is not None and not is_manager_user(user):
+            data.pop('cost_price', None)
+        return data
+
     def get_primary_image(self, obj):
         annotated_image = getattr(obj, 'primary_image', None)
         if annotated_image:
@@ -224,6 +211,14 @@ class SneakerDetailSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['id', 'view_count', 'popularity_score', 'created_at', 'updated_at']
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if request is not None and not is_manager_user(user):
+            data.pop('cost_price', None)
+        return data
+
 
 class ReviewSerializer(serializers.ModelSerializer):
     sneaker_name = serializers.CharField(source='sneaker.name', read_only=True)
@@ -246,7 +241,7 @@ class ReviewSerializer(serializers.ModelSerializer):
 class WishlistSerializer(serializers.ModelSerializer):
     sneaker = SneakerListSerializer(read_only=True)
     sneaker_id = serializers.PrimaryKeyRelatedField(
-        queryset=Sneaker.objects.all(), source='sneaker', write_only=True
+        queryset=Sneaker.objects.filter(is_active=True), source='sneaker', write_only=True
     )
 
     class Meta:

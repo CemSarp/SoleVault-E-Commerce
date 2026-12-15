@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { RefreshCw } from "lucide-react";
 import {
   CartesianGrid,
   Legend,
@@ -10,25 +11,15 @@ import {
   YAxis,
 } from "recharts";
 
-import { fetchJson } from "../../utils/http";
-
-function isoDateDaysAgo(daysAgo) {
-  const date = new Date();
-  date.setDate(date.getDate() - daysAgo);
-  return date.toISOString().slice(0, 10);
-}
-
-function fmtCurrency(value) {
-  const number = Number(value);
-  if (!Number.isFinite(number)) {
-    return "$0.00";
-  }
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(number);
-}
+import {
+  extractErrorMessage,
+  formatCurrency,
+  localIsoDateDaysAgo,
+} from "../../lib/format";
+import { httpRequest } from "../../lib/http";
 
 function fmtInteger(value) {
-  const number = Number(value || 0);
-  return new Intl.NumberFormat("en-US").format(number);
+  return new Intl.NumberFormat("en-US").format(Number(value || 0));
 }
 
 function mapChartRow(row) {
@@ -42,8 +33,8 @@ function mapChartRow(row) {
 }
 
 function RevenueProfitTab({ accessToken }) {
-  const [fromDate, setFromDate] = useState(() => isoDateDaysAgo(30));
-  const [toDate, setToDate] = useState(() => isoDateDaysAgo(0));
+  const [fromDate, setFromDate] = useState(() => localIsoDateDaysAgo(30));
+  const [toDate, setToDate] = useState(() => localIsoDateDaysAgo(0));
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -54,44 +45,60 @@ function RevenueProfitTab({ accessToken }) {
   );
   const totals = summary?.totals || {};
 
-  const loadSummary = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const params = new URLSearchParams();
-      if (fromDate) {
-        params.set("from", fromDate);
+  const loadSummary = useCallback(
+    async (signal) => {
+      if (fromDate && toDate && fromDate > toDate) {
+        setError("Start date must be on or before end date.");
+        return;
       }
-      if (toDate) {
-        params.set("to", toDate);
+      setLoading(true);
+      setError("");
+      try {
+        const params = new URLSearchParams();
+        if (fromDate) params.set("from", fromDate);
+        if (toDate) params.set("to", toDate);
+        const payload = await httpRequest(
+          `/api/orders/reports/sales-summary/?${params.toString()}`,
+          { token: accessToken, signal }
+        );
+        setSummary(payload);
+      } catch (err) {
+        if (err?.name !== "AbortError") {
+          setError(extractErrorMessage(err, "Could not load revenue report."));
+        }
+      } finally {
+        if (!signal?.aborted) {
+          setLoading(false);
+        }
       }
-      const payload = await fetchJson(`/api/orders/reports/sales-summary/?${params.toString()}`, {
-        token: accessToken,
-      });
-      setSummary(payload);
-    } catch (err) {
-      setError(err.message || "Could not load revenue report.");
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [accessToken, fromDate, toDate]
+  );
 
   useEffect(() => {
-    loadSummary();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [accessToken]);
+    const controller = new AbortController();
+    loadSummary(controller.signal);
+    return () => controller.abort();
+  }, [loadSummary]);
+
+  const netProfitNum = Number(totals.net_profit || 0);
 
   return (
-    <section className="manager-tab-panel">
+    <section className="console-section">
       <div className="manager-panel-heading">
         <div>
-          <h2>Revenue & Profit</h2>
+          <h2>Revenue &amp; profit</h2>
           <p className="manager-panel-note">
-            Review net revenue, approved refunds, product cost, and profit or loss.
+            Net revenue, approved refunds, wholesale cost, and profit for the selected period
           </p>
         </div>
-        <button type="button" className="manager-secondary-btn" onClick={loadSummary}>
-          Refresh
+        <button
+          type="button"
+          className="manager-secondary-btn"
+          onClick={() => loadSummary()}
+        >
+          <RefreshCw size={14} strokeWidth={1.5} aria-hidden="true" />
+          <span>Refresh</span>
         </button>
       </div>
 
@@ -104,48 +111,57 @@ function RevenueProfitTab({ accessToken }) {
       >
         <label>
           From
-          <input type="date" value={fromDate} onChange={(event) => setFromDate(event.target.value)} />
+          <input
+            type="date"
+            value={fromDate}
+            onChange={(event) => setFromDate(event.target.value)}
+          />
         </label>
         <label>
           To
-          <input type="date" value={toDate} onChange={(event) => setToDate(event.target.value)} />
+          <input
+            type="date"
+            value={toDate}
+            onChange={(event) => setToDate(event.target.value)}
+          />
         </label>
         <button type="submit" className="manager-primary-btn">
-          Apply
+          Apply range
         </button>
       </form>
 
-      {error ? <p className="manager-error">{error}</p> : null}
+      {error ? <p className="manager-error" role="alert">{error}</p> : null}
+
       {loading ? (
-        <p className="manager-status">Loading revenue report...</p>
+        <p className="manager-status">Loading revenue report</p>
       ) : (
         <>
           <div className="sales-kpi-grid">
             <article className="sales-kpi-card">
               <span>Revenue</span>
-              <strong>{fmtCurrency(totals.revenue)}</strong>
+              <strong className="mono-value">{formatCurrency(totals.revenue, "$0.00")}</strong>
             </article>
             <article className="sales-kpi-card">
               <span>Refunds</span>
-              <strong>{fmtCurrency(totals.refunds)}</strong>
+              <strong className="mono-value">{formatCurrency(totals.refunds, "$0.00")}</strong>
             </article>
             <article className="sales-kpi-card">
-              <span>Cost</span>
-              <strong>{fmtCurrency(totals.cost)}</strong>
+              <span>Wholesale cost</span>
+              <strong className="mono-value">{formatCurrency(totals.cost, "$0.00")}</strong>
             </article>
-            <article className="sales-kpi-card">
-              <span>Net Profit/Loss</span>
-              <strong className={Number(totals.net_profit || 0) < 0 ? "sales-loss-text" : ""}>
-                {fmtCurrency(totals.net_profit)}
+            <article className="sales-kpi-card sales-kpi-highlight">
+              <span>Net profit</span>
+              <strong className={`mono-value${netProfitNum < 0 ? " sales-loss-text" : ""}`}>
+                {formatCurrency(totals.net_profit, "$0.00")}
               </strong>
             </article>
             <article className="sales-kpi-card">
               <span>Orders</span>
-              <strong>{fmtInteger(totals.orders_count)}</strong>
+              <strong className="mono-value">{fmtInteger(totals.orders_count)}</strong>
             </article>
             <article className="sales-kpi-card">
-              <span>Units Sold</span>
-              <strong>{fmtInteger(totals.units_sold)}</strong>
+              <span>Units sold</span>
+              <strong className="mono-value">{fmtInteger(totals.units_sold)}</strong>
             </article>
           </div>
 
@@ -154,42 +170,61 @@ function RevenueProfitTab({ accessToken }) {
               <p className="manager-empty">No revenue or refund activity in this date range.</p>
             ) : (
               <ResponsiveContainer width="100%" height={340}>
-                <LineChart data={chartData} margin={{ top: 12, right: 18, bottom: 4, left: 0 }}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.12)" vertical={false} />
-                  <XAxis dataKey="date" stroke="#a9a9a9" tick={{ fontSize: 12 }} />
-                  <YAxis stroke="#a9a9a9" tick={{ fontSize: 12 }} />
+                <LineChart data={chartData} margin={{ top: 16, right: 20, bottom: 4, left: 8 }}>
+                  <CartesianGrid stroke="rgba(239, 233, 222, 0.08)" vertical={false} />
+                  <XAxis
+                    dataKey="date"
+                    stroke="#8a847a"
+                    tick={{ fontSize: 12, fontFamily: "IBM Plex Mono, monospace", fill: "#8a847a" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    stroke="#8a847a"
+                    tickFormatter={(v) => `$${Number(v).toLocaleString()}`}
+                    tick={{ fontSize: 12, fontFamily: "IBM Plex Mono, monospace", fill: "#8a847a" }}
+                    axisLine={false}
+                    tickLine={false}
+                    width={72}
+                  />
                   <Tooltip
-                    formatter={(value, name) => [fmtCurrency(value), name]}
+                    formatter={(value, name) => [formatCurrency(value), name]}
                     contentStyle={{
-                      background: "#161616",
-                      border: "1px solid rgba(255,255,255,0.18)",
-                      borderRadius: 8,
+                      background: "#1c1a18",
+                      border: "1px solid rgba(239, 233, 222, 0.12)",
+                      borderRadius: 10,
+                      color: "#efe9de",
+                      fontSize: 13,
                     }}
                   />
-                  <Legend />
+                  <Legend wrapperStyle={{ fontSize: 13, color: "#aaa398" }} />
+                  <Line
+                    type="monotone"
+                    dataKey="profitValue"
+                    name="Net profit"
+                    stroke="#e05a2b"
+                    strokeWidth={2.5}
+                    dot={false}
+                    activeDot={{ r: 5, fill: "#e05a2b" }}
+                  />
                   <Line
                     type="monotone"
                     dataKey="revenueValue"
                     name="Revenue"
-                    stroke="#a6d8ff"
-                    strokeWidth={3}
-                    dot={{ r: 3 }}
+                    stroke="#efe9de"
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={{ r: 4, fill: "#efe9de" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="refundValue"
                     name="Refunds"
-                    stroke="#ffadad"
-                    strokeWidth={3}
-                    dot={{ r: 3 }}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="profitValue"
-                    name="Net Profit/Loss"
-                    stroke="#ebff97"
-                    strokeWidth={3}
-                    dot={{ r: 3 }}
+                    stroke="#8a847a"
+                    strokeWidth={1.75}
+                    strokeDasharray="4 4"
+                    dot={false}
+                    activeDot={{ r: 4, fill: "#8a847a" }}
                   />
                 </LineChart>
               </ResponsiveContainer>

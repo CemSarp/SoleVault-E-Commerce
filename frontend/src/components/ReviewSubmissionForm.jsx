@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { Star } from "lucide-react";
 
-import { fetchJson } from "../utils/http";
+import { extractErrorMessage } from "../lib/format";
+import { httpRequest } from "../lib/http";
 
 function ReviewSubmissionForm({ sneakerId, accessToken, onSubmitted }) {
   const [rating, setRating] = useState(0);
@@ -13,14 +15,14 @@ function ReviewSubmissionForm({ sneakerId, accessToken, onSubmitted }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (rating < 1 || rating > 5) {
-      setError("Please choose a star rating between 1 and 5.");
+      setError("Choose a rating between 1 and 5 stars.");
       return;
     }
     setLoading(true);
     setError("");
     const trimmedComment = comment.trim();
     try {
-      await fetchJson(`/api/products/sneakers/${sneakerId}/reviews/create/`, {
+      await httpRequest(`/api/products/sneakers/${sneakerId}/reviews/create/`, {
         method: "POST",
         token: accessToken,
         body: {
@@ -32,12 +34,9 @@ function ReviewSubmissionForm({ sneakerId, accessToken, onSubmitted }) {
       setRating(0);
       setComment("");
       setSuccessAt(Date.now());
-      setError("");
-      if (typeof onSubmitted === "function") {
-        onSubmitted();
-      }
+      onSubmitted?.();
     } catch (err) {
-      setError(err.message || "Could not submit your review.");
+      setError(extractErrorMessage(err, "Could not submit your review."));
     } finally {
       setLoading(false);
     }
@@ -46,42 +45,60 @@ function ReviewSubmissionForm({ sneakerId, accessToken, onSubmitted }) {
   return (
     <form className="review-form" onSubmit={handleSubmit}>
       {successAt ? (
-        <p className="review-success" key={successAt}>
+        <p className="review-success" role="status" key={successAt}>
           {lastSubmissionHadComment
-            ? "Thanks for your comment. It is now pending product-manager approval."
-            : "Thanks. Your rating has been added."}
+            ? "Your review has been submitted and is awaiting moderation."
+            : "Your rating has been saved."}
         </p>
       ) : null}
-      <label className="review-form-label">Your Rating</label>
-      <div className="review-stars-picker">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <button
-            key={star}
-            type="button"
-            className={`review-star-btn ${rating >= star ? "active" : ""}`}
-            onClick={() => setRating(star)}
-            aria-label={`Rate ${star} star${star > 1 ? "s" : ""}`}
-          >
-            ★
-          </button>
-        ))}
+
+      <div className="form-group">
+        <span className="review-form-label">Rating</span>
+        <div className="review-stars-picker" role="radiogroup" aria-label="Star rating">
+          {[1, 2, 3, 4, 5].map((star) => {
+            const active = rating >= star;
+            return (
+              <button
+                key={star}
+                type="button"
+                className={`review-star-btn${active ? " is-active" : ""}`}
+                onClick={() => setRating(star)}
+                aria-label={`Rate ${star} star${star > 1 ? "s" : ""}`}
+                aria-pressed={rating === star}
+              >
+                <Star
+                  size={18}
+                  strokeWidth={1.5}
+                  fill={active ? "currentColor" : "none"}
+                  aria-hidden="true"
+                />
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <label htmlFor="review-comment" className="review-form-label">
-        Comment
-      </label>
-      <textarea
-        id="review-comment"
-        value={comment}
-        onChange={(event) => setComment(event.target.value)}
-        placeholder="Optional: share a comment for product-manager approval..."
-        rows={4}
-      />
+      <div className="form-group">
+        <label htmlFor="review-comment" className="review-form-label">
+          Comment (optional)
+        </label>
+        <textarea
+          id="review-comment"
+          value={comment}
+          onChange={(event) => setComment(event.target.value)}
+          placeholder="Share sizing, comfort, or build notes"
+          rows={4}
+        />
+      </div>
 
-      {error ? <p className="review-error">{error}</p> : null}
+      {error ? <p className="review-error" role="alert">{error}</p> : null}
 
-      <button type="submit" className="review-submit-btn" disabled={loading}>
-        {loading ? "Submitting..." : comment.trim() ? "Submit Rating and Comment" : "Submit Rating"}
+      <button type="submit" className="sv-btn-primary" disabled={loading}>
+        {loading
+          ? "Submitting..."
+          : comment.trim()
+            ? "Submit review"
+            : "Submit rating"}
       </button>
     </form>
   );

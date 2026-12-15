@@ -1,43 +1,19 @@
-// ============================================================
-// src/pages/SignupPage.jsx — Signup / Registration Form Page
-// ============================================================
-// This component renders the account creation form.
-//
-// When the user clicks "Create Account", here is the full data flow:
-//   1. React reads all form fields from state
-//   2. We validate client-side: do passwords match? (quick check before API call)
-//   3. We send POST /api/auth/register/ with the user's details
-//   4. Django's UserRegistrationSerializer validates the data:
-//      - Is the email already taken? (unique constraint in DB)
-//      - Does the password meet Django's password validators?
-//   5. If valid, Django creates the User row in the database,
-//      hashes the password (never stores plain text), and returns tokens
-//   6. We store the tokens + user in localStorage (same as LoginPage)
-//   7. navigate("/") redirects to HomePage — the user is now logged in
-//
-// This is an "auto-login after signup" flow: no need to sign in again.
-// ============================================================
-
 import { useState } from "react";
-import { useNavigate, Link, useLocation } from "react-router-dom";
-import api from "../api";
-import { syncPendingCartItem } from "../utils/cart";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+
+import { useAuth } from "../lib/auth";
+import { extractErrorMessage } from "../lib/format";
+import { httpRequest } from "../lib/http";
 
 function SignupPage() {
-  // ── State Variables ────────────────────────────────────────
-  // Each form field gets its own state variable.
-  // This is called a "controlled component" pattern in React:
-  // the component's state is the single source of truth for the form values.
-
-  const [firstName, setFirstName]   = useState("");
-  const [lastName, setLastName]     = useState("");
-  const [username, setUsername]     = useState("");
-  const [email, setEmail]           = useState("");
-  const [password, setPassword]     = useState("");
-  const [password2, setPassword2]   = useState(""); // confirmation field
-
-  // Error can be a string (general error) or null (no error)
-  const [error, setError]     = useState("");
+  const { saveSession } = useAuth();
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [password2, setPassword2] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -45,194 +21,160 @@ function SignupPage() {
   const authMessage = location.state?.message || "";
   const redirectTo = location.state?.redirectTo || "/home";
 
-  // ── handleSubmit ───────────────────────────────────────────
-  // Called when the user submits the registration form.
-  const handleSubmit = async (e) => {
-    e.preventDefault(); // prevent browser default form-reload behaviour
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setError("");
 
-    // ── Client-side validation ─────────────────────────────
-    // Check passwords match before even sending to the server.
-    // This saves a network round-trip and gives instant feedback.
     if (password !== password2) {
       setError("Passwords do not match.");
-      return; // stop here — don't send the request
+      return;
     }
 
     setLoading(true);
-
     try {
-      // POST /api/auth/register/ — Django's register view expects:
-      // { email, username, first_name, last_name, password }
-      // The backend's UserRegistrationSerializer validates these fields.
-      const response = await api.post("/api/auth/register/", {
-        email,
-        username,
-        first_name: firstName,  // Django uses snake_case field names
-        last_name: lastName,
-        password,
+      const data = await httpRequest("/api/auth/register/", {
+        method: "POST",
+        skipAuth: true,
+        body: {
+          email: email.trim(),
+          username: username.trim(),
+          first_name: firstName.trim(),
+          last_name: lastName.trim(),
+          password,
+        },
       });
 
-      // Django returns: { user: {...}, access: "...", refresh: "..." }
-      const { user, access, refresh } = response.data;
+      saveSession({
+        access: data.access,
+        refresh: data.refresh,
+        user: data.user,
+      });
 
-      if (redirectTo === "/cart") {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("refresh_token");
-        localStorage.removeItem("user");
-        localStorage.removeItem("user_role");
-        window.dispatchEvent(new Event("auth-changed"));
-        navigate("/login", {
-          replace: true,
-          state: {
-            redirectTo: "/cart",
-            message: "Account created. Please log in to complete your purchase.",
-          },
-        });
-        return;
-      }
-
-      // Store tokens so the user stays logged in across page refreshes
-      localStorage.setItem("access_token", access);
-      localStorage.setItem("refresh_token", refresh);
-      localStorage.setItem("user", JSON.stringify(user));
-      localStorage.setItem("user_role", user?.role || "");
-
-      // Notify App.jsx that the auth token changed so it loads this user's cart.
-      window.dispatchEvent(new Event("auth-changed"));
-
-      const addedPendingItem = await syncPendingCartItem();
-
-      // Auto-login: redirect straight to the home page
-      navigate(addedPendingItem ? "/cart" : redirectTo, { replace: true });
+      navigate(redirectTo, { replace: true });
     } catch (err) {
-      // Django's DRF returns field-level errors as an object, e.g.:
-      // { "email": ["user with this email already exists."] }
-      // We grab the first error message we find to display.
-      const data = err.response?.data;
-      if (data && typeof data === "object") {
-        // Get the first field's first error message
-        const firstField = Object.keys(data)[0];
-        const firstMsg   = Array.isArray(data[firstField])
-          ? data[firstField][0]
-          : data[firstField];
-        setError(`${firstField}: ${firstMsg}`);
-      } else {
-        setError("Registration failed. Please try again.");
-      }
+      setError(extractErrorMessage(err, "Registration failed. Please check your details."));
     } finally {
       setLoading(false);
     }
   };
 
-  // ── Render ─────────────────────────────────────────────────
   return (
     <div className="auth-page">
       <div className="auth-card">
-
-        <Link to="/" className="auth-logo">
-          SOLE<span>VAULT</span>
+        <Link to="/home" className="auth-logo">
+          <span className="nav-brand-mark" aria-hidden="true" />
+          <span>SoleVault</span>
         </Link>
 
         <h1 className="auth-title">Create account</h1>
-        <p className="auth-subtitle">Join SoleVault today</p>
+        <p className="auth-subtitle">Save wishlists, track deliveries, and manage orders</p>
 
-        {authMessage && <div className="auth-notice">{authMessage}</div>}
+        {authMessage ? <div className="auth-notice">{authMessage}</div> : null}
 
         <form onSubmit={handleSubmit} className="auth-form">
-
-          {/* First and last name — side by side using a CSS grid row */}
           <div className="form-row">
             <div className="form-group">
-              <label htmlFor="firstName">First Name</label>
+              <label htmlFor="firstName">First name</label>
               <input
                 id="firstName"
+                name="first_name"
                 type="text"
-                placeholder="John"
+                placeholder="Alex"
                 value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
+                onChange={(event) => setFirstName(event.target.value)}
                 required
+                autoComplete="given-name"
               />
             </div>
             <div className="form-group">
-              <label htmlFor="lastName">Last Name</label>
+              <label htmlFor="lastName">Last name</label>
               <input
                 id="lastName"
+                name="last_name"
                 type="text"
-                placeholder="Doe"
+                placeholder="Rivera"
                 value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
+                onChange={(event) => setLastName(event.target.value)}
                 required
+                autoComplete="family-name"
               />
             </div>
           </div>
 
-          {/* Username — stored in the DB but email is used to log in */}
           <div className="form-group">
             <label htmlFor="username">Username</label>
             <input
               id="username"
+              name="username"
               type="text"
-              placeholder="johndoe"
+              placeholder="alexrivera"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(event) => setUsername(event.target.value)}
               required
               autoComplete="username"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck="false"
             />
           </div>
 
-          {/* Email — this is the login identifier in our system */}
           <div className="form-group">
             <label htmlFor="email">Email</label>
             <input
               id="email"
+              name="email"
               type="email"
-              placeholder="you@example.com"
+              placeholder="name@domain.com"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
               required
               autoComplete="email"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck="false"
             />
           </div>
 
-          {/* Password fields */}
           <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
               id="password"
+              name="password"
               type="password"
-              placeholder="••••••••"
+              placeholder="At least 8 characters"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(event) => setPassword(event.target.value)}
               required
+              minLength={8}
               autoComplete="new-password"
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="password2">Confirm Password</label>
+            <label htmlFor="password2">Confirm password</label>
             <input
               id="password2"
+              name="password2"
               type="password"
-              placeholder="••••••••"
+              placeholder="Re-enter password"
               value={password2}
-              onChange={(e) => setPassword2(e.target.value)}
+              onChange={(event) => setPassword2(event.target.value)}
               required
+              minLength={8}
               autoComplete="new-password"
             />
           </div>
 
-          {/* Show error message if one exists */}
-          {error && <div className="auth-error">{error}</div>}
+          {error ? <div className="auth-error" role="alert">{error}</div> : null}
 
-          <button type="submit" className="auth-btn" disabled={loading}>
-            {loading ? "Creating account..." : "Create Account"}
+          <button type="submit" className="sv-btn-primary auth-submit-btn" disabled={loading}>
+            {loading ? "Creating account..." : "Create account"}
           </button>
         </form>
 
         <p className="auth-switch">
           Already have an account?{" "}
-          <Link to="/login" state={location.state}>Log in</Link>
+          <Link to="/login" state={location.state}>Sign in</Link>
         </p>
       </div>
     </div>

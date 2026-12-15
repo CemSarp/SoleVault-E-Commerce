@@ -1,16 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowDown, Search, SlidersHorizontal, X } from "lucide-react";
 
-import api from "../api";
 import Navbar from "../components/Navbar";
-import SneakerCard from "../components/SneakerCard";
 import ShoeSlider from "../components/ShoeSlider";
 import SizePickerDialog from "../components/SizePickerDialog";
-import { mapSneakerFromApi, normalizePaginatedList } from "../utils/sneakers";
+import SneakerCard from "../components/SneakerCard";
+import { useAuth } from "../lib/auth";
+import { extractErrorMessage, normalizeList, normalizePage } from "../lib/format";
+import { httpRequest } from "../lib/http";
+import { mapSneakerFromApi } from "../utils/sneakers";
 import { addToWishlist, fetchWishlistIds, removeFromWishlist } from "../utils/wishlist";
 
 const DEFAULT_ORDERING = "-popularity_score";
-const PAGE_SIZE = 20;
+const DEFAULT_PAGE_SIZE = 20;
 
 function parsePage(value) {
   const parsed = Number.parseInt(value ?? "1", 10);
@@ -47,18 +50,12 @@ function buildParamsFromFilters(filters) {
   const minPrice = filters.minPrice.trim();
   const maxPrice = filters.maxPrice.trim();
 
-  if (search) {
-    params.set("search", search);
-  }
+  if (search) params.set("search", search);
   if (filters.ordering && filters.ordering !== DEFAULT_ORDERING) {
     params.set("ordering", filters.ordering);
   }
-  if (minPrice) {
-    params.set("min_price", minPrice);
-  }
-  if (maxPrice) {
-    params.set("max_price", maxPrice);
-  }
+  if (minPrice) params.set("min_price", minPrice);
+  if (maxPrice) params.set("max_price", maxPrice);
 
   [...new Set(filters.brands)].forEach((brand) => params.append("brand", brand));
   [...new Set(filters.categories)].forEach((category) => params.append("category", category));
@@ -68,7 +65,9 @@ function buildParamsFromFilters(filters) {
 }
 
 function HomePage({ onAddToCart, cartCount }) {
-  const [user, setUser] = useState(null);
+  const { user, token, isAuthenticated, isCustomer } = useAuth();
+  const canShop = !isAuthenticated || isCustomer;
+
   const [brands, setBrands] = useState([]);
   const [categories, setCategories] = useState([]);
   const [sizeOptions, setSizeOptions] = useState([]);
@@ -83,177 +82,140 @@ function HomePage({ onAddToCart, cartCount }) {
   const [addingSneakerId, setAddingSneakerId] = useState(null);
   const [sizePickerSneaker, setSizePickerSneaker] = useState(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [wishlistedIds, setWishlistedIds] = useState(new Set());
+  const [wishlistedIds, setWishlistedIds] = useState(() => new Set());
 
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const paramsKey = searchParams.toString();
   const appliedFilters = useMemo(
     () => getFiltersFromParams(searchParams),
-    [paramsKey, searchParams]
+    [searchParams]
   );
 
   const [draftFilters, setDraftFilters] = useState(() => appliedFilters);
-
   const currentPage = parsePage(searchParams.get("page"));
-  const totalPages = Math.max(1, Math.ceil(productCount / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(productCount / DEFAULT_PAGE_SIZE));
 
   const hasPendingFilterChanges = useMemo(
     () => serializeFilters(draftFilters) !== serializeFilters(appliedFilters),
     [draftFilters, appliedFilters]
   );
 
+  const activeFilterCount = useMemo(() => {
+    let count = 0;
+    if (appliedFilters.minPrice) count += 1;
+    if (appliedFilters.maxPrice) count += 1;
+    if (appliedFilters.ordering !== DEFAULT_ORDERING) count += 1;
+    count += appliedFilters.brands.length;
+    count += appliedFilters.categories.length;
+    count += appliedFilters.sizes.length;
+    return count;
+  }, [appliedFilters]);
+
   useEffect(() => {
     setDraftFilters(appliedFilters);
   }, [appliedFilters]);
 
   useEffect(() => {
-    const token = localStorage.getItem("access_token");
-    if (!token) {
-      setUser(null);
-      localStorage.removeItem("user");
-      localStorage.removeItem("user_role");
-      return undefined;
-    }
-
-    let cancelled = false;
-    const cached = localStorage.getItem("user");
-    if (cached) {
-      try {
-        setUser(JSON.parse(cached));
-      } catch {
-        localStorage.removeItem("user");
-      }
-    }
-
-    api
-      .get("/api/auth/me/")
-      .then((response) => {
-        if (cancelled) {
-          return;
-        }
-        setUser(response.data);
-        localStorage.setItem("user", JSON.stringify(response.data));
-        localStorage.setItem("user_role", response.data?.role || "");
-      })
-      .catch(() => {
-        if (cancelled) {
-          return;
-        }
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("refresh_token");
-        localStorage.removeItem("user");
-        localStorage.removeItem("user_role");
-        setUser(null);
-        window.dispatchEvent(new Event("auth-changed"));
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-
+    const controller = new AbortController();
     Promise.all([
-      api.get("/api/products/brands/"),
-      api.get("/api/products/categories/"),
-      api.get("/api/products/sizes/options/"),
+      httpRequest("/api/products/brands/", { skipAuth: true, signal: controller.signal }),
+      httpRequest("/api/products/categories/", { skipAuth: true, signal: controller.signal }),
+      httpRequest("/api/products/sizes/options/", { skipAuth: true, signal: controller.signal }),
     ])
-      .then(([brandsResponse, categoriesResponse, sizesResponse]) => {
-        if (cancelled) {
-          return;
-        }
-        setBrands(normalizePaginatedList(brandsResponse.data));
-        setCategories(normalizePaginatedList(categoriesResponse.data));
-        setSizeOptions(normalizePaginatedList(sizesResponse.data));
+      .then(([brandsData, categoriesData, sizesData]) => {
+        setBrands(normalizeList(brandsData));
+        setCategories(normalizeList(categoriesData));
+        setSizeOptions(normalizeList(sizesData));
       })
-      .catch(() => {
-        if (!cancelled) {
-          setProductsError("Could not load search filters.");
+      .catch((error) => {
+        if (error?.name !== "AbortError") {
+          setProductsError("Could not load catalog filters.");
         }
       });
 
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
-
-    const loadFeaturedSneakers = async () => {
+    const controller = new AbortController();
+    const loadFeatured = async () => {
       try {
-        const featuredResponse = await api.get(
-          "/api/products/sneakers/?featured=true&ordering=-popularity_score"
+        const featuredData = await httpRequest(
+          "/api/products/sneakers/?featured=true&ordering=-popularity_score",
+          { skipAuth: true, signal: controller.signal }
         );
-        let featuredItems = normalizePaginatedList(featuredResponse.data);
-
+        let featuredItems = normalizeList(featuredData);
         if (!featuredItems.length) {
-          const fallbackResponse = await api.get(
-            "/api/products/sneakers/?ordering=-popularity_score"
+          const fallback = await httpRequest(
+            "/api/products/sneakers/?ordering=-popularity_score",
+            { skipAuth: true, signal: controller.signal }
           );
-          featuredItems = normalizePaginatedList(fallbackResponse.data);
+          featuredItems = normalizeList(fallback);
         }
-
-        if (!cancelled) {
-          setFeaturedSneakers(featuredItems.slice(0, 6).map(mapSneakerFromApi));
-        }
-      } catch {
-        if (!cancelled) {
+        setFeaturedSneakers(featuredItems.slice(0, 6).map(mapSneakerFromApi));
+      } catch (error) {
+        if (error?.name !== "AbortError") {
           setFeaturedSneakers([]);
         }
       }
     };
-
-    loadFeaturedSneakers();
-
-    return () => {
-      cancelled = true;
-    };
+    loadFeatured();
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
     setLoadingProducts(true);
     setProductsError("");
 
     const query = searchParams.toString();
     const endpoint = query ? `/api/products/sneakers/?${query}` : "/api/products/sneakers/";
 
-    api
-      .get(endpoint)
-      .then((response) => {
-        if (cancelled) {
-          return;
-        }
-        const payload = response.data;
-        setProducts(payload?.results ?? []);
-        setProductCount(payload?.count ?? 0);
-        setHasNextPage(Boolean(payload?.next));
-        setHasPrevPage(Boolean(payload?.previous));
+    httpRequest(endpoint, { skipAuth: true, signal: controller.signal })
+      .then((payload) => {
+        const page = normalizePage(payload, DEFAULT_PAGE_SIZE);
+        setProducts(page.results);
+        setProductCount(page.count);
+        setHasNextPage(Boolean(page.next));
+        setHasPrevPage(Boolean(page.previous));
       })
-      .catch(() => {
-        if (!cancelled) {
-          setProducts([]);
-          setProductCount(0);
-          setHasNextPage(false);
-          setHasPrevPage(false);
-          setProductsError("Could not load sneakers for the selected filters.");
-        }
+      .catch((error) => {
+        if (error?.name === "AbortError") return;
+        setProducts([]);
+        setProductCount(0);
+        setHasNextPage(false);
+        setHasPrevPage(false);
+        setProductsError(
+          extractErrorMessage(error, "Could not load sneakers for the selected filters.")
+        );
       })
       .finally(() => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setLoadingProducts(false);
         }
       });
 
+    return () => controller.abort();
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (!token || !isCustomer) {
+      setWishlistedIds(new Set());
+      return undefined;
+    }
+    let cancelled = false;
+    fetchWishlistIds(token)
+      .then((ids) => {
+        if (!cancelled) setWishlistedIds(ids);
+      })
+      .catch(() => {
+        if (!cancelled) setWishlistedIds(new Set());
+      });
     return () => {
       cancelled = true;
     };
-  }, [searchParams]);
+  }, [token, isCustomer]);
 
   const toggleDraftMultiValue = (key, value) => {
     setDraftFilters((prev) => {
@@ -271,7 +233,7 @@ function HomePage({ onAddToCart, cartCount }) {
   };
 
   const handleResetFilters = () => {
-    const resetFilters = {
+    const reset = {
       search: "",
       ordering: DEFAULT_ORDERING,
       minPrice: "",
@@ -280,7 +242,7 @@ function HomePage({ onAddToCart, cartCount }) {
       categories: [],
       sizes: [],
     };
-    setDraftFilters(resetFilters);
+    setDraftFilters(reset);
     setSearchParams(new URLSearchParams());
   };
 
@@ -296,34 +258,25 @@ function HomePage({ onAddToCart, cartCount }) {
     });
   };
 
-  const sneakersForCards = products.map(mapSneakerFromApi);
+  const sneakersForCards = useMemo(() => products.map(mapSneakerFromApi), [products]);
 
-  const handleAddToCart = async (sneaker) => {
-    if (sneaker.is_in_stock === false || addingSneakerId === sneaker.id) {
+  const handleAddToCart = (sneaker) => {
+    if (!canShop || sneaker.is_in_stock === false || addingSneakerId === sneaker.id) {
       return;
     }
-
     setCartError("");
     setSizePickerSneaker(sneaker);
   };
 
   const handleConfirmSize = async (sizeOption) => {
-    if (!sizePickerSneaker) {
-      return;
-    }
-
+    if (!sizePickerSneaker) return;
     setAddingSneakerId(sizePickerSneaker.id);
     setCartError("");
-
     try {
-      await onAddToCart?.(sizePickerSneaker, sizeOption);
+      await onAddToCart?.(sizePickerSneaker, sizeOption, 1);
       setSizePickerSneaker(null);
     } catch (error) {
-      const detail =
-        error.response?.data?.detail ||
-        error.message ||
-        "Could not add this sneaker to your cart.";
-      setCartError(detail);
+      setCartError(extractErrorMessage(error, "Could not add this sneaker to your cart."));
       throw error;
     } finally {
       setAddingSneakerId(null);
@@ -334,15 +287,17 @@ function HomePage({ onAddToCart, cartCount }) {
     navigate(`/sneakers/${sneaker.id}`);
   };
 
-  useEffect(() => {
-    const token = localStorage.getItem("access_token");
-    if (!token) return;
-    fetchWishlistIds(token).then(setWishlistedIds);
-  }, []);
-
   const handleToggleWishlist = async (sneaker) => {
-    const token = localStorage.getItem("access_token");
-    if (!token) return;
+    if (!token) {
+      navigate("/login", {
+        state: {
+          redirectTo: "/home",
+          message: "Sign in as a customer to save sneakers to your wishlist.",
+        },
+      });
+      return;
+    }
+    if (!isCustomer) return;
     const sneakerId = sneaker.product_id ?? sneaker.id;
     try {
       if (wishlistedIds.has(sneakerId)) {
@@ -356,8 +311,8 @@ function HomePage({ onAddToCart, cartCount }) {
         await addToWishlist(sneakerId, token);
         setWishlistedIds((prev) => new Set(prev).add(sneakerId));
       }
-    } catch {
-      // silently ignore
+    } catch (error) {
+      setCartError(extractErrorMessage(error, "Could not update wishlist."));
     }
   };
 
@@ -366,78 +321,124 @@ function HomePage({ onAddToCart, cartCount }) {
       <Navbar user={user} cartCount={cartCount} />
 
       <main className="home-content">
-        <section className="welcome-banner">
-          <div className="welcome-copy">
-            <div className="welcome-art" aria-hidden="true">
-              <div className="welcome-orbit welcome-orbit-large" />
-              <div className="welcome-orbit welcome-orbit-small" />
-              <div className="welcome-grid-lines" />
-              <div className="welcome-wordmark">SOLEVAULT</div>
-              <div className="welcome-stat-pill">Members Only Drop</div>
+        <section className="hero-split">
+          <div className="hero-copy">
+            <p className="hero-eyebrow">Footwear archive &amp; storefront</p>
+            <h1 className="hero-title">Curated sneakers, verified stock</h1>
+            <p className="hero-subhead">
+              Browse verified silhouettes by brand, category, and EU size with live
+              per-size inventory and instant PDF invoicing.
+            </p>
+
+            <div className="hero-actions">
+              <a href="#catalog" className="sv-btn-primary">
+                <span>Browse catalog</span>
+                <ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
+              </a>
+              {!isAuthenticated ? (
+                <Link to="/login" className="sv-btn-secondary">
+                  Sign in
+                </Link>
+              ) : isCustomer ? (
+                <Link to="/orders" className="sv-btn-secondary">
+                  Track orders
+                </Link>
+              ) : null}
             </div>
-            <h1 className="welcome-title">Welcome to SoleVault</h1>
+
+            <dl className="hero-metrics">
+              <div>
+                <dt>Silhouettes</dt>
+                <dd>{productCount || "—"}</dd>
+              </div>
+              <div>
+                <dt>Brands</dt>
+                <dd>{brands.length || "—"}</dd>
+              </div>
+              <div>
+                <dt>Return window</dt>
+                <dd>30 days</dd>
+              </div>
+            </dl>
           </div>
 
-          <ShoeSlider sneakers={featuredSneakers} title="Private Showcase" />
+          <ShoeSlider sneakers={featuredSneakers} title="Featured archive" />
         </section>
 
-        <section className="sneaker-section">
+        <section id="catalog" className="sneaker-section">
           <div className="section-heading">
             <div>
-              <h2 className="section-title">Sneaker Catalog</h2>
-              <p className="section-note section-note-inline">
-                {productCount} product{productCount === 1 ? "" : "s"} found
+              <h2 className="section-title">Catalog</h2>
+              <p className="section-note">
+                {productCount} silhouette{productCount === 1 ? "" : "s"}
               </p>
             </div>
+            {activeFilterCount > 0 ? (
+              <button
+                type="button"
+                className="sv-btn-ghost"
+                onClick={handleResetFilters}
+              >
+                <X size={15} strokeWidth={1.5} aria-hidden="true" />
+                <span>Clear filters ({activeFilterCount})</span>
+              </button>
+            ) : null}
           </div>
 
-          <form
-            className="catalog-toolbar"
-            onSubmit={(event) => {
-              event.preventDefault();
-              handleApplyFilters();
-            }}
-          >
-            <div className="catalog-control catalog-control-search">
-              <label htmlFor="catalog-search">Search</label>
-              <input
-                id="catalog-search"
-                type="search"
-                placeholder="Search by sneaker name or description"
-                value={draftFilters.search}
-                onChange={(event) =>
-                  setDraftFilters((prev) => ({ ...prev, search: event.target.value }))
-                }
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="catalog-action-btn"
-              disabled={!hasPendingFilterChanges}
-              title={
-                hasPendingFilterChanges
-                  ? "Apply current search and filters"
-                  : "No unapplied changes"
-              }
+          <search>
+            <form
+              className="catalog-toolbar"
+              onSubmit={(event) => {
+                event.preventDefault();
+                handleApplyFilters();
+              }}
             >
-              Apply
-            </button>
+              <div className="catalog-search-field">
+                <Search size={16} strokeWidth={1.5} className="catalog-search-icon" aria-hidden="true" />
+                <label htmlFor="catalog-search" className="visually-hidden">
+                  Search sneakers
+                </label>
+                <input
+                  id="catalog-search"
+                  type="search"
+                  placeholder="Search sneakers, brands, or SKU"
+                  value={draftFilters.search}
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck="false"
+                  onChange={(event) =>
+                    setDraftFilters((prev) => ({ ...prev, search: event.target.value }))
+                  }
+                />
+              </div>
 
-            <button
-              type="button"
-              className={`catalog-filter-toggle ${filtersOpen ? "open" : ""}`}
-              onClick={() => setFiltersOpen((prev) => !prev)}
-            >
-              {filtersOpen ? "Hide Filters" : "Open Filters"}
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="sv-btn-primary"
+                disabled={!hasPendingFilterChanges}
+              >
+                Apply
+              </button>
+
+              <button
+                type="button"
+                className={`sv-btn-secondary catalog-filter-toggle${filtersOpen ? " is-open" : ""}`}
+                onClick={() => setFiltersOpen((prev) => !prev)}
+                aria-expanded={filtersOpen}
+              >
+                <SlidersHorizontal size={16} strokeWidth={1.5} aria-hidden="true" />
+                <span>
+                  Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+                </span>
+              </button>
+            </form>
+          </search>
 
           {filtersOpen ? (
             <div className="catalog-filters-panel">
               <div className="catalog-filters-grid">
                 <div className="catalog-control">
-                  <label htmlFor="catalog-sort">Sort</label>
+                  <label htmlFor="catalog-sort">Sort by</label>
                   <select
                     id="catalog-sort"
                     value={draftFilters.ordering}
@@ -445,14 +446,14 @@ function HomePage({ onAddToCart, cartCount }) {
                       setDraftFilters((prev) => ({ ...prev, ordering: event.target.value }))
                     }
                   >
-                    <option value="-popularity_score">Popularity</option>
-                    <option value="effective_price">Price: Low to High</option>
-                    <option value="-effective_price">Price: High to Low</option>
+                    <option value="-popularity_score">Most popular</option>
+                    <option value="effective_price">Price: low to high</option>
+                    <option value="-effective_price">Price: high to low</option>
                   </select>
                 </div>
 
                 <div className="catalog-control">
-                  <label htmlFor="catalog-min-price">Min Price</label>
+                  <label htmlFor="catalog-min-price">Min price (USD)</label>
                   <input
                     id="catalog-min-price"
                     type="number"
@@ -466,7 +467,7 @@ function HomePage({ onAddToCart, cartCount }) {
                 </div>
 
                 <div className="catalog-control">
-                  <label htmlFor="catalog-max-price">Max Price</label>
+                  <label htmlFor="catalog-max-price">Max price (USD)</label>
                   <input
                     id="catalog-max-price"
                     type="number"
@@ -479,8 +480,8 @@ function HomePage({ onAddToCart, cartCount }) {
                   />
                 </div>
 
-                <div className="catalog-control">
-                  <label>Brand</label>
+                <fieldset className="catalog-control catalog-fieldset">
+                  <legend>Brand</legend>
                   <div className="catalog-checklist">
                     {brands.length ? (
                       brands.map((brand) => {
@@ -497,13 +498,13 @@ function HomePage({ onAddToCart, cartCount }) {
                         );
                       })
                     ) : (
-                      <p className="catalog-check-empty">No brands available.</p>
+                      <p className="catalog-check-empty">No brands available</p>
                     )}
                   </div>
-                </div>
+                </fieldset>
 
-                <div className="catalog-control">
-                  <label>Category</label>
+                <fieldset className="catalog-control catalog-fieldset">
+                  <legend>Category</legend>
                   <div className="catalog-checklist">
                     {categories.length ? (
                       categories.map((category) => {
@@ -520,13 +521,13 @@ function HomePage({ onAddToCart, cartCount }) {
                         );
                       })
                     ) : (
-                      <p className="catalog-check-empty">No categories available.</p>
+                      <p className="catalog-check-empty">No categories available</p>
                     )}
                   </div>
-                </div>
+                </fieldset>
 
-                <div className="catalog-control">
-                  <label>Size</label>
+                <fieldset className="catalog-control catalog-fieldset">
+                  <legend>Size</legend>
                   <div className="catalog-checklist">
                     {sizeOptions.length ? (
                       sizeOptions.map((sizeOption) => {
@@ -538,50 +539,48 @@ function HomePage({ onAddToCart, cartCount }) {
                               checked={draftFilters.sizes.includes(value)}
                               onChange={() => toggleDraftMultiValue("sizes", value)}
                             />
-                            <span>
+                            <span className="mono-value">
                               {sizeOption.size_system} {sizeOption.size}
                             </span>
                           </label>
                         );
                       })
                     ) : (
-                      <p className="catalog-check-empty">No size options available.</p>
+                      <p className="catalog-check-empty">No sizes available</p>
                     )}
                   </div>
-                </div>
+                </fieldset>
               </div>
 
               <div className="catalog-filter-actions">
                 <span className="catalog-filter-state">
-                  {hasPendingFilterChanges
-                    ? "You have unapplied filter changes."
-                    : "Filters are up to date."}
+                  {hasPendingFilterChanges ? "Unapplied changes" : "Filters up to date"}
                 </span>
                 <button
                   type="button"
-                  className="catalog-action-btn ghost"
+                  className="sv-btn-ghost"
                   onClick={handleResetFilters}
                 >
-                  Reset Filters
+                  Reset
                 </button>
                 <button
                   type="button"
-                  className="catalog-action-btn"
+                  className="sv-btn-primary"
                   onClick={handleApplyFilters}
                   disabled={!hasPendingFilterChanges}
                 >
-                  Apply Filters
+                  Apply filters
                 </button>
               </div>
             </div>
           ) : null}
 
-          {cartError ? <p className="catalog-error">{cartError}</p> : null}
+          {cartError ? <p className="catalog-error" role="alert">{cartError}</p> : null}
 
           {loadingProducts ? (
-            <p className="catalog-loading">Loading sneakers...</p>
+            <p className="catalog-loading">Loading catalog</p>
           ) : productsError ? (
-            <p className="catalog-error">{productsError}</p>
+            <p className="catalog-error" role="alert">{productsError}</p>
           ) : sneakersForCards.length ? (
             <>
               <div className="sneaker-grid">
@@ -589,11 +588,12 @@ function HomePage({ onAddToCart, cartCount }) {
                   <SneakerCard
                     key={sneaker.id}
                     sneaker={sneaker}
-                    onAddToCart={handleAddToCart}
+                    onAddToCart={canShop ? handleAddToCart : undefined}
+                    showAddToCart={canShop}
                     onViewDetails={handleViewDetails}
                     disabled={addingSneakerId === sneaker.id}
                     isWishlisted={wishlistedIds.has(sneaker.product_id ?? sneaker.id)}
-                    onToggleWishlist={handleToggleWishlist}
+                    onToggleWishlist={canShop ? handleToggleWishlist : undefined}
                   />
                 ))}
               </div>
@@ -601,7 +601,7 @@ function HomePage({ onAddToCart, cartCount }) {
               <div className="catalog-pagination">
                 <button
                   type="button"
-                  className="catalog-page-btn"
+                  className="sv-btn-secondary"
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={!hasPrevPage}
                 >
@@ -612,7 +612,7 @@ function HomePage({ onAddToCart, cartCount }) {
                 </span>
                 <button
                   type="button"
-                  className="catalog-page-btn"
+                  className="sv-btn-secondary"
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={!hasNextPage}
                 >
@@ -622,8 +622,11 @@ function HomePage({ onAddToCart, cartCount }) {
             </>
           ) : (
             <div className="catalog-empty">
-              <h3>No sneakers match your filters</h3>
-              <p>Try changing search text, price range, or selected filters.</p>
+              <h3>No sneakers match these filters</h3>
+              <p>Try broadening your search query, price range, or selected sizes.</p>
+              <button type="button" className="sv-btn-secondary" onClick={handleResetFilters}>
+                Reset filters
+              </button>
             </div>
           )}
         </section>

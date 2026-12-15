@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
+import { ConfirmDialog } from "../ui/Dialog";
 import { fetchJson } from "../../utils/http";
 
 function normalizeList(payload) {
@@ -24,6 +25,7 @@ function ReviewModerationTab({ accessToken }) {
   const [processingId, setProcessingId] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
   const [clearingRejected, setClearingRejected] = useState(false);
+  const [confirmState, setConfirmState] = useState(null);
   const [actionFeedback, setActionFeedback] = useState("");
 
   const filteredReviews = useMemo(() => {
@@ -83,45 +85,64 @@ function ReviewModerationTab({ accessToken }) {
     }
   };
 
-  const handleDeleteReview = async (reviewId) => {
-    if (!window.confirm("Delete this review permanently?")) {
-      return;
-    }
-    setDeletingId(reviewId);
-    setError("");
-    setActionFeedback("");
-    try {
-      await fetchJson(`/api/products/reviews/${reviewId}/`, {
-        method: "DELETE",
-        token: accessToken,
-      });
-      setReviews((prev) => prev.filter((review) => review.id !== reviewId));
-      setActionFeedback(`Review #${reviewId} deleted.`);
-    } catch (err) {
-      setError(err.message || "Could not delete review.");
-    } finally {
-      setDeletingId(null);
-    }
+  const handleDeleteReview = (reviewId) => {
+    setConfirmState({
+      type: "delete-one",
+      reviewId,
+      title: "Delete review",
+      message: "Permanently delete this customer review?",
+      confirmLabel: "Delete review",
+    });
   };
 
-  const handleClearRejected = async () => {
-    if (!window.confirm("Clear all rejected reviews permanently?")) {
-      return;
-    }
-    setClearingRejected(true);
+  const handleClearRejected = () => {
+    setConfirmState({
+      type: "clear-rejected",
+      title: "Clear rejected reviews",
+      message: "Permanently remove all rejected reviews?",
+      confirmLabel: "Clear rejected",
+    });
+  };
+
+  const executeConfirmedAction = async () => {
+    if (!confirmState) return;
     setError("");
     setActionFeedback("");
-    try {
-      const payload = await fetchJson("/api/products/reviews/rejected/clear/", {
-        method: "DELETE",
-        token: accessToken,
-      });
-      setReviews((prev) => prev.filter((review) => review.status !== "rejected"));
-      setActionFeedback(`Cleared ${payload.deleted_count || 0} rejected review(s).`);
-    } catch (err) {
-      setError(err.message || "Could not clear rejected reviews.");
-    } finally {
-      setClearingRejected(false);
+
+    if (confirmState.type === "delete-one") {
+      const { reviewId } = confirmState;
+      setDeletingId(reviewId);
+      try {
+        await fetchJson(`/api/products/reviews/${reviewId}/`, {
+          method: "DELETE",
+          token: accessToken,
+        });
+        setReviews((prev) => prev.filter((review) => review.id !== reviewId));
+        setActionFeedback(`Review #${reviewId} deleted.`);
+      } catch (err) {
+        setError(err.message || "Could not delete review.");
+      } finally {
+        setDeletingId(null);
+        setConfirmState(null);
+      }
+      return;
+    }
+
+    if (confirmState.type === "clear-rejected") {
+      setClearingRejected(true);
+      try {
+        const payload = await fetchJson("/api/products/reviews/rejected/clear/", {
+          method: "DELETE",
+          token: accessToken,
+        });
+        setReviews((prev) => prev.filter((review) => review.status !== "rejected"));
+        setActionFeedback(`Cleared ${payload.deleted_count || 0} rejected review(s).`);
+      } catch (err) {
+        setError(err.message || "Could not clear rejected reviews.");
+      } finally {
+        setClearingRejected(false);
+        setConfirmState(null);
+      }
     }
   };
 
@@ -224,6 +245,16 @@ function ReviewModerationTab({ accessToken }) {
           ))}
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(confirmState)}
+        title={confirmState?.title || ""}
+        message={confirmState?.message || ""}
+        confirmLabel={confirmState?.confirmLabel || "Confirm"}
+        destructive
+        busy={Boolean(deletingId || clearingRejected)}
+        onConfirm={executeConfirmedAction}
+        onCancel={() => setConfirmState(null)}
+      />
     </section>
   );
 }

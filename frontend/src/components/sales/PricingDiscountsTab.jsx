@@ -31,12 +31,20 @@ function fmtPercent(value) {
 }
 
 function salePrice(product, draft) {
-  const price = Number(draft?.price ?? product.price ?? 0);
-  const discount = Number(draft?.discount_percentage ?? product.discount_percentage ?? 0);
-  if (!Number.isFinite(price) || !Number.isFinite(discount)) {
-    return 0;
+  const rawPrice = draft?.price !== undefined && draft?.price !== "" ? draft.price : product.price;
+  const rawDiscount =
+    draft?.discount_percentage !== undefined && draft?.discount_percentage !== ""
+      ? draft.discount_percentage
+      : product.discount_percentage;
+  if (rawPrice === null || rawPrice === undefined || rawPrice === "") {
+    return null;
   }
-  return price * (1 - discount / 100);
+  const price = Number(rawPrice);
+  const discount = Number(rawDiscount || 0);
+  if (!Number.isFinite(price) || !Number.isFinite(discount)) {
+    return null;
+  }
+  return Math.max(0, price * (1 - discount / 100));
 }
 
 function normalizeProduct(product) {
@@ -334,7 +342,7 @@ function PricingDiscountsTab({ accessToken }) {
                 const draft = editForms[product.id] || {};
                 const effectiveSalePrice = salePrice(product, draft);
                 const cost = Number(product.cost_price || 0);
-                const margin = effectiveSalePrice - cost;
+                const margin = effectiveSalePrice !== null ? effectiveSalePrice - cost : null;
                 return (
                   <tr
                     key={product.id}
@@ -376,9 +384,11 @@ function PricingDiscountsTab({ accessToken }) {
                         aria-label={`Discount for ${product.name}`}
                       />
                     </td>
-                    <td>{fmtCurrency(effectiveSalePrice)}</td>
+                    <td>{effectiveSalePrice !== null ? fmtCurrency(effectiveSalePrice) : "—"}</td>
                     <td>{fmtCurrency(cost)}</td>
-                    <td className={margin < 0 ? "sales-loss-text" : ""}>{fmtCurrency(margin)}</td>
+                    <td className={margin !== null && margin < 0 ? "sales-loss-text" : ""}>
+                      {margin !== null ? fmtCurrency(margin) : "—"}
+                    </td>
                     <td>{product.total_stock}</td>
                     <td className="manager-row-actions">
                       <button

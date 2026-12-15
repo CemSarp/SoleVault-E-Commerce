@@ -1,0 +1,7118 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "72f5bec8190a67db6bd54d32dde3aade894202c4",
+  "generatedAt": "2026-12-15T16:51:00.544Z",
+  "files": {
+    "Bug_Reports.md": {
+      "filePath": "Bug_Reports.md",
+      "contentHash": "5d701e0f7904337583bd81bfdbeefb18ae495730db56f47728893a4d5f499309",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 83,
+      "hasStructuralAnalysis": false
+    },
+    "CONTEXT.md": {
+      "filePath": "CONTEXT.md",
+      "contentHash": "836d0d0a751f315d539178758fc8f3dc42678cab166dd5fe8dc574ccafa1ee4b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": false
+    },
+    "FINAL_DEMO_RUNBOOK.md": {
+      "filePath": "FINAL_DEMO_RUNBOOK.md",
+      "contentHash": "1cfca3ae5993c72c456e0d85e750b1ee31167b6abe7cc5b07b7f88bd95a3cde4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 158,
+      "hasStructuralAnalysis": false
+    },
+    "HOW_TO_RUN.md": {
+      "filePath": "HOW_TO_RUN.md",
+      "contentHash": "e43d5c30e59c9aced1ca5a7980aa9bd1c2ef08d39532c1518ac3114d860e43c7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": false
+    },
+    "IMPORTANT.md": {
+      "filePath": "IMPORTANT.md",
+      "contentHash": "5086d43138180ab9375ebc1750aac7784730b236bdb59eaee6b03f15d535e0cf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": false
+    },
+    "PRODUCT_MANAGER_PAGE_AND_REVIEWS.md": {
+      "filePath": "PRODUCT_MANAGER_PAGE_AND_REVIEWS.md",
+      "contentHash": "8e95e0228d8b053a9ab98459aa4d2e9c234571be786b00009e98cb3f6469897a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 361,
+      "hasStructuralAnalysis": false
+    },
+    "PROJECT_STRUCTURE.md": {
+      "filePath": "PROJECT_STRUCTURE.md",
+      "contentHash": "86f1421845f336e2c3afe1063d795aa34c41aaaae6d54665cce73a44fa1bf30d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 155,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "fb0db087292af1a0e801f1690accba2e2c57211e84926d450f4c6928b100a6cf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 194,
+      "hasStructuralAnalysis": false
+    },
+    "SEARCH_BAR.md": {
+      "filePath": "SEARCH_BAR.md",
+      "contentHash": "952209ed8d8fd722ce82cdf04261065f57dcf5c4c847c90bcb47f3e387685879",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 172,
+      "hasStructuralAnalysis": false
+    },
+    "backend/.env.example": {
+      "filePath": "backend/.env.example",
+      "contentHash": "ef19d854c2773f43f8bdf1f2aab7d6b5003ff6e3030e8123ba22d6727114c0a7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": false
+    },
+    "backend/DATABASE_AUTH_STRUCTURE.md": {
+      "filePath": "backend/DATABASE_AUTH_STRUCTURE.md",
+      "contentHash": "0db243a217d478b1c6162874dc7b42bd96a36f23d52d385f5087977b1fb76303",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 455,
+      "hasStructuralAnalysis": false
+    },
+    "backend/accounts/__init__.py": {
+      "filePath": "backend/accounts/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/accounts/admin.py": {
+      "filePath": "backend/accounts/admin.py",
+      "contentHash": "3b23523e53a3a2d0ed7ddff56a416ab970502861025786a3acd3d8cff9864a88",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib",
+          "specifiers": [
+            "admin"
+          ]
+        },
+        {
+          "source": "django.contrib.auth.admin",
+          "specifiers": [
+            "UserAdmin"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [
+        "UserAdmin"
+      ],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "backend/accounts/apps.py": {
+      "filePath": "backend/accounts/apps.py",
+      "contentHash": "985ed73c2bf86125571cfb878afcc7f62f8d0553fa1894a5e8828bc41fd11fd1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AccountsConfig",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.apps",
+          "specifiers": [
+            "AppConfig"
+          ]
+        }
+      ],
+      "exports": [
+        "AccountsConfig"
+      ],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "backend/accounts/models.py": {
+      "filePath": "backend/accounts/models.py",
+      "contentHash": "936c5de3f3cb8ea30a6d61afbeeefdd970426d97c3cec36a5e4e20b562b8a2a5",
+      "functions": [],
+      "classes": [
+        {
+          "name": "User",
+          "methods": [
+            "__str__",
+            "is_customer",
+            "is_sales_manager",
+            "is_product_manager"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib.auth.models",
+          "specifiers": [
+            "AbstractUser"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "models"
+          ]
+        }
+      ],
+      "exports": [
+        "User"
+      ],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "backend/accounts/serializers.py": {
+      "filePath": "backend/accounts/serializers.py",
+      "contentHash": "a99646030b7aa68e76ca139931ae5d941374b30cf4943dbd160d1c11be5e89a5",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserRegistrationSerializer",
+          "methods": [
+            "validate_email",
+            "validate",
+            "create"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 41
+        },
+        {
+          "name": "UserLoginSerializer",
+          "methods": [
+            "validate_email"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "UserProfileSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "ChangePasswordSerializer",
+          "methods": [
+            "validate"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib.auth.password_validation",
+          "specifiers": [
+            "validate_password"
+          ]
+        },
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "serializers"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [
+        "UserRegistrationSerializer",
+        "UserLoginSerializer",
+        "UserProfileSerializer",
+        "ChangePasswordSerializer"
+      ],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "backend/accounts/tests.py": {
+      "filePath": "backend/accounts/tests.py",
+      "contentHash": "9918567cc36ae9b896bc4ca3a2f536076ec6839a0fbeb429938de4a9c1ae60d0",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AccountsAuthTests",
+          "methods": [
+            "setUp",
+            "test_register_normalizes_email_and_forces_customer_role",
+            "test_register_rejects_case_insensitive_duplicate_email",
+            "test_login_case_insensitive_updates_last_login_and_inactive_returns_403",
+            "test_logout_validates_payload_and_blacklists_token",
+            "test_change_password_blacklists_existing_refresh_tokens"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 84
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "rest_framework.test",
+          "specifiers": [
+            "APITestCase"
+          ]
+        }
+      ],
+      "exports": [
+        "AccountsAuthTests"
+      ],
+      "totalLines": 91,
+      "hasStructuralAnalysis": true
+    },
+    "backend/accounts/urls.py": {
+      "filePath": "backend/accounts/urls.py",
+      "contentHash": "456c404f21e596abc6aa435aa86724fa38a062dda6809f9f8f23eaa0a2214ad0",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "django.urls",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "rest_framework_simplejwt.views",
+          "specifiers": [
+            "TokenRefreshView"
+          ]
+        },
+        {
+          "source": ".",
+          "specifiers": [
+            "views"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "backend/accounts/validators.py": {
+      "filePath": "backend/accounts/validators.py",
+      "contentHash": "124c4d334e34b69aeda4aace39085de56b3704f557ed540f468087ed280dd927",
+      "functions": [
+        {
+          "name": "get_customer_profile_errors",
+          "params": [
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "get_customer_profile_errors"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "backend/accounts/views.py": {
+      "filePath": "backend/accounts/views.py",
+      "contentHash": "1b87f86c297edc0db72cc42674774e2334c4c0b184b7936cff9141b6c077acb0",
+      "functions": [
+        {
+          "name": "register",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "login",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "logout",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "me",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "change_password",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "authenticate"
+          ]
+        },
+        {
+          "source": "django.contrib.auth.models",
+          "specifiers": [
+            "update_last_login"
+          ]
+        },
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "status"
+          ]
+        },
+        {
+          "source": "rest_framework.decorators",
+          "specifiers": [
+            "api_view",
+            "permission_classes"
+          ]
+        },
+        {
+          "source": "rest_framework.permissions",
+          "specifiers": [
+            "AllowAny",
+            "IsAuthenticated"
+          ]
+        },
+        {
+          "source": "rest_framework.response",
+          "specifiers": [
+            "Response"
+          ]
+        },
+        {
+          "source": "rest_framework_simplejwt.exceptions",
+          "specifiers": [
+            "TokenError"
+          ]
+        },
+        {
+          "source": "rest_framework_simplejwt.token_blacklist.models",
+          "specifiers": [
+            "BlacklistedToken",
+            "OutstandingToken"
+          ]
+        },
+        {
+          "source": "rest_framework_simplejwt.tokens",
+          "specifiers": [
+            "RefreshToken"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": ".serializers",
+          "specifiers": [
+            "ChangePasswordSerializer",
+            "UserLoginSerializer",
+            "UserProfileSerializer",
+            "UserRegistrationSerializer"
+          ]
+        }
+      ],
+      "exports": [
+        "register",
+        "login",
+        "logout",
+        "me",
+        "change_password"
+      ],
+      "totalLines": 143,
+      "hasStructuralAnalysis": true
+    },
+    "backend/cart/__init__.py": {
+      "filePath": "backend/cart/__init__.py",
+      "contentHash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "backend/cart/admin.py": {
+      "filePath": "backend/cart/admin.py",
+      "contentHash": "88618bc0917c74b8691503a31688b170f49c7bce47380eb21c1818638511f2da",
+      "functions": [],
+      "classes": [
+        {
+          "name": "CartItemInline",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "CartAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "CartItemAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib",
+          "specifiers": [
+            "admin"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Cart",
+            "CartItem"
+          ]
+        }
+      ],
+      "exports": [
+        "CartItemInline",
+        "CartAdmin",
+        "CartItemAdmin"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "backend/cart/apps.py": {
+      "filePath": "backend/cart/apps.py",
+      "contentHash": "fc191a82f4b35d78f84c9ec28948ace7056db9a0dcb104e09b0a35c394cb7ee0",
+      "functions": [],
+      "classes": [
+        {
+          "name": "CartConfig",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.apps",
+          "specifiers": [
+            "AppConfig"
+          ]
+        }
+      ],
+      "exports": [
+        "CartConfig"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "backend/cart/models.py": {
+      "filePath": "backend/cart/models.py",
+      "contentHash": "68740f5a1c19f1dc51d864c55fef5e4bca6c5e4ccc4382a7f281b0ffb5c136c9",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Cart",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "CartItem",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.conf",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "models"
+          ]
+        }
+      ],
+      "exports": [
+        "Cart",
+        "CartItem"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "backend/cart/serializers.py": {
+      "filePath": "backend/cart/serializers.py",
+      "contentHash": "50bc7330ea1ff1b96e9798c700b5d2ee722215ef84bf2e4db12a414fea9f8451",
+      "functions": [],
+      "classes": [
+        {
+          "name": "CartItemSerializer",
+          "methods": [
+            "get_unit_price"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "AddCartItemSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "UpdateCartItemSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "CartSerializer",
+          "methods": [
+            "get_item_count",
+            "get_total"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "imports": [
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "serializers"
+          ]
+        },
+        {
+          "source": "products.pricing",
+          "specifiers": [
+            "effective_unit_price",
+            "format_money"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Cart",
+            "CartItem"
+          ]
+        }
+      ],
+      "exports": [
+        "CartItemSerializer",
+        "AddCartItemSerializer",
+        "UpdateCartItemSerializer",
+        "CartSerializer"
+      ],
+      "totalLines": 80,
+      "hasStructuralAnalysis": true
+    },
+    "backend/cart/tests.py": {
+      "filePath": "backend/cart/tests.py",
+      "contentHash": "92680b26bb4cf866b5e57097d53bb1a19c9da2b74e11c1c91f1735c881e0d9f6",
+      "functions": [],
+      "classes": [
+        {
+          "name": "CartAddItemStockValidationTests",
+          "methods": [
+            "setUp",
+            "_payload_for",
+            "test_out_of_stock_product_cannot_be_added",
+            "test_in_stock_product_can_be_added",
+            "test_size_id_is_required",
+            "test_size_must_belong_to_the_requested_sneaker",
+            "test_add_rejects_quantity_above_selected_size_stock",
+            "test_add_existing_item_rejects_overflowing_quantity",
+            "test_same_sneaker_with_different_sizes_creates_two_cart_lines",
+            "test_update_rejects_quantity_above_size_stock"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 172
+        },
+        {
+          "name": "CartClearTests",
+          "methods": [
+            "setUp",
+            "test_requires_authentication",
+            "test_clear_removes_all_items",
+            "test_clear_on_empty_cart_succeeds",
+            "test_clear_only_affects_own_cart"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 118
+        },
+        {
+          "name": "CartDetailQueryTests",
+          "methods": [
+            "setUp",
+            "test_cart_detail_reuses_prefetched_items_for_summary"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "connection"
+          ]
+        },
+        {
+          "source": "django.test.utils",
+          "specifiers": [
+            "CaptureQueriesContext"
+          ]
+        },
+        {
+          "source": "rest_framework.test",
+          "specifiers": [
+            "APITestCase"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerSize"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Cart",
+            "CartItem"
+          ]
+        }
+      ],
+      "exports": [
+        "CartAddItemStockValidationTests",
+        "CartClearTests",
+        "CartDetailQueryTests"
+      ],
+      "totalLines": 352,
+      "hasStructuralAnalysis": true
+    },
+    "backend/cart/urls.py": {
+      "filePath": "backend/cart/urls.py",
+      "contentHash": "3e6b9a975192fdeb260d965440a3d700e80b648d48f2977a6831498f670d0253",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "django.urls",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": ".",
+          "specifiers": [
+            "views"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "backend/cart/views.py": {
+      "filePath": "backend/cart/views.py",
+      "contentHash": "73bd3c004306162fa9d5da64bf879943401a2a9dcbb6f286d63b9b7330ee46e3",
+      "functions": [
+        {
+          "name": "get_user_cart",
+          "params": [
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "get_user_cart_with_items",
+          "params": [
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "get_active_sneaker",
+          "params": [
+            "product_id"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "cart_detail",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "add_cart_item",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "update_cart_item",
+          "params": [
+            "request",
+            "item_id"
+          ],
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "clear_cart",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "delete_cart_item",
+          "params": [
+            "request",
+            "item_id"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "transaction"
+          ]
+        },
+        {
+          "source": "django.db.models",
+          "specifiers": [
+            "Prefetch"
+          ]
+        },
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "status"
+          ]
+        },
+        {
+          "source": "rest_framework.decorators",
+          "specifiers": [
+            "api_view",
+            "permission_classes"
+          ]
+        },
+        {
+          "source": "rest_framework.permissions",
+          "specifiers": [
+            "IsAuthenticated"
+          ]
+        },
+        {
+          "source": "rest_framework.response",
+          "specifiers": [
+            "Response"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Sneaker",
+            "SneakerSize"
+          ]
+        },
+        {
+          "source": "products.pricing",
+          "specifiers": [
+            "build_media_url",
+            "effective_unit_price",
+            "sanitize_image_url"
+          ]
+        },
+        {
+          "source": "products.querysets",
+          "specifiers": [
+            "sneaker_summary_queryset"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Cart",
+            "CartItem"
+          ]
+        },
+        {
+          "source": ".serializers",
+          "specifiers": [
+            "AddCartItemSerializer",
+            "CartSerializer",
+            "UpdateCartItemSerializer"
+          ]
+        }
+      ],
+      "exports": [
+        "get_user_cart",
+        "get_user_cart_with_items",
+        "get_active_sneaker",
+        "cart_detail",
+        "add_cart_item",
+        "update_cart_item",
+        "clear_cart",
+        "delete_cart_item"
+      ],
+      "totalLines": 227,
+      "hasStructuralAnalysis": true
+    },
+    "backend/config/__init__.py": {
+      "filePath": "backend/config/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/config/asgi.py": {
+      "filePath": "backend/config/asgi.py",
+      "contentHash": "85085ec70cba269660557023375b388cdaf64f3942482ee5509a0e4eeb86ee38",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "django.core.asgi",
+          "specifiers": [
+            "get_asgi_application"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "backend/config/permissions.py": {
+      "filePath": "backend/config/permissions.py",
+      "contentHash": "1890ab19c8e246abcc24b656d85ff69f818d66d954893b2344ce9cc8961c92e4",
+      "functions": [],
+      "classes": [
+        {
+          "name": "IsCustomer",
+          "methods": [
+            "has_permission"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "IsSalesManager",
+          "methods": [
+            "has_permission"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "IsProductManager",
+          "methods": [
+            "has_permission"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "rest_framework.permissions",
+          "specifiers": [
+            "BasePermission"
+          ]
+        }
+      ],
+      "exports": [
+        "IsCustomer",
+        "IsSalesManager",
+        "IsProductManager"
+      ],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "backend/config/settings.py": {
+      "filePath": "backend/config/settings.py",
+      "contentHash": "bf184c70a55cd4e2cc8f05ec3eab808815cd230cffd48ef069ea05a0bd3b79f8",
+      "functions": [
+        {
+          "name": "env_bool",
+          "params": [
+            "key",
+            "default"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "env_int",
+          "params": [
+            "key",
+            "default"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "env_csv",
+          "params": [
+            "key",
+            "default"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "_build_database_config",
+          "params": [],
+          "exported": true,
+          "lineCount": 56
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "timedelta"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "parse_qs",
+            "unquote",
+            "urlparse"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        }
+      ],
+      "exports": [
+        "env_bool",
+        "env_int",
+        "env_csv",
+        "_build_database_config"
+      ],
+      "totalLines": 315,
+      "hasStructuralAnalysis": true
+    },
+    "backend/config/test_settings.py": {
+      "filePath": "backend/config/test_settings.py",
+      "contentHash": "cf1837ccfc932c2a0e45b78e822af747042d95bfe7ebb4620a0517c6c75ca83f",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": ".settings",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "backend/config/urls.py": {
+      "filePath": "backend/config/urls.py",
+      "contentHash": "15c332844b82bca61f9c318becd000b2df416ae043dbbe854d7abdad8ee1c25a",
+      "functions": [
+        {
+          "name": "health_check",
+          "params": [
+            "_request"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "django.conf",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "django.contrib",
+          "specifiers": [
+            "admin"
+          ]
+        },
+        {
+          "source": "django.http",
+          "specifiers": [
+            "JsonResponse"
+          ]
+        },
+        {
+          "source": "django.urls",
+          "specifiers": [
+            "include",
+            "path",
+            "re_path"
+          ]
+        },
+        {
+          "source": "django.views.static",
+          "specifiers": [
+            "serve"
+          ]
+        }
+      ],
+      "exports": [
+        "health_check"
+      ],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "backend/config/wsgi.py": {
+      "filePath": "backend/config/wsgi.py",
+      "contentHash": "4d1e2a5d691b68e9302926fc32e33eee612e128605d8e3eee3c5bcc6f14e6e15",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "django.core.wsgi",
+          "specifiers": [
+            "get_wsgi_application"
+          ]
+        },
+        {
+          "source": "config.demo_bootstrap",
+          "specifiers": [
+            "ensure_demo_database"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "backend/manage.py": {
+      "filePath": "backend/manage.py",
+      "contentHash": "9e055a3ca49f173675232d3f61d1feb89f1350708fb25a002f6d3edefeec6db4",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/__init__.py": {
+      "filePath": "backend/orders/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/admin.py": {
+      "filePath": "backend/orders/admin.py",
+      "contentHash": "d7d5cfad8afaf0618621a575d0016021490d019239ba6b7cdc84f38af944a0e9",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OrderItemInline",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "OrderAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InvoiceAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "ReturnRequestItemInline",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "ReturnRequestAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib",
+          "specifiers": [
+            "admin"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Order",
+            "OrderItem",
+            "Invoice",
+            "ReturnRequest",
+            "ReturnRequestItem"
+          ]
+        }
+      ],
+      "exports": [
+        "OrderItemInline",
+        "OrderAdmin",
+        "InvoiceAdmin",
+        "ReturnRequestItemInline",
+        "ReturnRequestAdmin"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/apps.py": {
+      "filePath": "backend/orders/apps.py",
+      "contentHash": "886ffb73f406b3eb560dc0b7478ef52948ef618d0b643e8a59222df926be338d",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OrdersConfig",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.apps",
+          "specifiers": [
+            "AppConfig"
+          ]
+        }
+      ],
+      "exports": [
+        "OrdersConfig"
+      ],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/domain.py": {
+      "filePath": "backend/orders/domain.py",
+      "contentHash": "64e0075c9bfaa68cd801beafc09d2607a038d539f249b42a0e6eb4ec55d672bf",
+      "functions": [
+        {
+          "name": "_parse_positive_int",
+          "params": [
+            "raw",
+            "field_name"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_normalize_order_lines",
+          "params": [
+            "items_data"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "_restore_sizes_locked",
+          "params": [
+            "size_qty_pairs"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "_create_unique_invoice",
+          "params": [
+            "order"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "validate_order_items_preview",
+          "params": [
+            "items_data"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "place_order",
+          "params": [
+            "customer",
+            "delivery_address",
+            "credit_card_last4",
+            "items_data"
+          ],
+          "exported": true,
+          "lineCount": 66
+        },
+        {
+          "name": "cancel_customer_order",
+          "params": [
+            "order_id",
+            "customer"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "check_return_window",
+          "params": [
+            "order"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "_already_requested_quantity",
+          "params": [
+            "order_item"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "create_customer_return_request",
+          "params": [
+            "order_id",
+            "customer",
+            "raw_items",
+            "full_order"
+          ],
+          "exported": true,
+          "lineCount": 84
+        },
+        {
+          "name": "transition_return_request",
+          "params": [
+            "return_request_id",
+            "new_status",
+            "manager_note"
+          ],
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "transition_delivery",
+          "params": [
+            "order_id",
+            "new_status",
+            "is_completed",
+            "tracking_number",
+            "notes"
+          ],
+          "exported": true,
+          "lineCount": 59
+        },
+        {
+          "name": "compute_sales_summary",
+          "params": [
+            "from_date",
+            "to_date"
+          ],
+          "exported": true,
+          "lineCount": 107
+        }
+      ],
+      "classes": [
+        {
+          "name": "DomainError",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "defaultdict"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "timedelta"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "IntegrityError",
+            "transaction"
+          ]
+        },
+        {
+          "source": "django.db.models",
+          "specifiers": [
+            "F",
+            "Prefetch"
+          ]
+        },
+        {
+          "source": "django.utils",
+          "specifiers": [
+            "timezone"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Sneaker",
+            "SneakerSize"
+          ]
+        },
+        {
+          "source": "products.pricing",
+          "specifiers": [
+            "effective_unit_price",
+            "format_money"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Invoice",
+            "Order",
+            "OrderItem",
+            "ReturnRequest",
+            "ReturnRequestItem"
+          ]
+        }
+      ],
+      "exports": [
+        "DomainError",
+        "_parse_positive_int",
+        "_normalize_order_lines",
+        "_restore_sizes_locked",
+        "_create_unique_invoice",
+        "validate_order_items_preview",
+        "place_order",
+        "cancel_customer_order",
+        "check_return_window",
+        "_already_requested_quantity",
+        "create_customer_return_request",
+        "transition_return_request",
+        "transition_delivery",
+        "compute_sales_summary"
+      ],
+      "totalLines": 576,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/models.py": {
+      "filePath": "backend/orders/models.py",
+      "contentHash": "f2a17a670976260e5d7e0f0ad6c2af5cbfc3d6f8050a0844d01fffdb02bf727a",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Order",
+          "methods": [
+            "__str__",
+            "calculate_total"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "OrderItem",
+          "methods": [
+            "__str__",
+            "subtotal"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "Invoice",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "ReturnRequest",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "ReturnRequestItem",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.db",
+          "specifiers": [
+            "models"
+          ]
+        },
+        {
+          "source": "django.conf",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "django.core.validators",
+          "specifiers": [
+            "MinValueValidator"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Sneaker",
+            "SneakerSize"
+          ]
+        }
+      ],
+      "exports": [
+        "Order",
+        "OrderItem",
+        "Invoice",
+        "ReturnRequest",
+        "ReturnRequestItem"
+      ],
+      "totalLines": 197,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/serializers.py": {
+      "filePath": "backend/orders/serializers.py",
+      "contentHash": "80c76a41fa23a8a730d49684c187ee9b4351fadcb62e78d76887dfccef25f1a1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "OrderItemSerializer",
+          "methods": [
+            "get_returnable_quantity"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "OrderCreateSerializer",
+          "methods": [
+            "validate",
+            "validate_items",
+            "create"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "OrderSerializer",
+          "methods": [
+            "get_invoice_number",
+            "get_delivery_id",
+            "get_delivery_status",
+            "get_delivery_status_label",
+            "get_return_requests"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "DeliveryOrderItemSerializer",
+          "methods": [
+            "get_primary_image"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "DeliveryOrderSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "InvoiceSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InvoiceListOrderSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "InvoiceListSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "DeliverySerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "ReturnRequestItemSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "ReturnRequestSummaryItemSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "ReturnRequestSummarySerializer",
+          "methods": [
+            "get_items_count"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "ReturnRequestSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.core.exceptions",
+          "specifiers": [
+            "ObjectDoesNotExist"
+          ]
+        },
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "serializers"
+          ]
+        },
+        {
+          "source": "accounts.validators",
+          "specifiers": [
+            "get_customer_profile_errors"
+          ]
+        },
+        {
+          "source": ".domain",
+          "specifiers": [
+            "DomainError",
+            "place_order",
+            "validate_order_items_preview"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Order",
+            "OrderItem",
+            "Invoice",
+            "ReturnRequest",
+            "ReturnRequestItem"
+          ]
+        },
+        {
+          "source": "products.pricing",
+          "specifiers": [
+            "build_media_url"
+          ]
+        },
+        {
+          "source": "products.serializers",
+          "specifiers": [
+            "SneakerListSerializer"
+          ]
+        }
+      ],
+      "exports": [
+        "OrderItemSerializer",
+        "OrderCreateSerializer",
+        "OrderSerializer",
+        "DeliveryOrderItemSerializer",
+        "DeliveryOrderSerializer",
+        "InvoiceSerializer",
+        "InvoiceListOrderSerializer",
+        "InvoiceListSerializer",
+        "DeliverySerializer",
+        "ReturnRequestItemSerializer",
+        "ReturnRequestSummaryItemSerializer",
+        "ReturnRequestSummarySerializer",
+        "ReturnRequestSerializer"
+      ],
+      "totalLines": 285,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/services.py": {
+      "filePath": "backend/orders/services.py",
+      "contentHash": "515fe82ea5cb7dd877060b112414bfaae82c02de9759b540b973c2a428832a6c",
+      "functions": [
+        {
+          "name": "_invoice_pdf_relative_path",
+          "params": [
+            "invoice"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "_safe_media_path",
+          "params": [
+            "relative_path"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "render_invoice_pdf_bytes",
+          "params": [
+            "invoice"
+          ],
+          "exported": true,
+          "lineCount": 90
+        },
+        {
+          "name": "get_invoice_pdf_bytes",
+          "params": [
+            "invoice"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "generate_invoice_pdf",
+          "params": [
+            "invoice"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "email_invoice_pdf",
+          "params": [
+            "invoice"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "io",
+          "specifiers": [
+            "io"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "textwrap",
+          "specifiers": [
+            "textwrap"
+          ]
+        },
+        {
+          "source": "django.conf",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "django.core.mail",
+          "specifiers": [
+            "EmailMessage"
+          ]
+        },
+        {
+          "source": "django.utils",
+          "specifiers": [
+            "timezone"
+          ]
+        },
+        {
+          "source": "products.pricing",
+          "specifiers": [
+            "format_currency"
+          ]
+        }
+      ],
+      "exports": [
+        "_invoice_pdf_relative_path",
+        "_safe_media_path",
+        "render_invoice_pdf_bytes",
+        "get_invoice_pdf_bytes",
+        "generate_invoice_pdf",
+        "email_invoice_pdf"
+      ],
+      "totalLines": 190,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/test_hardening.py": {
+      "filePath": "backend/orders/test_hardening.py",
+      "contentHash": "bb740955e6aacfa53f16cab78a43bf791025e24d32466de6ba11d842aaa8ffa9",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BackendHardeningRegressionTests",
+          "methods": [
+            "setUp",
+            "test_negative_and_zero_quantity_rejected_without_stock_inflation",
+            "test_mismatched_size_and_sneaker_rejected",
+            "test_hundred_percent_discount_charges_zero_not_full_price",
+            "test_inactive_sneaker_cannot_be_ordered_or_viewed_by_customer",
+            "test_duplicate_return_item_ids_cannot_over_return",
+            "test_cancelled_order_cannot_be_resurrected_by_delivery_update_and_null_notes_safe",
+            "test_sales_report_caps_excessive_date_range",
+            "test_cost_price_hidden_from_public_and_customers_but_visible_to_managers",
+            "test_pm_cannot_set_retail_price_on_create_and_brand_delete_returns_409",
+            "test_duplicate_wishlist_and_invalid_query_params_return_400",
+            "test_invoice_pdf_streams_in_memory_when_filesystem_is_readonly",
+            "test_payment_rejects_non_numeric_card_and_expired_date"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 248
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "timedelta"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "unittest.mock",
+          "specifiers": [
+            "patch"
+          ]
+        },
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "django.utils",
+          "specifiers": [
+            "timezone"
+          ]
+        },
+        {
+          "source": "rest_framework.test",
+          "specifiers": [
+            "APITestCase"
+          ]
+        },
+        {
+          "source": "orders.models",
+          "specifiers": [
+            "Order",
+            "OrderItem"
+          ]
+        },
+        {
+          "source": "orders.services",
+          "specifiers": [
+            "get_invoice_pdf_bytes"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerSize"
+          ]
+        }
+      ],
+      "exports": [
+        "BackendHardeningRegressionTests"
+      ],
+      "totalLines": 264,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/tests.py": {
+      "filePath": "backend/orders/tests.py",
+      "contentHash": "3abc1cbc924383800fb017d769522eaf1b8dba7ada37b8475cfa15002fdc4e6b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "DeliveryEndpointsTests",
+          "methods": [
+            "setUp",
+            "test_delivery_list_is_pm_only_and_contains_nested_order_shape",
+            "test_delivery_patch_updates_status_and_marks_completed_on_delivered"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 137
+        },
+        {
+          "name": "OrderListMetadataTests",
+          "methods": [
+            "setUp",
+            "test_manager_order_list_includes_invoice_and_delivery_metadata"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 93
+        },
+        {
+          "name": "OrderTransactionTests",
+          "methods": [
+            "setUp",
+            "_make_order",
+            "test_create_order_commits_all_writes",
+            "test_create_order_rollback_restores_stock_and_removes_order",
+            "test_cancel_order_commits_stock_restoration_and_status",
+            "test_cancel_order_rollback_keeps_stock_and_status_unchanged",
+            "_make_return_request",
+            "test_approve_return_commits_stock_restoration_and_refund_update",
+            "test_approve_return_rollback_keeps_stock_and_status_unchanged",
+            "test_update_delivery_to_delivered_commits_both_saves",
+            "test_update_delivery_rollback_keeps_order_status_unchanged",
+            "test_create_order_rejects_quantity_exceeding_stock",
+            "test_create_order_succeeds_at_exact_stock_boundary",
+            "test_create_order_rejects_empty_items_list",
+            "test_create_order_rejects_sneaker_without_price",
+            "test_create_order_rejects_non_customer_role",
+            "test_create_order_rejects_customer_missing_tax_id",
+            "test_create_order_rejects_customer_missing_home_address",
+            "test_cancel_order_rejects_non_cancellable_status",
+            "test_cancel_order_rejects_another_customers_order",
+            "test_return_request_rejects_non_delivered_order",
+            "test_return_request_rejects_after_30_day_window",
+            "test_return_request_succeeds_within_30_day_window",
+            "test_return_request_supports_partial_quantity_and_purchase_price",
+            "test_approve_return_rejects_wrong_status",
+            "test_approve_return_rejects_non_sales_manager"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 462
+        },
+        {
+          "name": "OrderRaceConditionTests",
+          "methods": [
+            "setUp",
+            "test_concurrent_orders_cannot_oversell"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 77
+        },
+        {
+          "name": "OrderCreateResponseTests",
+          "methods": [
+            "setUp",
+            "_place_order",
+            "test_response_contains_invoice_number",
+            "test_response_contains_full_order_fields",
+            "test_response_items_include_subtotals",
+            "test_invoice_number_is_unique_per_order",
+            "test_order_create_generates_pdf_and_emails_invoice",
+            "test_order_create_still_succeeds_when_invoice_email_fails"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 122
+        },
+        {
+          "name": "SalesManagerInvoiceReportTests",
+          "methods": [
+            "setUp",
+            "_make_order",
+            "test_invoice_list_filters_by_date_range",
+            "test_invoice_pdf_endpoint_is_sales_manager_only_and_generates_missing_pdf",
+            "test_sales_summary_computes_revenue_refunds_cost_profit_and_loss"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 173
+        }
+      ],
+      "imports": [
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "concurrent.futures",
+          "specifiers": [
+            "ThreadPoolExecutor"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "timedelta"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "unittest.mock",
+          "specifiers": [
+            "patch"
+          ]
+        },
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "django.core",
+          "specifiers": [
+            "mail"
+          ]
+        },
+        {
+          "source": "django.test",
+          "specifiers": [
+            "TransactionTestCase",
+            "override_settings"
+          ]
+        },
+        {
+          "source": "unittest",
+          "specifiers": [
+            "skipUnless"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "connection"
+          ]
+        },
+        {
+          "source": "django.utils",
+          "specifiers": [
+            "timezone"
+          ]
+        },
+        {
+          "source": "rest_framework.test",
+          "specifiers": [
+            "APIClient",
+            "APITestCase"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerImage",
+            "SneakerSize"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Invoice",
+            "Order",
+            "OrderItem",
+            "ReturnRequest",
+            "ReturnRequestItem"
+          ]
+        },
+        {
+          "source": ".serializers",
+          "specifiers": [
+            "OrderCreateSerializer"
+          ]
+        }
+      ],
+      "exports": [
+        "DeliveryEndpointsTests",
+        "OrderListMetadataTests",
+        "OrderTransactionTests",
+        "OrderRaceConditionTests",
+        "OrderCreateResponseTests",
+        "SalesManagerInvoiceReportTests"
+      ],
+      "totalLines": 1097,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/urls.py": {
+      "filePath": "backend/orders/urls.py",
+      "contentHash": "903e08326907b4b7d2696df9e597877f390c4bb6870f92e27e644736fdf473f8",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "django.urls",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": ".",
+          "specifiers": [
+            "views"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "backend/orders/views.py": {
+      "filePath": "backend/orders/views.py",
+      "contentHash": "09337780e0ee5648bc405c416383490a1ae79485d95be5e62928ff957debac4f",
+      "functions": [
+        {
+          "name": "parse_report_range",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "optimized_order_queryset",
+          "params": [],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "return_request_queryset",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_normalize_return_items_payload",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "cancel_order",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "create_return_request",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "request_refund",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "return_request_list",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "return_request_detail",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "approve_refund",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "invoice_pdf",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "sales_summary_report",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "delivery_order_queryset",
+          "params": [],
+          "exported": true,
+          "lineCount": 42
+        },
+        {
+          "name": "update_delivery",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "classes": [
+        {
+          "name": "OrderListView",
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "OrderCreateView",
+          "methods": [
+            "create"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "OrderDetailView",
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "InvoiceListView",
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "DeliveryListView",
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "timedelta"
+          ]
+        },
+        {
+          "source": "django.db.models",
+          "specifiers": [
+            "Prefetch"
+          ]
+        },
+        {
+          "source": "django.http",
+          "specifiers": [
+            "HttpResponse"
+          ]
+        },
+        {
+          "source": "django.utils",
+          "specifiers": [
+            "timezone"
+          ]
+        },
+        {
+          "source": "django.utils.dateparse",
+          "specifiers": [
+            "parse_date"
+          ]
+        },
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "generics",
+            "status"
+          ]
+        },
+        {
+          "source": "rest_framework.decorators",
+          "specifiers": [
+            "api_view",
+            "permission_classes"
+          ]
+        },
+        {
+          "source": "rest_framework.exceptions",
+          "specifiers": [
+            "ValidationError"
+          ]
+        },
+        {
+          "source": "rest_framework.permissions",
+          "specifiers": [
+            "IsAuthenticated"
+          ]
+        },
+        {
+          "source": "rest_framework.response",
+          "specifiers": [
+            "Response"
+          ]
+        },
+        {
+          "source": "config.permissions",
+          "specifiers": [
+            "IsCustomer",
+            "IsProductManager",
+            "IsSalesManager"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Sneaker",
+            "SneakerImage"
+          ]
+        },
+        {
+          "source": "products.pricing",
+          "specifiers": [
+            "is_manager_user"
+          ]
+        },
+        {
+          "source": "products.querysets",
+          "specifiers": [
+            "sneaker_summary_queryset"
+          ]
+        },
+        {
+          "source": ".domain",
+          "specifiers": [
+            "DomainError",
+            "cancel_customer_order",
+            "compute_sales_summary",
+            "create_customer_return_request",
+            "transition_delivery",
+            "transition_return_request"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Invoice",
+            "Order",
+            "OrderItem",
+            "ReturnRequest",
+            "ReturnRequestItem"
+          ]
+        },
+        {
+          "source": ".serializers",
+          "specifiers": [
+            "DeliverySerializer",
+            "InvoiceListSerializer",
+            "OrderCreateSerializer",
+            "OrderSerializer",
+            "ReturnRequestSerializer"
+          ]
+        },
+        {
+          "source": ".services",
+          "specifiers": [
+            "email_invoice_pdf",
+            "get_invoice_pdf_bytes"
+          ]
+        }
+      ],
+      "exports": [
+        "parse_report_range",
+        "optimized_order_queryset",
+        "return_request_queryset",
+        "_normalize_return_items_payload",
+        "OrderListView",
+        "OrderCreateView",
+        "OrderDetailView",
+        "cancel_order",
+        "create_return_request",
+        "request_refund",
+        "return_request_list",
+        "return_request_detail",
+        "approve_refund",
+        "InvoiceListView",
+        "invoice_pdf",
+        "sales_summary_report",
+        "delivery_order_queryset",
+        "DeliveryListView",
+        "update_delivery"
+      ],
+      "totalLines": 477,
+      "hasStructuralAnalysis": true
+    },
+    "backend/payments/__init__.py": {
+      "filePath": "backend/payments/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/payments/tests.py": {
+      "filePath": "backend/payments/tests.py",
+      "contentHash": "f6e53f876c288f18daace2b1c757aa1fd86e87179e0db532ef2c922ffa439dcd",
+      "functions": [],
+      "classes": [
+        {
+          "name": "PaymentVerifyTests",
+          "methods": [
+            "setUp",
+            "test_unauthenticated_request_returns_401",
+            "test_valid_card_returns_approved_true",
+            "test_valid_card_response_includes_transaction_id",
+            "test_each_call_returns_unique_transaction_id",
+            "test_response_includes_correct_last4",
+            "test_card_number_with_spaces_is_accepted",
+            "test_minimum_length_card_accepted",
+            "test_minimum_length_cvv_accepted",
+            "test_four_digit_cvv_accepted",
+            "test_card_number_too_short_rejected",
+            "test_empty_card_number_rejected",
+            "test_missing_card_number_rejected",
+            "test_missing_expiry_month_rejected",
+            "test_missing_expiry_year_rejected",
+            "test_missing_both_expiry_fields_rejected",
+            "test_cvv_too_short_rejected",
+            "test_empty_cvv_rejected",
+            "test_missing_cvv_rejected"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 138
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "rest_framework.test",
+          "specifiers": [
+            "APITestCase"
+          ]
+        }
+      ],
+      "exports": [
+        "PaymentVerifyTests"
+      ],
+      "totalLines": 143,
+      "hasStructuralAnalysis": true
+    },
+    "backend/payments/urls.py": {
+      "filePath": "backend/payments/urls.py",
+      "contentHash": "a18a0fad02907b6ff77591a0d73d1d5948eae60ccf4771d9f88d6155fa028a6e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "django.urls",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": ".",
+          "specifiers": [
+            "views"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "backend/payments/views.py": {
+      "filePath": "backend/payments/views.py",
+      "contentHash": "91d4bdef0d71e8b8a74ac8927c0db0327456d1939136e22080f774d941601074",
+      "functions": [
+        {
+          "name": "verify_payment",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date"
+          ]
+        },
+        {
+          "source": "rest_framework.decorators",
+          "specifiers": [
+            "api_view",
+            "permission_classes"
+          ]
+        },
+        {
+          "source": "rest_framework.permissions",
+          "specifiers": [
+            "IsAuthenticated"
+          ]
+        },
+        {
+          "source": "rest_framework.response",
+          "specifiers": [
+            "Response"
+          ]
+        }
+      ],
+      "exports": [
+        "verify_payment"
+      ],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/__init__.py": {
+      "filePath": "backend/products/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/admin.py": {
+      "filePath": "backend/products/admin.py",
+      "contentHash": "15d13e9332b04654039874bffa5bcfa07c0d8b883918b2dc67fb448549f168cf",
+      "functions": [],
+      "classes": [
+        {
+          "name": "SneakerSizeInline",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "SneakerImageInline",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "SneakerAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "BrandAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "CategoryAdmin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "ReviewAdmin",
+          "methods": [
+            "approve_reviews",
+            "reject_reviews"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib",
+          "specifiers": [
+            "admin"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerSize",
+            "SneakerImage",
+            "Wishlist",
+            "Review"
+          ]
+        }
+      ],
+      "exports": [
+        "SneakerSizeInline",
+        "SneakerImageInline",
+        "SneakerAdmin",
+        "BrandAdmin",
+        "CategoryAdmin",
+        "ReviewAdmin"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/apps.py": {
+      "filePath": "backend/products/apps.py",
+      "contentHash": "ca11fa56a9cf8855b892e930171f2aebfd7a0ab15f7bb90b2d5b4057146f1a96",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ProductsConfig",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.apps",
+          "specifiers": [
+            "AppConfig"
+          ]
+        }
+      ],
+      "exports": [
+        "ProductsConfig"
+      ],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/management/__init__.py": {
+      "filePath": "backend/products/management/__init__.py",
+      "contentHash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/management/commands/__init__.py": {
+      "filePath": "backend/products/management/commands/__init__.py",
+      "contentHash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/management/commands/bootstrap_products_catalog.py": {
+      "filePath": "backend/products/management/commands/bootstrap_products_catalog.py",
+      "contentHash": "2ea443f34d8009f088dc0355ec060049a2ec17a17672ae5e55881cb4581bb087",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Command",
+          "methods": [
+            "add_arguments",
+            "handle",
+            "_normalize_sizes_to_eu",
+            "_convert_us_size_value_to_eu_label",
+            "_decimal_to_label",
+            "_validate_catalog_integrity",
+            "_build_image_bytes"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 157
+        }
+      ],
+      "imports": [
+        {
+          "source": "base64",
+          "specifiers": [
+            "base64"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal",
+            "InvalidOperation"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "BytesIO"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "django.core.files.base",
+          "specifiers": [
+            "ContentFile"
+          ]
+        },
+        {
+          "source": "django.core.files.storage",
+          "specifiers": [
+            "default_storage"
+          ]
+        },
+        {
+          "source": "django.core.management",
+          "specifiers": [
+            "BaseCommand",
+            "CommandError",
+            "call_command"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerImage",
+            "SneakerSize"
+          ]
+        }
+      ],
+      "exports": [
+        "Command"
+      ],
+      "totalLines": 202,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/management/commands/prepare_demo_flow.py": {
+      "filePath": "backend/products/management/commands/prepare_demo_flow.py",
+      "contentHash": "b8855c85d3750173749b6067f4f071fcf0c59d7c89267b7221dbfee1efac3913",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Command",
+          "methods": [
+            "handle",
+            "_upsert_user",
+            "_clear_previous_demo_state",
+            "_prepare_products",
+            "_prepare_orders"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 180
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "timedelta"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "django.core.management.base",
+          "specifiers": [
+            "BaseCommand"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "transaction"
+          ]
+        },
+        {
+          "source": "django.utils",
+          "specifiers": [
+            "timezone"
+          ]
+        },
+        {
+          "source": "cart.models",
+          "specifiers": [
+            "CartItem"
+          ]
+        },
+        {
+          "source": "orders.models",
+          "specifiers": [
+            "Invoice",
+            "Order",
+            "ReturnRequest"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Review",
+            "Sneaker",
+            "SneakerSize",
+            "Wishlist"
+          ]
+        }
+      ],
+      "exports": [
+        "Command"
+      ],
+      "totalLines": 334,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/management/commands/seed_sneaker_reviews.py": {
+      "filePath": "backend/products/management/commands/seed_sneaker_reviews.py",
+      "contentHash": "dc3a7221a3110f3e47b9e0164af4bec9dc35151f4b5d0c70ae44b7090508e068",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Command",
+          "methods": [
+            "add_arguments",
+            "handle",
+            "_ensure_seed_customers"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 112
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "django.core.management.base",
+          "specifiers": [
+            "BaseCommand"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Review",
+            "Sneaker"
+          ]
+        }
+      ],
+      "exports": [
+        "Command"
+      ],
+      "totalLines": 180,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/management/commands/seed_sneakers_with_images.py": {
+      "filePath": "backend/products/management/commands/seed_sneakers_with_images.py",
+      "contentHash": "601df8c179b39ab294689a6a3131b3ea411b62260b3404626fb3fd72c0027433",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Command",
+          "methods": [
+            "add_arguments",
+            "handle",
+            "_get_brand",
+            "_get_category",
+            "_create_sizes",
+            "_create_images",
+            "_build_image_bytes"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 128
+        }
+      ],
+      "imports": [
+        {
+          "source": "base64",
+          "specifiers": [
+            "base64"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "BytesIO"
+          ]
+        },
+        {
+          "source": "django.core.files.base",
+          "specifiers": [
+            "ContentFile"
+          ]
+        },
+        {
+          "source": "django.core.management.base",
+          "specifiers": [
+            "BaseCommand"
+          ]
+        },
+        {
+          "source": "django.utils.text",
+          "specifiers": [
+            "slugify"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerImage",
+            "SneakerSize"
+          ]
+        }
+      ],
+      "exports": [
+        "Command"
+      ],
+      "totalLines": 177,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/models.py": {
+      "filePath": "backend/products/models.py",
+      "contentHash": "18b3bf94ed20d7245d25a374f8433d5ea95784091fca5937de1c47b83bb64aab",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Brand",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "Category",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "Sneaker",
+          "methods": [
+            "__str__",
+            "total_stock",
+            "is_in_stock",
+            "discounted_price"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 111
+        },
+        {
+          "name": "SneakerSize",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "SneakerImage",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "Wishlist",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "Review",
+          "methods": [
+            "__str__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 46
+        }
+      ],
+      "imports": [
+        {
+          "source": "django.db",
+          "specifiers": [
+            "models"
+          ]
+        },
+        {
+          "source": "django.conf",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "django.core.validators",
+          "specifiers": [
+            "MinValueValidator",
+            "MaxValueValidator"
+          ]
+        }
+      ],
+      "exports": [
+        "Brand",
+        "Category",
+        "Sneaker",
+        "SneakerSize",
+        "SneakerImage",
+        "Wishlist",
+        "Review"
+      ],
+      "totalLines": 287,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/pricing.py": {
+      "filePath": "backend/products/pricing.py",
+      "contentHash": "c082d00e30e7aa6101910a0a9fe6b6cdac29394094ffb8603dc9a4a837dc7e5e",
+      "functions": [
+        {
+          "name": "to_decimal",
+          "params": [
+            "value",
+            "default"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "calculate_discounted_price",
+          "params": [
+            "price",
+            "discount_percentage"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "effective_unit_price",
+          "params": [
+            "sneaker"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "format_money",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "format_currency",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "is_manager_user",
+          "params": [
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "find_blocked_pricing_fields",
+          "params": [
+            "data",
+            "allow_cost_price"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "build_media_url",
+          "params": [
+            "request",
+            "file_field"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "sanitize_image_url",
+          "params": [
+            "url"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal",
+            "InvalidOperation",
+            "ROUND_HALF_UP"
+          ]
+        },
+        {
+          "source": "django.conf",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "to_decimal",
+        "calculate_discounted_price",
+        "effective_unit_price",
+        "format_money",
+        "format_currency",
+        "is_manager_user",
+        "find_blocked_pricing_fields",
+        "build_media_url",
+        "sanitize_image_url"
+      ],
+      "totalLines": 124,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/querysets.py": {
+      "filePath": "backend/products/querysets.py",
+      "contentHash": "28ec2e111ecf40c44003e3a4a331ec169a94aad153fec670febe0c096891725e",
+      "functions": [
+        {
+          "name": "sneaker_summary_queryset",
+          "params": [
+            "queryset"
+          ],
+          "exported": true,
+          "lineCount": 65
+        },
+        {
+          "name": "sneaker_detail_queryset",
+          "params": [
+            "queryset"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "django.db.models",
+          "specifiers": [
+            "Avg",
+            "BooleanField",
+            "Case",
+            "Count",
+            "FloatField",
+            "IntegerField",
+            "OuterRef",
+            "Subquery",
+            "TextField",
+            "Value",
+            "Sum",
+            "When"
+          ]
+        },
+        {
+          "source": "django.db.models.functions",
+          "specifiers": [
+            "Coalesce",
+            "Round"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Review",
+            "SneakerImage",
+            "SneakerSize"
+          ]
+        }
+      ],
+      "exports": [
+        "sneaker_summary_queryset",
+        "sneaker_detail_queryset"
+      ],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/serializers.py": {
+      "filePath": "backend/products/serializers.py",
+      "contentHash": "ad1a03d9ea11b6f8a974cfdd4beb1463b0087d90d81ee1df8e1e5e515ec3d04e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BrandSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "CategorySerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "SneakerSizeSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "SneakerSizeStockSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SneakerSizeCreateSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "SneakerPriceUpdateSerializer",
+          "methods": [
+            "validate"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "SneakerBatchDiscountSerializer",
+          "methods": [
+            "validate_product_ids"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "SneakerImageSerializer",
+          "methods": [
+            "get_image_url"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "SneakerImageManageSerializer",
+          "methods": [
+            "get_image_url"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "SneakerListSerializer",
+          "methods": [
+            "to_representation",
+            "get_primary_image"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 59
+        },
+        {
+          "name": "SneakerDetailSerializer",
+          "methods": [
+            "to_representation"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "ReviewSerializer",
+          "methods": [
+            "get_customer_name"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "WishlistSerializer",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "imports": [
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "serializers"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerSize",
+            "SneakerImage",
+            "Wishlist",
+            "Review"
+          ]
+        },
+        {
+          "source": ".pricing",
+          "specifiers": [
+            "build_media_url",
+            "is_manager_user"
+          ]
+        }
+      ],
+      "exports": [
+        "BrandSerializer",
+        "CategorySerializer",
+        "SneakerSizeSerializer",
+        "SneakerSizeStockSerializer",
+        "SneakerSizeCreateSerializer",
+        "SneakerPriceUpdateSerializer",
+        "SneakerBatchDiscountSerializer",
+        "SneakerImageSerializer",
+        "SneakerImageManageSerializer",
+        "SneakerListSerializer",
+        "SneakerDetailSerializer",
+        "ReviewSerializer",
+        "WishlistSerializer"
+      ],
+      "totalLines": 251,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/tests.py": {
+      "filePath": "backend/products/tests.py",
+      "contentHash": "85b97d6f8c011aec51c1eb12faa4d7a2c1b5f88eb8873c40a6128f4f85ba0b05",
+      "functions": [],
+      "classes": [
+        {
+          "name": "SneakerListApiTests",
+          "methods": [
+            "setUp",
+            "_create_sneaker",
+            "test_search_matches_name_and_description",
+            "test_brand_and_category_support_multi_select_or",
+            "test_size_filter_uses_repeated_params_and_includes_zero_stock_sizes",
+            "test_price_filters_and_ordering",
+            "test_pagination_with_filters",
+            "test_size_options_endpoint_returns_distinct_sizes",
+            "test_list_payload_exposes_demo_product_metadata_and_review_summary",
+            "test_list_endpoint_keeps_query_count_small_for_review_summary"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 205
+        },
+        {
+          "name": "DemoFlowCommandTests",
+          "methods": [
+            "test_prepare_demo_flow_creates_deterministic_stock_examples_idempotently"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 98
+        },
+        {
+          "name": "ProductManagerWorkflowApiTests",
+          "methods": [
+            "setUp",
+            "_sample_png",
+            "test_pending_reviews_endpoint_permissions_and_payload",
+            "test_review_management_list_filter_delete_and_clear_rejected",
+            "test_category_and_brand_patch_editing_and_unique_validation",
+            "test_sneaker_size_stock_patch_permissions_and_validation",
+            "test_sneaker_size_create_and_duplicate_validation",
+            "test_product_manager_can_toggle_active_state_via_patch",
+            "test_product_manager_cannot_patch_pricing_fields",
+            "test_soft_delete_and_include_inactive_inventory",
+            "test_image_upload_primary_switch_and_delete_fallback",
+            "test_review_create_and_moderation_regression",
+            "test_rating_is_immediate_but_comments_require_moderation",
+            "test_rejected_comment_stays_hidden_while_rating_remains_counted"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 498
+        },
+        {
+          "name": "SalesManagerPricingApiTests",
+          "methods": [
+            "setUp",
+            "test_sales_manager_set_price_sends_discount_email_to_wishlist_customers",
+            "test_set_price_rejects_non_sales_manager",
+            "test_batch_discount_updates_products_and_reports_notification_count",
+            "test_batch_discount_validates_empty_product_list",
+            "test_batch_discount_rejects_invalid_ids",
+            "test_batch_discount_rejects_discount_above_hundred",
+            "test_batch_discount_keeps_price_changes_when_notification_fails",
+            "test_set_price_rejects_non_numeric_discount",
+            "test_set_price_rejects_discount_above_hundred",
+            "test_set_price_rejects_negative_price"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 193
+        }
+      ],
+      "imports": [
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "timedelta"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "BytesIO"
+          ]
+        },
+        {
+          "source": "unittest.mock",
+          "specifiers": [
+            "patch"
+          ]
+        },
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "django.core",
+          "specifiers": [
+            "mail"
+          ]
+        },
+        {
+          "source": "django.core.management",
+          "specifiers": [
+            "call_command"
+          ]
+        },
+        {
+          "source": "django.core.files.uploadedfile",
+          "specifiers": [
+            "SimpleUploadedFile"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "connection"
+          ]
+        },
+        {
+          "source": "django.test.utils",
+          "specifiers": [
+            "CaptureQueriesContext"
+          ]
+        },
+        {
+          "source": "django.test",
+          "specifiers": [
+            "override_settings"
+          ]
+        },
+        {
+          "source": "django.utils",
+          "specifiers": [
+            "timezone"
+          ]
+        },
+        {
+          "source": "orders.models",
+          "specifiers": [
+            "Invoice",
+            "Order"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image"
+          ]
+        },
+        {
+          "source": "rest_framework.test",
+          "specifiers": [
+            "APITestCase"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerImage",
+            "SneakerSize",
+            "Wishlist",
+            "Review"
+          ]
+        }
+      ],
+      "exports": [
+        "SneakerListApiTests",
+        "DemoFlowCommandTests",
+        "ProductManagerWorkflowApiTests",
+        "SalesManagerPricingApiTests"
+      ],
+      "totalLines": 1021,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/urls.py": {
+      "filePath": "backend/products/urls.py",
+      "contentHash": "1e1203d345aa69d7e3c1094e603eb2d10f7e1ffaff393620b8980f005d981793",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "django.urls",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": ".",
+          "specifiers": [
+            "views"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "backend/products/views.py": {
+      "filePath": "backend/products/views.py",
+      "contentHash": "5e27fe6df0c5e7ca8ee15485199a6ad77f2062e80f465dc4be87842fec7eccc2",
+      "functions": [
+        {
+          "name": "send_discount_email",
+          "params": [
+            "customer_email",
+            "sneaker",
+            "connection"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "notify_discount_watchers",
+          "params": [
+            "sneaker",
+            "connection"
+          ],
+          "exported": true,
+          "lineCount": 42
+        },
+        {
+          "name": "ensure_primary_image",
+          "params": [
+            "sneaker",
+            "preferred_image_id"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "_parse_int_list",
+          "params": [
+            "raw_values",
+            "param_name"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "_parse_decimal_param",
+          "params": [
+            "raw",
+            "param_name"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "set_sneaker_price",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "batch_discount_sneakers",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 60
+        },
+        {
+          "name": "wishlist_remove",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "clear_rejected_reviews",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "moderate_review",
+          "params": [
+            "request",
+            "pk"
+          ],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [
+        {
+          "name": "BrandListCreateView",
+          "methods": [
+            "get_permissions"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "BrandDetailView",
+          "methods": [
+            "get_permissions",
+            "destroy"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "CategoryListCreateView",
+          "methods": [
+            "get_permissions"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "CategoryDetailView",
+          "methods": [
+            "get_permissions"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "SneakerListView",
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 61
+        },
+        {
+          "name": "SneakerSizeOptionsView",
+          "methods": [
+            "get"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "SneakerDetailView",
+          "methods": [
+            "get_queryset",
+            "get_permissions",
+            "update",
+            "retrieve",
+            "destroy"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "SneakerCreateView",
+          "methods": [
+            "create"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "SneakerSizeStockUpdateView",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SneakerSizeCreateView",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "SneakerImageCreateView",
+          "methods": [
+            "perform_create"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "SneakerImageDetailView",
+          "methods": [
+            "perform_update",
+            "destroy"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "WishlistView",
+          "methods": [
+            "get_queryset",
+            "create"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "ReviewListView",
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "ReviewCreateView",
+          "methods": [
+            "create"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "PendingReviewListView",
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "ReviewManagementListView",
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "ReviewDeleteView",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal",
+            "InvalidOperation"
+          ]
+        },
+        {
+          "source": "django.conf",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "django.core.mail",
+          "specifiers": [
+            "EmailMessage",
+            "get_connection"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "IntegrityError",
+            "transaction"
+          ]
+        },
+        {
+          "source": "django.db.models",
+          "specifiers": [
+            "DecimalField",
+            "ExpressionWrapper",
+            "F",
+            "Prefetch",
+            "ProtectedError",
+            "Q"
+          ]
+        },
+        {
+          "source": "django.db.models.functions",
+          "specifiers": [
+            "Coalesce"
+          ]
+        },
+        {
+          "source": "django.http",
+          "specifiers": [
+            "Http404"
+          ]
+        },
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "filters",
+            "generics",
+            "status"
+          ]
+        },
+        {
+          "source": "rest_framework.decorators",
+          "specifiers": [
+            "api_view",
+            "permission_classes"
+          ]
+        },
+        {
+          "source": "rest_framework.exceptions",
+          "specifiers": [
+            "ValidationError"
+          ]
+        },
+        {
+          "source": "rest_framework.parsers",
+          "specifiers": [
+            "FormParser",
+            "JSONParser",
+            "MultiPartParser"
+          ]
+        },
+        {
+          "source": "rest_framework.permissions",
+          "specifiers": [
+            "AllowAny"
+          ]
+        },
+        {
+          "source": "rest_framework.response",
+          "specifiers": [
+            "Response"
+          ]
+        },
+        {
+          "source": "config.permissions",
+          "specifiers": [
+            "IsCustomer",
+            "IsProductManager",
+            "IsSalesManager"
+          ]
+        },
+        {
+          "source": ".models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Review",
+            "Sneaker",
+            "SneakerImage",
+            "SneakerSize",
+            "Wishlist"
+          ]
+        },
+        {
+          "source": ".pricing",
+          "specifiers": [
+            "find_blocked_pricing_fields",
+            "format_currency",
+            "is_manager_user"
+          ]
+        },
+        {
+          "source": ".querysets",
+          "specifiers": [
+            "sneaker_detail_queryset",
+            "sneaker_summary_queryset"
+          ]
+        },
+        {
+          "source": ".serializers",
+          "specifiers": [
+            "BrandSerializer",
+            "CategorySerializer",
+            "ReviewSerializer",
+            "SneakerBatchDiscountSerializer",
+            "SneakerDetailSerializer",
+            "SneakerImageManageSerializer",
+            "SneakerListSerializer",
+            "SneakerPriceUpdateSerializer",
+            "SneakerSizeCreateSerializer",
+            "SneakerSizeStockSerializer",
+            "WishlistSerializer"
+          ]
+        }
+      ],
+      "exports": [
+        "send_discount_email",
+        "notify_discount_watchers",
+        "ensure_primary_image",
+        "_parse_int_list",
+        "_parse_decimal_param",
+        "BrandListCreateView",
+        "BrandDetailView",
+        "CategoryListCreateView",
+        "CategoryDetailView",
+        "SneakerListView",
+        "SneakerSizeOptionsView",
+        "SneakerDetailView",
+        "SneakerCreateView",
+        "SneakerSizeStockUpdateView",
+        "SneakerSizeCreateView",
+        "SneakerImageCreateView",
+        "SneakerImageDetailView",
+        "set_sneaker_price",
+        "batch_discount_sneakers",
+        "WishlistView",
+        "wishlist_remove",
+        "ReviewListView",
+        "ReviewCreateView",
+        "PendingReviewListView",
+        "ReviewManagementListView",
+        "ReviewDeleteView",
+        "clear_rejected_reviews",
+        "moderate_review"
+      ],
+      "totalLines": 717,
+      "hasStructuralAnalysis": true
+    },
+    "backend/requirements.txt": {
+      "filePath": "backend/requirements.txt",
+      "contentHash": "e6bb4c52351bf9782c2a0fff40bc7f5aede3666a891be1e832cb8e7fa23794e9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "backend/seed.py": {
+      "filePath": "backend/seed.py",
+      "contentHash": "bb3bb2a47add941b95996c058280a18af50a3fdb4a11d00483334033f6a2f489",
+      "functions": [
+        {
+          "name": "create_user",
+          "params": [
+            "email",
+            "username",
+            "first",
+            "last",
+            "role",
+            "password",
+            "**kwargs"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "django",
+          "specifiers": [
+            "django"
+          ]
+        },
+        {
+          "source": "accounts.models",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Sneaker",
+            "SneakerSize",
+            "SneakerImage"
+          ]
+        }
+      ],
+      "exports": [
+        "create_user"
+      ],
+      "totalLines": 418,
+      "hasStructuralAnalysis": true
+    },
+    "backend/tests_demo_unit.py": {
+      "filePath": "backend/tests_demo_unit.py",
+      "contentHash": "46cbcdf764acec01b9fcb2189e5fef2c793d1e2eb79150d52bcdc936f83d9801",
+      "functions": [],
+      "classes": [
+        {
+          "name": "TestTimeoutExpired",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "DemoDataMixin",
+          "methods": [
+            "setUpTestData",
+            "setUp",
+            "tearDown"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "AccountAndProfileUnitTests",
+          "methods": [
+            "test_01_user_label_shows_email_and_role",
+            "test_02_role_flags_mark_customer_and_exclude_manager_roles",
+            "test_03_complete_customer_profile_returns_no_checkout_errors",
+            "test_04_blank_tax_id_and_address_are_flagged_for_customers",
+            "test_05_manager_accounts_skip_customer_checkout_validation"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 76
+        },
+        {
+          "name": "ProductModelUnitTests",
+          "methods": [
+            "test_06_brand_string_returns_brand_name",
+            "test_07_category_string_returns_category_name",
+            "test_08_total_stock_adds_inventory_from_all_sizes",
+            "test_09_is_in_stock_becomes_false_when_inventory_reaches_zero",
+            "test_10_discounted_price_applies_percentage_discount",
+            "test_11_discounted_price_is_none_when_base_price_is_missing",
+            "test_12_size_label_includes_size_system_size_and_stock",
+            "test_13_duplicate_wishlist_entry_raises_integrity_error",
+            "test_14_review_rating_above_five_raises_validation_error"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 119
+        },
+        {
+          "name": "SerializerValidationUnitTests",
+          "methods": [
+            "test_15_registration_serializer_hashes_password_and_forces_customer_role",
+            "test_16_registration_serializer_rejects_weak_passwords",
+            "test_17_change_password_serializer_accepts_matching_new_passwords",
+            "test_18_change_password_serializer_rejects_mismatched_confirmation",
+            "test_19_price_update_serializer_requires_price_or_discount",
+            "test_20_price_update_serializer_rejects_discount_above_hundred"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "CartUnitTests",
+          "methods": [
+            "test_21_add_cart_item_serializer_rejects_zero_quantity",
+            "test_22_cart_serializer_returns_item_count_and_total_cost"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "OrderFlowUnitTests",
+          "methods": [
+            "test_23_order_item_subtotal_multiplies_unit_price_by_quantity",
+            "test_24_order_calculate_total_rebuilds_total_from_all_items",
+            "test_25_order_creation_finishes_within_timeout_and_creates_side_effects"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 89
+        }
+      ],
+      "imports": [
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "signal",
+          "specifiers": [
+            "signal"
+          ]
+        },
+        {
+          "source": "types",
+          "specifiers": [
+            "SimpleNamespace"
+          ]
+        },
+        {
+          "source": "django.contrib.auth",
+          "specifiers": [
+            "get_user_model"
+          ]
+        },
+        {
+          "source": "django.core.exceptions",
+          "specifiers": [
+            "ValidationError"
+          ]
+        },
+        {
+          "source": "django.db",
+          "specifiers": [
+            "IntegrityError"
+          ]
+        },
+        {
+          "source": "django.test",
+          "specifiers": [
+            "TestCase"
+          ]
+        },
+        {
+          "source": "rest_framework",
+          "specifiers": [
+            "serializers"
+          ]
+        },
+        {
+          "source": "accounts.serializers",
+          "specifiers": [
+            "ChangePasswordSerializer",
+            "UserRegistrationSerializer"
+          ]
+        },
+        {
+          "source": "accounts.validators",
+          "specifiers": [
+            "get_customer_profile_errors"
+          ]
+        },
+        {
+          "source": "cart.models",
+          "specifiers": [
+            "Cart",
+            "CartItem"
+          ]
+        },
+        {
+          "source": "cart.serializers",
+          "specifiers": [
+            "AddCartItemSerializer",
+            "CartSerializer"
+          ]
+        },
+        {
+          "source": "orders.models",
+          "specifiers": [
+            "Invoice",
+            "Order",
+            "OrderItem"
+          ]
+        },
+        {
+          "source": "orders.serializers",
+          "specifiers": [
+            "OrderCreateSerializer"
+          ]
+        },
+        {
+          "source": "products.models",
+          "specifiers": [
+            "Brand",
+            "Category",
+            "Review",
+            "Sneaker",
+            "SneakerSize",
+            "Wishlist"
+          ]
+        },
+        {
+          "source": "products.serializers",
+          "specifiers": [
+            "SneakerPriceUpdateSerializer"
+          ]
+        }
+      ],
+      "exports": [
+        "TestTimeoutExpired",
+        "DemoDataMixin",
+        "AccountAndProfileUnitTests",
+        "ProductModelUnitTests",
+        "SerializerValidationUnitTests",
+        "CartUnitTests",
+        "OrderFlowUnitTests"
+      ],
+      "totalLines": 518,
+      "hasStructuralAnalysis": true
+    },
+    "cs308_backend_documentation.md": {
+      "filePath": "cs308_backend_documentation.md",
+      "contentHash": "c41b52496228bfeeeac5e1fb9d014e091d7b11919f258d6e48ae19792e63f18a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1849,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/.env.example": {
+      "filePath": "frontend/.env.example",
+      "contentHash": "eaa8503379c11ade6ef8d7b77ef64e8d9772ce183cc7704ebc42a58b2f358693",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/README.md": {
+      "filePath": "frontend/README.md",
+      "contentHash": "4c7b74eb2adf94cc2adff9bda0e60b564e234cb478aa3f170409bb6c1b3681f2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/eslint.config.js": {
+      "filePath": "frontend/eslint.config.js",
+      "contentHash": "34e704eccd896fdc2ac3fe33fface268e95c3f5616c7893617e17841741be0e3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@eslint/js",
+          "specifiers": [
+            "js"
+          ]
+        },
+        {
+          "source": "globals",
+          "specifiers": [
+            "globals"
+          ]
+        },
+        {
+          "source": "eslint-plugin-react-hooks",
+          "specifiers": [
+            "reactHooks"
+          ]
+        },
+        {
+          "source": "eslint-plugin-react-refresh",
+          "specifiers": [
+            "reactRefresh"
+          ]
+        },
+        {
+          "source": "eslint/config",
+          "specifiers": [
+            "defineConfig",
+            "globalIgnores"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/index.html": {
+      "filePath": "frontend/index.html",
+      "contentHash": "7d3e585240a5148f9f861e2600066baa57a67a5fa9f633f99330e587845ad648",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/package.json": {
+      "filePath": "frontend/package.json",
+      "contentHash": "79adcaa97c42fae2f5f06ed397b5fda1c5a077dcc4e36bbd06d7a6b637e47192",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/public/shoes/550whitegreen.avif": {
+      "filePath": "frontend/public/shoes/550whitegreen.avif",
+      "contentHash": "d4341c609cef970c97b6cc1aca953cea0a25960b650c1e6fccc5aed05d435c98",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/public/shoes/airmax97.webp": {
+      "filePath": "frontend/public/shoes/airmax97.webp",
+      "contentHash": "550e5ebbb03b4a751994192f28adea1f5a9cde7386799fbc6d1425aeac6de8b2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 247,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/public/shoes/am97.avif": {
+      "filePath": "frontend/public/shoes/am97.avif",
+      "contentHash": "bdc549048242e78be8c704aac1fa4a67b4a1a0633c1d51414c9453f25a4860d9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 81,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/public/shoes/chuck70hi.webp": {
+      "filePath": "frontend/public/shoes/chuck70hi.webp",
+      "contentHash": "600810728b9596cbc117195c109ed9c9fb6d7e142cbb9d707b7b3248ceb2af16",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 544,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/public/shoes/ultraboost.avif": {
+      "filePath": "frontend/public/shoes/ultraboost.avif",
+      "contentHash": "62fe540782a6a1f1e2e2d686acad3a9612443a2d52ea56f5613e68f63fd02adb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 64,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/App.jsx": {
+      "filePath": "frontend/src/App.jsx",
+      "contentHash": "4f1d7648b53413c069cd341f1cb2a402a03aa00f2656eaafcef713f05462514d",
+      "functions": [
+        {
+          "name": "normalizeCart",
+          "params": [
+            "cart"
+          ],
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "AppRoutes",
+          "params": [],
+          "exported": false,
+          "lineCount": 297
+        },
+        {
+          "name": "App",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "lazy",
+            "Suspense",
+            "useCallback",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "BrowserRouter",
+            "Link",
+            "Navigate",
+            "Route",
+            "Routes"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "CheckCircle2",
+            "X"
+          ]
+        },
+        {
+          "source": "./lib/auth",
+          "specifiers": [
+            "AuthProvider",
+            "RequireRole",
+            "useAuth"
+          ]
+        },
+        {
+          "source": "./lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        },
+        {
+          "source": "./utils/cart",
+          "specifiers": [
+            "addToGuestCart",
+            "clearGuestCart",
+            "getGuestCart",
+            "mergeGuestCartToServer",
+            "removeGuestCartItem",
+            "toCartPayload",
+            "updateGuestCartItem"
+          ]
+        },
+        {
+          "source": "./pages/CartPage",
+          "specifiers": [
+            "CartPage"
+          ]
+        },
+        {
+          "source": "./pages/HomePage",
+          "specifiers": [
+            "HomePage"
+          ]
+        },
+        {
+          "source": "./pages/LoginPage",
+          "specifiers": [
+            "LoginPage"
+          ]
+        },
+        {
+          "source": "./pages/OrdersPage",
+          "specifiers": [
+            "OrdersPage"
+          ]
+        },
+        {
+          "source": "./pages/SignupPage",
+          "specifiers": [
+            "SignupPage"
+          ]
+        },
+        {
+          "source": "./pages/SneakerDetail",
+          "specifiers": [
+            "SneakerDetail"
+          ]
+        },
+        {
+          "source": "./pages/WishlistPage",
+          "specifiers": [
+            "WishlistPage"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 359,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/api.js": {
+      "filePath": "frontend/src/api.js",
+      "contentHash": "8114941523820d00badecb5060cf118ea67b62b116f08c53996cac12323aa646",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "axios",
+          "specifiers": [
+            "axios"
+          ]
+        },
+        {
+          "source": "./utils/apiBase",
+          "specifiers": [
+            "API_BASE_URL"
+          ]
+        },
+        {
+          "source": "./lib/http",
+          "specifiers": [
+            "refreshAccessToken"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/Navbar.jsx": {
+      "filePath": "frontend/src/components/Navbar.jsx",
+      "contentHash": "49a5e5a4ca5cb2235d3168838bdd2b6d38657ba383ca26724d6ff56eb4f1d88e",
+      "functions": [
+        {
+          "name": "Navbar",
+          "params": [],
+          "exported": false,
+          "lineCount": 128
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useLocation",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Heart",
+            "LayoutDashboard",
+            "LogOut",
+            "Package",
+            "ShoppingBag",
+            "TrendingUp"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 143,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/ReviewSubmissionForm.jsx": {
+      "filePath": "frontend/src/components/ReviewSubmissionForm.jsx",
+      "contentHash": "863ae5dc22b5fd584d608342a4abfa47dbed2fefc5f66348d7817f7dd4272fe9",
+      "functions": [
+        {
+          "name": "ReviewSubmissionForm",
+          "params": [],
+          "exported": false,
+          "lineCount": 99
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Star"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/RoleDashboardLayout.jsx": {
+      "filePath": "frontend/src/components/RoleDashboardLayout.jsx",
+      "contentHash": "684baa2d6a337163e61ed11dc492272018f84b3f3285772533045a67b35df693",
+      "functions": [
+        {
+          "name": "RoleDashboardLayout",
+          "params": [],
+          "exported": false,
+          "lineCount": 53
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./Navbar",
+          "specifiers": [
+            "Navbar"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/ShoeSlider.jsx": {
+      "filePath": "frontend/src/components/ShoeSlider.jsx",
+      "contentHash": "77111399131e808d48bb974881ad95672cef09b1bfcbeab9dcb2a8169f96e7a0",
+      "functions": [
+        {
+          "name": "ShoeSlider",
+          "params": [],
+          "exported": false,
+          "lineCount": 128
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowLeft",
+            "ArrowRight"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "formatCurrency"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 137,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/SizePickerDialog.jsx": {
+      "filePath": "frontend/src/components/SizePickerDialog.jsx",
+      "contentHash": "3a216021e7f317961353b01244f310e94c111368c55a2731b962fd25a447d687",
+      "functions": [
+        {
+          "name": "formatSizeLabel",
+          "params": [
+            "size"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "SizePickerDialog",
+          "params": [],
+          "exported": false,
+          "lineCount": 146
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "./ui/Dialog",
+          "specifiers": [
+            "Dialog"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 159,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/SneakerCard.jsx": {
+      "filePath": "frontend/src/components/SneakerCard.jsx",
+      "contentHash": "8012ec2fd305f262ef2fc0bf86793a9f3525aa275dad98b4e6da9ecb1d3488c1",
+      "functions": [
+        {
+          "name": "SneakerCard",
+          "params": [],
+          "exported": false,
+          "lineCount": 165
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Heart",
+            "ShoppingBag",
+            "Star"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "formatCurrency"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 174,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/manager/CategoryManagementTab.jsx": {
+      "filePath": "frontend/src/components/manager/CategoryManagementTab.jsx",
+      "contentHash": "47ea5810a815519ce55a5dd02654abd3e1eafe620ed9d04db6585c81df1907ee",
+      "functions": [
+        {
+          "name": "normalizeList",
+          "params": [
+            "payload"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "CategoryManagementTab",
+          "params": [],
+          "exported": false,
+          "lineCount": 531
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../utils/http",
+          "specifiers": [
+            "fetchJson"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 558,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/manager/DeliveryManagementTab.jsx": {
+      "filePath": "frontend/src/components/manager/DeliveryManagementTab.jsx",
+      "contentHash": "4302c1113c7787fb2de86ab230229ce37634e34ea6b6afabd7ad841c9f341272",
+      "functions": [
+        {
+          "name": "normalizeList",
+          "params": [
+            "payload"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "fmtCurrency",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "fmtDate",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "getDeliveryStatus",
+          "params": [
+            "order"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "getDeliveryStatusLabel",
+          "params": [
+            "order"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "mapSection",
+          "params": [
+            "order"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "formatProductIds",
+          "params": [
+            "order"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "totalQuantity",
+          "params": [
+            "order"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "mapDeliveryRow",
+          "params": [
+            "delivery"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "DeliveryManagementTab",
+          "params": [],
+          "exported": false,
+          "lineCount": 338
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../utils/http",
+          "specifiers": [
+            "fetchJson"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 447,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/manager/ProductManagementTab.jsx": {
+      "filePath": "frontend/src/components/manager/ProductManagementTab.jsx",
+      "contentHash": "ae64cb7b4a0bc7d9db6800c7d58b6c5b601cfd18c47fac8617fdeef04bbefdf9",
+      "functions": [
+        {
+          "name": "normalizeList",
+          "params": [
+            "payload"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "ProductManagementTab",
+          "params": [],
+          "exported": false,
+          "lineCount": 1081
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "formatCurrency"
+          ]
+        },
+        {
+          "source": "../../utils/http",
+          "specifiers": [
+            "API_BASE_URL",
+            "fetchJson",
+            "parseErrorMessage"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 1159,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/manager/ReviewModerationTab.jsx": {
+      "filePath": "frontend/src/components/manager/ReviewModerationTab.jsx",
+      "contentHash": "8ef0434176151196180c2b788fb24397ede610b35ecb68e86c918043ae3ac081",
+      "functions": [
+        {
+          "name": "normalizeList",
+          "params": [
+            "payload"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "renderStars",
+          "params": [
+            "rating"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "ReviewModerationTab",
+          "params": [],
+          "exported": false,
+          "lineCount": 241
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "../ui/Dialog",
+          "specifiers": [
+            "ConfirmDialog"
+          ]
+        },
+        {
+          "source": "../../utils/http",
+          "specifiers": [
+            "fetchJson"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 263,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/sales/InvoiceManagementTab.jsx": {
+      "filePath": "frontend/src/components/sales/InvoiceManagementTab.jsx",
+      "contentHash": "c2186d4aaa5cb9dd46d336ee98555ba1c7dea4e04811a148cf2f0b17d7439f34",
+      "functions": [
+        {
+          "name": "normalizeList",
+          "params": [
+            "payload"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "fmtCurrency",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "fmtDate",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "statusClass",
+          "params": [
+            "status"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "isoDateDaysAgo",
+          "params": [
+            "daysAgo"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "escapeHtml",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "buildInvoicePrintHtml",
+          "params": [
+            "invoice"
+          ],
+          "exported": false,
+          "lineCount": 49
+        },
+        {
+          "name": "InvoiceManagementTab",
+          "params": [],
+          "exported": false,
+          "lineCount": 311
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "extractErrorMessage"
+          ]
+        },
+        {
+          "source": "../../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        },
+        {
+          "source": "../../utils/http",
+          "specifiers": [
+            "fetchJson"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 425,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/sales/PricingDiscountsTab.jsx": {
+      "filePath": "frontend/src/components/sales/PricingDiscountsTab.jsx",
+      "contentHash": "4d1fca098fc4efd50b38dff66ade64cb8592c8813c13879a2e6f2eba3b52c20e",
+      "functions": [
+        {
+          "name": "normalizePage",
+          "params": [
+            "payload"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "fmtCurrency",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "fmtPercent",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "salePrice",
+          "params": [
+            "product",
+            "draft"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "normalizeProduct",
+          "params": [
+            "product"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "notificationText",
+          "params": [
+            "count"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "PricingDiscountsTab",
+          "params": [],
+          "exported": false,
+          "lineCount": 372
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../utils/http",
+          "specifiers": [
+            "fetchJson"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 437,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/sales/ReturnRequestsTab.jsx": {
+      "filePath": "frontend/src/components/sales/ReturnRequestsTab.jsx",
+      "contentHash": "7cb6b90c989a651a468e6156f1c881b38578c9bfe57e6a6d9e34626bba4dc4c8",
+      "functions": [
+        {
+          "name": "normalizeList",
+          "params": [
+            "payload"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "fmtCurrency",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "fmtDate",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "titleStatus",
+          "params": [
+            "status"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "ReturnRequestsTab",
+          "params": [],
+          "exported": false,
+          "lineCount": 241
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../utils/http",
+          "specifiers": [
+            "fetchJson"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 282,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/sales/RevenueProfitTab.jsx": {
+      "filePath": "frontend/src/components/sales/RevenueProfitTab.jsx",
+      "contentHash": "7434236ae7b0f663e721d6c09d1aa50655ea36f229a600b963ad4a036928ecee",
+      "functions": [
+        {
+          "name": "fmtInteger",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "mapChartRow",
+          "params": [
+            "row"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "RevenueProfitTab",
+          "params": [],
+          "exported": false,
+          "lineCount": 203
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "RefreshCw"
+          ]
+        },
+        {
+          "source": "recharts",
+          "specifiers": [
+            "CartesianGrid",
+            "Legend",
+            "Line",
+            "LineChart",
+            "ResponsiveContainer",
+            "Tooltip",
+            "XAxis",
+            "YAxis"
+          ]
+        },
+        {
+          "source": "../../lib/format",
+          "specifiers": [
+            "extractErrorMessage",
+            "formatCurrency",
+            "localIsoDateDaysAgo"
+          ]
+        },
+        {
+          "source": "../../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 240,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/ui/Dialog.jsx": {
+      "filePath": "frontend/src/components/ui/Dialog.jsx",
+      "contentHash": "1208c48090e79a023dc6b3f11fdaf7572501935aa32214612bf32d1f26a5a70c",
+      "functions": [
+        {
+          "name": "Dialog",
+          "params": [],
+          "exported": true,
+          "lineCount": 103
+        },
+        {
+          "name": "ConfirmDialog",
+          "params": [],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useId",
+            "useRef"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "X"
+          ]
+        }
+      ],
+      "exports": [
+        "Dialog",
+        "ConfirmDialog"
+      ],
+      "totalLines": 159,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/index.css": {
+      "filePath": "frontend/src/index.css",
+      "contentHash": "24bb954449ca5980fc7210477f587c04e9cb7238b30976ffce89985b361404a2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2962,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/lib/auth.jsx": {
+      "filePath": "frontend/src/lib/auth.jsx",
+      "contentHash": "f496822e63ae8e99c577bdea6538d7f0cb8d19178f8e3bdd49c0c51e452e7d9c",
+      "functions": [
+        {
+          "name": "getRoleLandingRoute",
+          "params": [
+            "role"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "AuthProvider",
+          "params": [],
+          "exported": true,
+          "lineCount": 92
+        },
+        {
+          "name": "useAuth",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "RequireRole",
+          "params": [],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "createContext",
+            "useCallback",
+            "useContext",
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Navigate",
+            "useLocation"
+          ]
+        },
+        {
+          "source": "./http",
+          "specifiers": [
+            "clearStoredSession",
+            "getStoredUser",
+            "httpRequest",
+            "saveStoredSession"
+          ]
+        }
+      ],
+      "exports": [
+        "getRoleLandingRoute",
+        "AuthProvider",
+        "useAuth",
+        "RequireRole"
+      ],
+      "totalLines": 144,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/lib/format.js": {
+      "filePath": "frontend/src/lib/format.js",
+      "contentHash": "8b4325d4d3c2e3ffe3c13a119d5d6fae8615f23bd4bb7b1e3321d6ee1977b33b",
+      "functions": [
+        {
+          "name": "formatCurrency",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "formatDate",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "formatDateTime",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "localIsoDateDaysAgo",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "normalizeList",
+          "params": [
+            "payload"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "normalizePage",
+          "params": [
+            "payload"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "extractErrorMessage",
+          "params": [
+            "error"
+          ],
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "formatCurrency",
+        "formatDate",
+        "formatDateTime",
+        "localIsoDateDaysAgo",
+        "normalizeList",
+        "normalizePage",
+        "extractErrorMessage"
+      ],
+      "totalLines": 106,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/lib/http.js": {
+      "filePath": "frontend/src/lib/http.js",
+      "contentHash": "2697d76bc3d43b0b7b6515173d8608e654d745d7d4cb6ae1436d600125744d0b",
+      "functions": [
+        {
+          "name": "clearStoredSession",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "saveStoredSession",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "getStoredUser",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "refreshAccessToken",
+          "params": [],
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "parseResponseBody",
+          "params": [
+            "response",
+            "responseType"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "httpRequest",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 71
+        },
+        {
+          "name": "fetchAllPages",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [
+        {
+          "name": "HttpError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [
+        {
+          "source": "../utils/apiBase",
+          "specifiers": [
+            "buildApiUrl"
+          ]
+        },
+        {
+          "source": "./format",
+          "specifiers": [
+            "extractErrorMessage"
+          ]
+        }
+      ],
+      "exports": [
+        "AUTH_STORAGE_KEYS",
+        "clearStoredSession",
+        "saveStoredSession",
+        "getStoredUser",
+        "refreshAccessToken",
+        "HttpError",
+        "httpRequest",
+        "fetchAllPages"
+      ],
+      "totalLines": 204,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/main.jsx": {
+      "filePath": "frontend/src/main.jsx",
+      "contentHash": "466f5bdf2e3a180fc6988501b83a3310489baee0b1ba5ad1692b69ae530a067b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "StrictMode"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "createRoot"
+          ]
+        },
+        {
+          "source": "./index.css",
+          "specifiers": []
+        },
+        {
+          "source": "./App",
+          "specifiers": [
+            "App"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/CartPage.jsx": {
+      "filePath": "frontend/src/pages/CartPage.jsx",
+      "contentHash": "2545fc2007d3f824b187370c73746fa138ed1bf40ca54d5fbe1047a42a3b8563",
+      "functions": [
+        {
+          "name": "formatCardNumber",
+          "params": [
+            "raw"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "formatExpiry",
+          "params": [
+            "raw"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "getMissingProfileFields",
+          "params": [
+            "profile"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "CartPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 612
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowLeft",
+            "ArrowRight",
+            "CheckCircle2",
+            "Minus",
+            "Plus",
+            "Trash2"
+          ]
+        },
+        {
+          "source": "../components/Navbar",
+          "specifiers": [
+            "Navbar"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage",
+            "formatCurrency",
+            "formatDateTime"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 645,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/HomePage.jsx": {
+      "filePath": "frontend/src/pages/HomePage.jsx",
+      "contentHash": "4e32f876be076f9fdaf916fecc9ad4574bb6762b6a6e916d2b3f518ddc0b4791",
+      "functions": [
+        {
+          "name": "parsePage",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "getFiltersFromParams",
+          "params": [
+            "params"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "serializeFilters",
+          "params": [
+            "filters"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "buildParamsFromFilters",
+          "params": [
+            "filters"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "HomePage",
+          "params": [],
+          "exported": false,
+          "lineCount": 577
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowDown",
+            "Search",
+            "SlidersHorizontal",
+            "X"
+          ]
+        },
+        {
+          "source": "../components/Navbar",
+          "specifiers": [
+            "Navbar"
+          ]
+        },
+        {
+          "source": "../components/ShoeSlider",
+          "specifiers": [
+            "ShoeSlider"
+          ]
+        },
+        {
+          "source": "../components/SizePickerDialog",
+          "specifiers": [
+            "SizePickerDialog"
+          ]
+        },
+        {
+          "source": "../components/SneakerCard",
+          "specifiers": [
+            "SneakerCard"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage",
+            "normalizeList",
+            "normalizePage"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        },
+        {
+          "source": "../utils/sneakers",
+          "specifiers": [
+            "mapSneakerFromApi"
+          ]
+        },
+        {
+          "source": "../utils/wishlist",
+          "specifiers": [
+            "addToWishlist",
+            "fetchWishlistIds",
+            "removeFromWishlist"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 646,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/LoginPage.jsx": {
+      "filePath": "frontend/src/pages/LoginPage.jsx",
+      "contentHash": "aa26a3468f264ca5eeb41714e3d1469894405b061c922502fe6f7eaf5d7bf6ad",
+      "functions": [
+        {
+          "name": "LoginPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 104
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useLocation",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "getRoleLandingRoute",
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 114,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/OrdersPage.jsx": {
+      "filePath": "frontend/src/pages/OrdersPage.jsx",
+      "contentHash": "e7201e76d793ddfff2afcad48a166716a04e135f47ff470ef5edf736c030363f",
+      "functions": [
+        {
+          "name": "buildReturnStatusByItem",
+          "params": [
+            "order"
+          ],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "OrdersPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 282
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "RotateCcw",
+            "XCircle"
+          ]
+        },
+        {
+          "source": "../components/Navbar",
+          "specifiers": [
+            "Navbar"
+          ]
+        },
+        {
+          "source": "../components/ui/Dialog",
+          "specifiers": [
+            "ConfirmDialog"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage",
+            "formatCurrency",
+            "formatDateTime"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "fetchAllPages",
+            "httpRequest"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 332,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/ProductManagerDashboard.jsx": {
+      "filePath": "frontend/src/pages/ProductManagerDashboard.jsx",
+      "contentHash": "fd252e65d643c87a859f4ed01c08c95ebebaa3e13c484ce78d6174bd25e45bd9",
+      "functions": [
+        {
+          "name": "ProductManagerDashboard",
+          "params": [],
+          "exported": false,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Boxes",
+            "MessageSquare",
+            "Tags",
+            "Truck"
+          ]
+        },
+        {
+          "source": "../components/RoleDashboardLayout",
+          "specifiers": [
+            "RoleDashboardLayout"
+          ]
+        },
+        {
+          "source": "../components/manager/CategoryManagementTab",
+          "specifiers": [
+            "CategoryManagementTab"
+          ]
+        },
+        {
+          "source": "../components/manager/DeliveryManagementTab",
+          "specifiers": [
+            "DeliveryManagementTab"
+          ]
+        },
+        {
+          "source": "../components/manager/ProductManagementTab",
+          "specifiers": [
+            "ProductManagementTab"
+          ]
+        },
+        {
+          "source": "../components/manager/ReviewModerationTab",
+          "specifiers": [
+            "ReviewModerationTab"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/SalesManagerDashboard.jsx": {
+      "filePath": "frontend/src/pages/SalesManagerDashboard.jsx",
+      "contentHash": "a7809ca73e4f1fcd7c9da0407f610d720a9496aa7e9ad3620d888dbd866728ab",
+      "functions": [
+        {
+          "name": "SalesManagerDashboard",
+          "params": [],
+          "exported": false,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "BarChart3",
+            "FileText",
+            "Percent",
+            "RotateCcw"
+          ]
+        },
+        {
+          "source": "../components/RoleDashboardLayout",
+          "specifiers": [
+            "RoleDashboardLayout"
+          ]
+        },
+        {
+          "source": "../components/sales/InvoiceManagementTab",
+          "specifiers": [
+            "InvoiceManagementTab"
+          ]
+        },
+        {
+          "source": "../components/sales/PricingDiscountsTab",
+          "specifiers": [
+            "PricingDiscountsTab"
+          ]
+        },
+        {
+          "source": "../components/sales/ReturnRequestsTab",
+          "specifiers": [
+            "ReturnRequestsTab"
+          ]
+        },
+        {
+          "source": "../components/sales/RevenueProfitTab",
+          "specifiers": [
+            "RevenueProfitTab"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/SignupPage.jsx": {
+      "filePath": "frontend/src/pages/SignupPage.jsx",
+      "contentHash": "962fe1909f336598279b79b554568cd5d5128c79381a2f7b9140c27c72ddbf66",
+      "functions": [
+        {
+          "name": "SignupPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 175
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useLocation",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 185,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/SneakerDetail.jsx": {
+      "filePath": "frontend/src/pages/SneakerDetail.jsx",
+      "contentHash": "3dd5e32d88f2335453cafa36bda1a86c08e07210cc980b8b52ba5fd0dea92070",
+      "functions": [
+        {
+          "name": "StarRow",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "SneakerDetail",
+          "params": [],
+          "exported": false,
+          "lineCount": 551
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate",
+            "useParams"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowLeft",
+            "ChevronDown",
+            "Heart",
+            "Minus",
+            "Plus",
+            "ShoppingBag",
+            "Star"
+          ]
+        },
+        {
+          "source": "../components/Navbar",
+          "specifiers": [
+            "Navbar"
+          ]
+        },
+        {
+          "source": "../components/ReviewSubmissionForm",
+          "specifiers": [
+            "ReviewSubmissionForm"
+          ]
+        },
+        {
+          "source": "../components/SneakerCard",
+          "specifiers": [
+            "SneakerCard"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage",
+            "formatCurrency",
+            "formatDateTime",
+            "normalizeList"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "fetchAllPages",
+            "httpRequest"
+          ]
+        },
+        {
+          "source": "../utils/sneakers",
+          "specifiers": [
+            "mapSneakerFromApi"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 597,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/WishlistPage.jsx": {
+      "filePath": "frontend/src/pages/WishlistPage.jsx",
+      "contentHash": "cfbafcd6df6f4a61ff6f5002cb9cb3b0ffdc8dcbcc1d718adddc76ca9c32b4be",
+      "functions": [
+        {
+          "name": "WishlistPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 106
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../components/Navbar",
+          "specifiers": [
+            "Navbar"
+          ]
+        },
+        {
+          "source": "../components/SneakerCard",
+          "specifiers": [
+            "SneakerCard"
+          ]
+        },
+        {
+          "source": "../lib/auth",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "fetchAllPages"
+          ]
+        },
+        {
+          "source": "../utils/sneakers",
+          "specifiers": [
+            "mapSneakerFromApi"
+          ]
+        },
+        {
+          "source": "../utils/wishlist",
+          "specifiers": [
+            "removeFromWishlist"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/utils/apiBase.js": {
+      "filePath": "frontend/src/utils/apiBase.js",
+      "contentHash": "d9770405b3db3f8471008f29c2aa8771138c3f67dca8c8e674309e54653ef9fb",
+      "functions": [
+        {
+          "name": "inferDefaultApiBase",
+          "params": [],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "buildApiUrl",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "API_BASE_URL",
+        "buildApiUrl"
+      ],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/utils/cart.js": {
+      "filePath": "frontend/src/utils/cart.js",
+      "contentHash": "539210325683846bbcb2872e22ccddc6b4adc855f99ddc8000e1303a0501f4d6",
+      "functions": [
+        {
+          "name": "toCartPayload",
+          "params": [
+            "sneaker",
+            "sizeOption"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "getGuestCart",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "saveGuestCart",
+          "params": [
+            "items"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "clearGuestCart",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "entryKey",
+          "params": [
+            "productId",
+            "sizeId"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "addToGuestCart",
+          "params": [
+            "sneaker",
+            "sizeOption"
+          ],
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "updateGuestCartItem",
+          "params": [
+            "id",
+            "quantity"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "removeGuestCartItem",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "mergeGuestCartToServer",
+          "params": [],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "httpRequest"
+          ]
+        }
+      ],
+      "exports": [
+        "toCartPayload",
+        "getGuestCart",
+        "clearGuestCart",
+        "addToGuestCart",
+        "updateGuestCartItem",
+        "removeGuestCartItem",
+        "mergeGuestCartToServer"
+      ],
+      "totalLines": 162,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/utils/http.js": {
+      "filePath": "frontend/src/utils/http.js",
+      "contentHash": "0906dc928b181a60280bc50be236d5d6c6c9bfe0a4e06bed3aa03941bcb9bf2a",
+      "functions": [
+        {
+          "name": "getStoredRole",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getAuthHeaders",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "parseErrorMessage",
+          "params": [
+            "payload"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "fetchJson",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "extractApiError",
+          "params": [
+            "error"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./apiBase",
+          "specifiers": [
+            "API_BASE_URL"
+          ]
+        },
+        {
+          "source": "../lib/http",
+          "specifiers": [
+            "clearStoredSession",
+            "getStoredUser",
+            "httpRequest"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "extractErrorMessage"
+          ]
+        }
+      ],
+      "exports": [
+        "API_BASE_URL",
+        "clearStoredSession",
+        "getStoredUser",
+        "getStoredRole",
+        "getAuthHeaders",
+        "parseErrorMessage",
+        "fetchJson",
+        "extractApiError"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/utils/sneakers.js": {
+      "filePath": "frontend/src/utils/sneakers.js",
+      "contentHash": "58bcb75bc43427de5897044d42d5c90127cf1a3be7b9386300255049dc980033",
+      "functions": [
+        {
+          "name": "normalizePaginatedList",
+          "params": [
+            "payload"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "mapSneakerFromApi",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "normalizePaginatedList",
+        "mapSneakerFromApi"
+      ],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/utils/wishlist.js": {
+      "filePath": "frontend/src/utils/wishlist.js",
+      "contentHash": "aa85476e47f2abb44850c07ff0e691b085fbe7736929288b82a954c1609e22a5",
+      "functions": [
+        {
+          "name": "fetchWishlistIds",
+          "params": [
+            "token"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "addToWishlist",
+          "params": [
+            "sneakerId",
+            "token"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "removeFromWishlist",
+          "params": [
+            "sneakerId",
+            "token"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./http",
+          "specifiers": [
+            "fetchJson"
+          ]
+        }
+      ],
+      "exports": [
+        "fetchWishlistIds",
+        "addToWishlist",
+        "removeFromWishlist"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/tsconfig.app.json": {
+      "filePath": "frontend/tsconfig.app.json",
+      "contentHash": "c41bd884ff05b216733626bac4f96b4769c0b68b4fd8e427d870e36c3ea4d801",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/tsconfig.json": {
+      "filePath": "frontend/tsconfig.json",
+      "contentHash": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/tsconfig.node.json": {
+      "filePath": "frontend/tsconfig.node.json",
+      "contentHash": "bdb4503d84ab0c8db1aac605c500b37a6c9277405cd2b03745a5cbde29c3cde4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/vite.config.ts": {
+      "filePath": "frontend/vite.config.ts",
+      "contentHash": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

@@ -1,72 +1,105 @@
 import logging
+from decimal import Decimal, InvalidOperation
 
 from django.conf import settings
-from django.core.mail import send_mail
-from django.db import transaction
-from rest_framework import generics, filters, serializers, status
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
-from rest_framework.permissions import IsAuthenticated, AllowAny
-from rest_framework.response import Response
-from django.db.models import Q, ExpressionWrapper, F, DecimalField, Prefetch
+from django.core.mail import EmailMessage, get_connection
+from django.db import IntegrityError, transaction
+from django.db.models import DecimalField, ExpressionWrapper, F, Prefetch, ProtectedError, Q
 from django.db.models.functions import Coalesce
+from django.http import Http404
+from rest_framework import filters, generics, status
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.exceptions import ValidationError
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
 
-from .models import Brand, Category, Sneaker, SneakerImage, SneakerSize, Wishlist, Review
+from config.permissions import IsCustomer, IsProductManager, IsSalesManager
+from .models import Brand, Category, Review, Sneaker, SneakerImage, SneakerSize, Wishlist
+from .pricing import (
+    find_blocked_pricing_fields,
+    format_currency,
+    is_manager_user,
+)
 from .querysets import sneaker_detail_queryset, sneaker_summary_queryset
 from .serializers import (
-    BrandSerializer, CategorySerializer,
-    SneakerListSerializer, SneakerDetailSerializer,
-    WishlistSerializer, ReviewSerializer, SneakerSizeStockSerializer,
-    SneakerImageManageSerializer, SneakerPriceUpdateSerializer,
-    SneakerBatchDiscountSerializer, SneakerSizeCreateSerializer,
+    BrandSerializer,
+    CategorySerializer,
+    ReviewSerializer,
+    SneakerBatchDiscountSerializer,
+    SneakerDetailSerializer,
+    SneakerImageManageSerializer,
+    SneakerListSerializer,
+    SneakerPriceUpdateSerializer,
+    SneakerSizeCreateSerializer,
+    SneakerSizeStockSerializer,
+    WishlistSerializer,
 )
-from config.permissions import IsProductManager, IsSalesManager, IsCustomer
-
 
 logger = logging.getLogger(__name__)
-PRICING_FIELDS = {'price', 'original_price', 'cost_price', 'discount_percentage'}
+MAX_IMAGE_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
 
 
-def send_discount_email(customer_email, sneaker):
+def send_discount_email(customer_email, sneaker, connection=None):
+    new_price = format_currency(sneaker.discounted_price)
     subject = f'Discount on {sneaker.name}'
     body = (
         f'Good news from SoleVault.\n\n'
         f'{sneaker.brand.name} {sneaker.name} now has a '
         f'{sneaker.discount_percentage}% discount. '
-        f'The new price is ${sneaker.discounted_price}.\n\n'
+        f'The new price is {new_price}.\n\n'
         f'SoleVault'
     )
-    send_mail(
-        subject,
-        body,
-        settings.DEFAULT_FROM_EMAIL,
-        [customer_email],
-        fail_silently=False,
+    message = EmailMessage(
+        subject=subject,
+        body=body,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        to=[customer_email],
+        connection=connection,
     )
+    message.send(fail_silently=False)
 
 
-def notify_discount_watchers(sneaker):
-    if not sneaker.discount_percentage or sneaker.discount_percentage <= 0:
+def notify_discount_watchers(sneaker, connection=None):
+    if (
+        sneaker.price is None
+        or not sneaker.discount_percentage
+        or sneaker.discount_percentage <= 0
+    ):
         return {'notification_count': 0, 'failed_notification_count': 0}
 
-    wishlist_items = (
+    wishlist_items = list(
         Wishlist.objects.filter(sneaker=sneaker)
         .select_related('customer')
         .exclude(customer__email='')
     )
+    if not wishlist_items:
+        return {'notification_count': 0, 'failed_notification_count': 0}
+
     notified = 0
     failed = 0
-    for item in wishlist_items:
-        try:
-            send_discount_email(item.customer.email, sneaker)
-            notified += 1
-        except Exception:
-            failed += 1
-            logger.exception(
-                'Discount notification failed for sneaker %s and customer %s',
-                sneaker.id,
-                item.customer_id,
-            )
+    own_connection = connection is None
+    if own_connection:
+        connection = get_connection(fail_silently=False)
+
+    try:
+        for item in wishlist_items:
+            try:
+                send_discount_email(item.customer.email, sneaker, connection=connection)
+                notified += 1
+            except Exception:
+                failed += 1
+                logger.exception(
+                    'Discount notification failed for sneaker %s and customer %s',
+                    sneaker.id,
+                    item.customer_id,
+                )
+    finally:
+        if own_connection:
+            try:
+                connection.close()
+            except Exception:
+                pass
 
     return {'notification_count': notified, 'failed_notification_count': failed}
 
@@ -74,7 +107,9 @@ def notify_discount_watchers(sneaker):
 def ensure_primary_image(sneaker, preferred_image_id=None):
     """
     Enforce "at most one primary" and keep one primary when images exist.
+    Locks the sneaker row inside the caller's transaction to prevent races.
     """
+    Sneaker.objects.select_for_update().filter(pk=sneaker.pk).exists()
     images = sneaker.images.order_by('order', 'id')
     if not images.exists():
         return
@@ -92,6 +127,26 @@ def ensure_primary_image(sneaker, preferred_image_id=None):
     first_image = images.first()
     images.exclude(id=first_image.id).update(is_primary=False)
     images.filter(id=first_image.id).update(is_primary=True)
+
+
+def _parse_int_list(raw_values, param_name):
+    parsed = []
+    for raw in raw_values:
+        try:
+            value = int(raw)
+        except (TypeError, ValueError):
+            raise ValidationError({param_name: f'Invalid integer value "{raw}".'})
+        parsed.append(value)
+    return parsed
+
+
+def _parse_decimal_param(raw, param_name):
+    if raw is None or raw == '':
+        return None
+    try:
+        return Decimal(str(raw))
+    except (InvalidOperation, TypeError, ValueError):
+        raise ValidationError({param_name: f'Invalid numeric value "{raw}".'})
 
 
 # ─── Brands ───────────────────────────────────────────────────────────────────
@@ -114,6 +169,17 @@ class BrandDetailView(generics.RetrieveUpdateDestroyAPIView):
         if self.request.method == 'GET':
             return [AllowAny()]
         return [IsProductManager()]
+
+    def destroy(self, request, *args, **kwargs):
+        instance = self.get_object()
+        try:
+            instance.delete()
+        except ProtectedError:
+            return Response(
+                {'detail': 'Cannot delete this brand while sneakers are still assigned to it.'},
+                status=status.HTTP_409_CONFLICT,
+            )
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 # ─── Categories ───────────────────────────────────────────────────────────────
@@ -148,48 +214,41 @@ class SneakerListView(generics.ListAPIView):
     serializer_class = SneakerListSerializer
     permission_classes = [AllowAny]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
-    # DRF SearchFilter defaults to case-insensitive substring (__icontains).
-    # Including brand__name and category__name means typing "n" matches Nike,
-    # "a" matches Adidas, "run" matches Running category, etc.
     search_fields = ['name', 'description', 'sku', 'model_number', 'brand__name', 'category__name']
-    ordering_fields = ['effective_price', 'popularity_score']
+    ordering_fields = ['effective_price', 'price', 'popularity_score', 'created_at']
     ordering = ['-popularity_score']
 
     def get_queryset(self):
         qs = sneaker_summary_queryset(Sneaker.objects.select_related('brand', 'category'))
         qs = qs.annotate(
             effective_price=ExpressionWrapper(
-                F('price') * (1 - Coalesce(F('discount_percentage'), 0) / 100.0),
+                F('price') * (Decimal('1.00') - Coalesce(F('discount_percentage'), Decimal('0.00')) / Decimal('100.00')),
                 output_field=DecimalField(max_digits=10, decimal_places=2),
             )
         )
 
         include_inactive = self.request.query_params.get('include_inactive') == 'true'
-        user = self.request.user
-        if not (
-            include_inactive
-            and getattr(user, 'is_authenticated', False)
-            and getattr(user, 'role', None) in {'product_manager', 'sales_manager'}
-        ):
+        if not (include_inactive and is_manager_user(self.request.user)):
             qs = qs.filter(is_active=True)
 
-        brand_ids = self.request.query_params.getlist('brand')
-        category_ids = self.request.query_params.getlist('category')
+        brand_ids = _parse_int_list(self.request.query_params.getlist('brand'), 'brand')
+        category_ids = _parse_int_list(self.request.query_params.getlist('category'), 'category')
         size_filters = self.request.query_params.getlist('size')
-        min_price = self.request.query_params.get('min_price')
-        max_price = self.request.query_params.get('max_price')
+        min_price = _parse_decimal_param(self.request.query_params.get('min_price'), 'min_price')
+        max_price = _parse_decimal_param(self.request.query_params.get('max_price'), 'max_price')
         featured = self.request.query_params.get('featured')
 
         if brand_ids:
             qs = qs.filter(brand_id__in=brand_ids)
         if category_ids:
             qs = qs.filter(category_id__in=category_ids)
-        if min_price:
-            qs = qs.filter(price__gte=min_price)
-        if max_price:
-            qs = qs.filter(price__lte=max_price)
+        if min_price is not None:
+            qs = qs.filter(effective_price__gte=min_price)
+        if max_price is not None:
+            qs = qs.filter(effective_price__lte=max_price)
         if featured == 'true':
             qs = qs.filter(is_featured=True)
+
         if size_filters:
             size_query = Q()
             for raw_size in size_filters:
@@ -205,9 +264,9 @@ class SneakerListView(generics.ListAPIView):
                     sizes__size=size_value,
                 )
             if size_query:
-                qs = qs.filter(size_query)
+                qs = qs.filter(size_query).distinct()
 
-        return qs.distinct()
+        return qs
 
 
 class SneakerSizeOptionsView(generics.GenericAPIView):
@@ -229,18 +288,19 @@ class SneakerSizeOptionsView(generics.GenericAPIView):
 
 class SneakerDetailView(generics.RetrieveUpdateDestroyAPIView):
     """
-    GET    /api/products/sneakers/<id>/    — anyone
+    GET    /api/products/sneakers/<id>/    — anyone (active only unless manager)
     PATCH  /api/products/sneakers/<id>/   — product manager
     DELETE /api/products/sneakers/<id>/   — product manager
     """
-    queryset = sneaker_detail_queryset(
-        Sneaker.objects.select_related('brand', 'category').prefetch_related(
-            'sizes', 'images'
-        )
-    )
+    serializer_class = SneakerDetailSerializer
 
-    def get_serializer_class(self):
-        return SneakerDetailSerializer
+    def get_queryset(self):
+        qs = sneaker_detail_queryset(
+            Sneaker.objects.select_related('brand', 'category').prefetch_related('sizes', 'images')
+        )
+        if not is_manager_user(self.request.user):
+            qs = qs.filter(is_active=True)
+        return qs
 
     def get_permissions(self):
         if self.request.method == 'GET':
@@ -248,8 +308,7 @@ class SneakerDetailView(generics.RetrieveUpdateDestroyAPIView):
         return [IsProductManager()]
 
     def update(self, request, *args, **kwargs):
-        incoming_fields = set(request.data.keys())
-        blocked_fields = sorted(PRICING_FIELDS.intersection(incoming_fields))
+        blocked_fields = find_blocked_pricing_fields(request.data, allow_cost_price=False)
         if blocked_fields:
             return Response(
                 {
@@ -264,8 +323,7 @@ class SneakerDetailView(generics.RetrieveUpdateDestroyAPIView):
 
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
-        # Increment view counter without triggering updated_at change
-        Sneaker.objects.filter(pk=instance.pk).update(view_count=instance.view_count + 1)
+        Sneaker.objects.filter(pk=instance.pk).update(view_count=F('view_count') + 1)
         serializer = self.get_serializer(instance)
         return Response(serializer.data)
 
@@ -274,21 +332,34 @@ class SneakerDetailView(generics.RetrieveUpdateDestroyAPIView):
         if not instance.is_active:
             return Response(status=status.HTTP_204_NO_CONTENT)
         instance.is_active = False
-        instance.save(update_fields=['is_active'])
+        instance.save(update_fields=['is_active', 'updated_at'])
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class SneakerCreateView(generics.CreateAPIView):
     """
     POST /api/products/sneakers/create/
-    Product managers only.
+    Product managers only. Retail pricing fields are owned by sales managers.
     """
     queryset = Sneaker.objects.all()
     serializer_class = SneakerDetailSerializer
     permission_classes = [IsProductManager]
 
+    def create(self, request, *args, **kwargs):
+        blocked_fields = find_blocked_pricing_fields(request.data, allow_cost_price=True)
+        if blocked_fields:
+            return Response(
+                {
+                    'detail': (
+                        'Product managers cannot set retail pricing fields. '
+                        f'Blocked: {", ".join(blocked_fields)}.'
+                    )
+                },
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        return super().create(request, *args, **kwargs)
 
-# Updates stock for a single sneaker-size row.
+
 class SneakerSizeStockUpdateView(generics.UpdateAPIView):
     queryset = SneakerSize.objects.select_related('sneaker')
     serializer_class = SneakerSizeStockSerializer
@@ -309,10 +380,14 @@ class SneakerImageCreateView(generics.CreateAPIView):
     parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     def perform_create(self, serializer):
+        uploaded = self.request.FILES.get('image')
+        if uploaded is not None and uploaded.size > MAX_IMAGE_UPLOAD_BYTES:
+            raise ValidationError({'image': 'Image file size cannot exceed 5 MB.'})
+
         try:
             sneaker = Sneaker.objects.get(pk=self.kwargs['pk'])
         except Sneaker.DoesNotExist:
-            raise serializers.ValidationError({'detail': 'Sneaker not found.'})
+            raise Http404('Sneaker not found.')
 
         with transaction.atomic():
             image = serializer.save(sneaker=sneaker)
@@ -351,15 +426,21 @@ def set_sneaker_price(request, pk):
     Sales managers only.
     """
     try:
-        sneaker = Sneaker.objects.get(pk=pk)
+        sneaker = (
+            sneaker_detail_queryset(
+                Sneaker.objects.select_related('brand', 'category').prefetch_related('sizes', 'images')
+            )
+            .get(pk=pk)
+        )
     except Sneaker.DoesNotExist:
-        return Response({'detail': 'Not found.'}, status=404)
+        return Response({'detail': 'Not found.'}, status=status.HTTP_404_NOT_FOUND)
 
     serializer = SneakerPriceUpdateSerializer(data=request.data)
     if not serializer.is_valid():
-        return Response(serializer.errors, status=400)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     validated = serializer.validated_data
+    previous_discount = sneaker.discount_percentage or Decimal('0.00')
     update_fields = []
 
     if 'price' in validated:
@@ -370,10 +451,16 @@ def set_sneaker_price(request, pk):
         update_fields.append('discount_percentage')
 
     if update_fields:
+        update_fields.append('updated_at')
         sneaker.save(update_fields=update_fields)
 
     notification_summary = {'notification_count': 0, 'failed_notification_count': 0}
-    if 'discount_percentage' in validated and sneaker.discount_percentage > 0:
+    if (
+        'discount_percentage' in validated
+        and sneaker.price is not None
+        and sneaker.discount_percentage > 0
+        and sneaker.discount_percentage >= previous_discount
+    ):
         notification_summary = notify_discount_watchers(sneaker)
 
     response_data = SneakerDetailSerializer(sneaker, context={'request': request}).data
@@ -391,35 +478,47 @@ def batch_discount_sneakers(request):
     """
     serializer = SneakerBatchDiscountSerializer(data=request.data)
     if not serializer.is_valid():
-        return Response(serializer.errors, status=400)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     product_ids = serializer.validated_data['product_ids']
     discount_percentage = serializer.validated_data['discount_percentage']
-    sneakers = list(
-        sneaker_summary_queryset(
-            Sneaker.objects.filter(id__in=product_ids).select_related('brand', 'category')
-        )
-    )
 
-    found_ids = {sneaker.id for sneaker in sneakers}
-    missing_ids = [product_id for product_id in product_ids if product_id not in found_ids]
-    if missing_ids:
-        return Response(
-            {'product_ids': [f'Unknown product id(s): {", ".join(map(str, missing_ids))}.']},
-            status=400,
+    with transaction.atomic():
+        sneakers = list(
+            sneaker_summary_queryset(
+                Sneaker.objects.filter(id__in=product_ids).select_related('brand', 'category')
+            )
         )
+        found_ids = {sneaker.id for sneaker in sneakers}
+        missing_ids = [product_id for product_id in product_ids if product_id not in found_ids]
+        if missing_ids:
+            return Response(
+                {'product_ids': [f'Unknown product id(s): {", ".join(map(str, missing_ids))}.']},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
-    for sneaker in sneakers:
-        sneaker.discount_percentage = discount_percentage
-        sneaker.save(update_fields=['discount_percentage'])
+        Sneaker.objects.filter(id__in=product_ids).update(
+            discount_percentage=discount_percentage
+        )
+        for sneaker in sneakers:
+            sneaker.discount_percentage = discount_percentage
 
     notification_count = 0
     failed_notification_count = 0
     if discount_percentage > 0:
-        for sneaker in sneakers:
-            summary = notify_discount_watchers(sneaker)
-            notification_count += summary['notification_count']
-            failed_notification_count += summary['failed_notification_count']
+        connection = get_connection(fail_silently=False)
+        try:
+            for sneaker in sneakers:
+                if sneaker.price is None:
+                    continue
+                summary = notify_discount_watchers(sneaker, connection=connection)
+                notification_count += summary['notification_count']
+                failed_notification_count += summary['failed_notification_count']
+        finally:
+            try:
+                connection.close()
+            except Exception:
+                pass
 
     return Response({
         'updated_count': len(sneakers),
@@ -453,12 +552,23 @@ class WishlistView(generics.ListCreateAPIView):
             )
         )
 
-    def perform_create(self, serializer):
-        serializer.save(customer=self.request.user)
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            with transaction.atomic():
+                serializer.save(customer=request.user)
+        except IntegrityError:
+            return Response(
+                {'detail': 'This sneaker is already in your wishlist.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
 
 
 @api_view(['DELETE'])
-@permission_classes([IsAuthenticated])
+@permission_classes([IsCustomer])
 def wishlist_remove(request, pk):
     """
     DELETE /api/products/wishlist/<sneaker_pk>/
@@ -468,7 +578,7 @@ def wishlist_remove(request, pk):
         item.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
     except Wishlist.DoesNotExist:
-        return Response({'detail': 'Not in wishlist.'}, status=404)
+        return Response({'detail': 'Not in wishlist.'}, status=status.HTTP_404_NOT_FOUND)
 
 
 # ─── Reviews ──────────────────────────────────────────────────────────────────
@@ -485,10 +595,10 @@ class ReviewListView(generics.ListAPIView):
         return (
             Review.objects.filter(
                 sneaker_id=self.kwargs['pk'],
-                status='approved'
+                status='approved',
             )
             .exclude(comment='')
-            .select_related('customer')
+            .select_related('customer', 'sneaker')
             .order_by('-created_at')
         )
 
@@ -496,17 +606,16 @@ class ReviewListView(generics.ListAPIView):
 class ReviewCreateView(generics.CreateAPIView):
     """
     POST /api/products/sneakers/<pk>/reviews/create/
-    Customers only. Reviews are created as pending and require
-    product-manager moderation before they become public.
+    Customers only. Reviews with comments require product-manager approval.
     """
     serializer_class = ReviewSerializer
     permission_classes = [IsCustomer]
 
     def create(self, request, *args, **kwargs):
         try:
-            sneaker = Sneaker.objects.get(pk=self.kwargs['pk'])
+            sneaker = Sneaker.objects.get(pk=self.kwargs['pk'], is_active=True)
         except Sneaker.DoesNotExist:
-            return Response({'detail': 'Sneaker not found.'}, status=404)
+            return Response({'detail': 'Sneaker not found.'}, status=status.HTTP_404_NOT_FOUND)
 
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -543,7 +652,6 @@ class ReviewCreateView(generics.CreateAPIView):
         )
 
 
-# Lists all pending reviews for product manager moderation.
 class PendingReviewListView(generics.ListAPIView):
     serializer_class = ReviewSerializer
     permission_classes = [IsProductManager]
@@ -575,10 +683,6 @@ class ReviewManagementListView(generics.ListAPIView):
 
 
 class ReviewDeleteView(generics.DestroyAPIView):
-    """
-    DELETE /api/products/reviews/<pk>/
-    Product managers can hard-delete any review.
-    """
     queryset = Review.objects.all()
     serializer_class = ReviewSerializer
     permission_classes = [IsProductManager]
@@ -588,10 +692,6 @@ class ReviewDeleteView(generics.DestroyAPIView):
 @api_view(['DELETE'])
 @permission_classes([IsProductManager])
 def clear_rejected_reviews(request):
-    """
-    DELETE /api/products/reviews/rejected/clear/
-    Removes all rejected reviews and returns deleted count.
-    """
     deleted_count, _ = Review.objects.filter(status='rejected').delete()
     return Response({'deleted_count': deleted_count})
 
@@ -599,20 +699,18 @@ def clear_rejected_reviews(request):
 @api_view(['PATCH'])
 @permission_classes([IsProductManager])
 def moderate_review(request, pk):
-    """
-    PATCH /api/products/reviews/<pk>/moderate/
-    Body: { status: "approved" | "rejected" }
-    Product managers only.
-    """
     try:
-        review = Review.objects.get(pk=pk)
+        review = Review.objects.select_related('customer', 'sneaker').get(pk=pk)
     except Review.DoesNotExist:
-        return Response({'detail': 'Not found.'}, status=404)
+        return Response({'detail': 'Not found.'}, status=status.HTTP_404_NOT_FOUND)
 
     new_status = request.data.get('status')
     if new_status not in ('pending', 'approved', 'rejected'):
-        return Response({'detail': 'Status must be pending, approved, or rejected.'}, status=400)
+        return Response(
+            {'detail': 'Status must be pending, approved, or rejected.'},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
 
     review.status = new_status
-    review.save(update_fields=['status'])
+    review.save(update_fields=['status', 'updated_at'])
     return Response(ReviewSerializer(review).data)

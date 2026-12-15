@@ -9,6 +9,8 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.test import TransactionTestCase, override_settings
+from unittest import skipUnless
+from django.db import connection
 from django.utils import timezone
 from rest_framework.test import APIClient, APITestCase
 
@@ -758,6 +760,7 @@ class OrderRaceConditionTests(TransactionTestCase):
         # maximising the chance of a true race.
         self.barrier = threading.Barrier(2)
 
+    @skipUnless(connection.vendor == 'postgresql', 'Row-level select_for_update concurrency test requires PostgreSQL.')
     def test_concurrent_orders_cannot_oversell(self):
         """
         Two customers simultaneously ordering the last item:

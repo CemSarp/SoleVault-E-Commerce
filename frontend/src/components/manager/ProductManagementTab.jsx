@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
+import { formatCurrency } from "../../lib/format";
 import { API_BASE_URL, fetchJson, parseErrorMessage } from "../../utils/http";
 
 function normalizeList(payload) {
@@ -383,6 +384,7 @@ function ProductManagementTab({ accessToken }) {
         },
       });
 
+      let imageUploadFailed = false;
       if (addImageFiles.length > 0) {
         try {
           const primaryIndex =
@@ -396,14 +398,20 @@ function ProductManagementTab({ accessToken }) {
             startOrder: 0,
           });
         } catch (imageErr) {
-          setAddError(`Product created, but image upload failed: ${imageErr.message}`);
+          imageUploadFailed = true;
+          setError(`Product "${created.name}" created, but image upload failed: ${imageErr.message}`);
         }
       }
 
-      resetAddProductForm();
-      setShowAddForm(false);
-      await loadProducts(1, appliedSearch);
-      setPage(1);
+      if (!imageUploadFailed) {
+        resetAddProductForm();
+        setShowAddForm(false);
+      }
+      if (page === 1) {
+        await loadProducts(1, appliedSearch);
+      } else {
+        setPage(1);
+      }
     } catch (err) {
       setAddError(err.message || "Could not create product.");
     } finally {
@@ -884,7 +892,7 @@ function ProductManagementTab({ accessToken }) {
                   <td>{product.name}</td>
                   <td>{product.brand_name}</td>
                   <td>{product.sku}</td>
-                  <td>{product.price ?? "-"}</td>
+                  <td>{product.price != null ? formatCurrency(product.price) : "—"}</td>
                   <td>{product.total_stock}</td>
                   <td>
                     <span

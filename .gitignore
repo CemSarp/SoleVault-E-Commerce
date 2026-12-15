@@ -11,6 +11,8 @@ backend/venv/
 backend/.env
 backend/db.sqlite3
 backend/staticfiles/
+backend/media/invoices/
+backend/test-media/
 
 # ── Node / React ───────────────────────────────────────
 frontend/node_modules/
@@ -33,4 +35,7 @@ frontend/.vite/
 
 # ── Local assistant workspace ─────────────────────────────────
 .claude/
+.ua/.trash-*/
+.ua/tmp/
+.ua/intermediate/
 

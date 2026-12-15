@@ -1,10 +1,10 @@
-from django.db import transaction
 from django.core.exceptions import ObjectDoesNotExist
 from rest_framework import serializers
 from accounts.validators import get_customer_profile_errors
+from .domain import DomainError, place_order, validate_order_items_preview
 from .models import Order, OrderItem, Invoice, ReturnRequest, ReturnRequestItem
-from products.serializers import SneakerListSerializer, build_media_url
-from products.models import Sneaker, SneakerSize
+from products.pricing import build_media_url
+from products.serializers import SneakerListSerializer
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
@@ -64,89 +64,23 @@ class OrderCreateSerializer(serializers.ModelSerializer):
         return attrs
 
     def validate_items(self, items):
-        if not items:
-            raise serializers.ValidationError('Order must contain at least one item.')
+        try:
+            return validate_order_items_preview(items)
+        except DomainError as exc:
+            raise serializers.ValidationError(exc.detail)
 
-        for item in items:
-            try:
-                sneaker = Sneaker.objects.get(id=item['sneaker_id'])
-            except Sneaker.DoesNotExist:
-                raise serializers.ValidationError(f'Sneaker {item["sneaker_id"]} not found.')
-
-            if sneaker.price is None:
-                raise serializers.ValidationError(
-                    f'{sneaker.name} does not have a price set yet.'
-                )
-
-            try:
-                size = SneakerSize.objects.get(id=item['size_id'])
-            except SneakerSize.DoesNotExist:
-                raise serializers.ValidationError(f'Size {item["size_id"]} not found.')
-
-            if size.stock < item.get('quantity', 1):
-                raise serializers.ValidationError(
-                    f'Insufficient stock for {sneaker.name} size {size.size}.'
-                )
-
-        return items
-
-    @transaction.atomic
     def create(self, validated_data):
         items_data = validated_data.pop('items')
         customer = self.context['request'].user
-
-        order = Order.objects.create(
-            customer=customer,
-            status='processing',
-            **validated_data,
-        )
-
-        total = 0
-        for item_data in items_data:
-            sneaker = Sneaker.objects.get(id=item_data['sneaker_id'])
-            # select_for_update locks the row so concurrent requests queue up
-            # rather than both reading the same stock value simultaneously.
-            size = SneakerSize.objects.select_for_update().get(id=item_data['size_id'])
-            quantity = item_data.get('quantity', 1)
-
-            # Re-check stock after acquiring the lock — another request may
-            # have deducted stock between validate_items() and here.
-            if size.stock < quantity:
-                raise serializers.ValidationError(
-                    f'Insufficient stock for {sneaker.name} size {size.size}.'
-                )
-
-            price = sneaker.discounted_price or sneaker.price
-
-            OrderItem.objects.create(
-                order=order,
-                sneaker=sneaker,
-                size=size,
-                quantity=quantity,
-                unit_price=price
+        try:
+            return place_order(
+                customer=customer,
+                delivery_address=validated_data.get('delivery_address', ''),
+                credit_card_last4=validated_data.get('credit_card_last4', ''),
+                items_data=items_data,
             )
-
-            # Deduct stock
-            size.stock -= quantity
-            size.save()
-
-            # Increment popularity
-            sneaker.popularity_score += quantity
-            sneaker.save(update_fields=['popularity_score'])
-
-            total += price * quantity
-
-        order.total_price = total
-        order.save(update_fields=['total_price'])
-
-        # Auto-create invoice
-        import uuid
-        Invoice.objects.create(
-            order=order,
-            invoice_number=f'INV-{uuid.uuid4().hex[:8].upper()}'
-        )
-
-        return order
+        except DomainError as exc:
+            raise serializers.ValidationError(exc.detail)
 
 
 class OrderSerializer(serializers.ModelSerializer):

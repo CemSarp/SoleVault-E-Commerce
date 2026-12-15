@@ -1,69 +1,46 @@
 import { API_BASE_URL } from "./apiBase";
+import {
+  clearStoredSession,
+  getStoredUser,
+  httpRequest,
+} from "../lib/http";
+import { extractErrorMessage } from "../lib/format";
 
-export { API_BASE_URL };
-
-export function getStoredUser() {
-  const raw = localStorage.getItem("user");
-  if (!raw) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
+export { API_BASE_URL, clearStoredSession, getStoredUser };
 
 export function getStoredRole() {
   return localStorage.getItem("user_role") || getStoredUser()?.role || "";
 }
 
-export async function parseErrorMessage(response, fallbackMessage) {
-  try {
-    const payload = await response.json();
-    if (typeof payload?.detail === "string" && payload.detail.trim()) {
-      return payload.detail;
-    }
-    if (typeof payload === "object" && payload) {
-      const firstKey = Object.keys(payload)[0];
-      const value = payload[firstKey];
-      if (Array.isArray(value) && value.length) {
-        return `${firstKey}: ${value[0]}`;
-      }
-      if (typeof value === "string") {
-        return `${firstKey}: ${value}`;
-      }
-    }
-  } catch {
-    // Ignore parse failures and use fallback.
+export function getAuthHeaders(token = localStorage.getItem("access_token")) {
+  const headers = { "Content-Type": "application/json" };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
   }
-  return fallbackMessage;
+  return headers;
 }
 
-export async function fetchJson(path, { method = "GET", token, body, headers } = {}) {
-  const requestHeaders = {
-    ...(body ? { "Content-Type": "application/json" } : {}),
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...(headers || {}),
-  };
+export function parseErrorMessage(payload, fallback = "Something went wrong.") {
+  return extractErrorMessage({ payload }, fallback);
+}
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+export async function fetchJson(path, options = {}) {
+  const {
+    method = "GET",
+    body,
+    headers = {},
+    token,
+    signal,
+  } = options;
+  return httpRequest(path, {
     method,
-    headers: requestHeaders,
-    body: body ? JSON.stringify(body) : undefined,
+    body,
+    headers,
+    token,
+    signal,
   });
+}
 
-  if (!response.ok) {
-    const message = await parseErrorMessage(response, "Request failed.");
-    const error = new Error(message);
-    error.status = response.status;
-    throw error;
-  }
-
-  if (response.status === 204) {
-    return null;
-  }
-
-  return response.json();
+export function extractApiError(error, fallback = "Something went wrong.") {
+  return extractErrorMessage(error, fallback);
 }

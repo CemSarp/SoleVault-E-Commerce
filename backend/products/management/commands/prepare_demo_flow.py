@@ -291,7 +291,11 @@ class Command(BaseCommand):
         for sku, scenario in DEMO_ORDER_SCENARIOS.items():
             sneaker = products[sku]
             size = sneaker.sizes.get()
-            price = sneaker.discounted_price or sneaker.price
+            price = (
+                sneaker.discounted_price
+                if sneaker.discounted_price is not None
+                else sneaker.price
+            )
             created_at = now - timedelta(days=scenario['created_days_ago'])
             dispatched_at = None
             delivered_at = None

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { API_BASE_URL, fetchJson } from "../../utils/http";
+import { extractErrorMessage } from "../../lib/format";
+import { httpRequest } from "../../lib/http";
+import { fetchJson } from "../../utils/http";
 
 function normalizeList(payload) {
   if (Array.isArray(payload)) {
@@ -166,13 +168,10 @@ function InvoiceManagementTab({ accessToken }) {
     setDownloadingId(invoice.id);
     setError("");
     try {
-      const response = await fetch(`${API_BASE_URL}/api/orders/invoices/${invoice.id}/pdf/`, {
-        headers: { Authorization: `Bearer ${accessToken}` },
+      const blob = await httpRequest(`/api/orders/invoices/${invoice.id}/pdf/`, {
+        token: accessToken,
+        responseType: "blob",
       });
-      if (!response.ok) {
-        throw new Error("Could not download invoice PDF.");
-      }
-      const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -182,7 +181,7 @@ function InvoiceManagementTab({ accessToken }) {
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      setError(err.message || "Could not download invoice PDF.");
+      setError(extractErrorMessage(err, "Could not download invoice PDF."));
     } finally {
       setDownloadingId(null);
     }
@@ -193,25 +192,38 @@ function InvoiceManagementTab({ accessToken }) {
     if (invoice.order?.items) {
       return;
     }
-    setDetailLoadingId(invoice.id);
+    const targetId = invoice.id;
+    setDetailLoadingId(targetId);
     setError("");
     try {
       const order = await fetchJson(`/api/orders/${invoice.order?.id}/`, { token: accessToken });
-      setSelectedInvoice({ ...invoice, order });
+      setSelectedInvoice((current) =>
+        current && current.id === targetId ? { ...invoice, order } : current
+      );
     } catch (err) {
-      setError(err.message || "Could not load invoice detail.");
+      setError(extractErrorMessage(err, "Could not load invoice detail."));
     } finally {
-      setDetailLoadingId(null);
+      setDetailLoadingId((current) => (current === targetId ? null : current));
     }
   };
 
-  const printInvoice = (invoice) => {
+  const printInvoice = async (invoice) => {
+    let fullInvoice = invoice;
+    if (!invoice.order?.items && invoice.order?.id) {
+      try {
+        const order = await fetchJson(`/api/orders/${invoice.order.id}/`, { token: accessToken });
+        fullInvoice = { ...invoice, order };
+      } catch (err) {
+        setError(extractErrorMessage(err, "Could not load invoice line items for printing."));
+        return;
+      }
+    }
     const printWindow = window.open("", "_blank", "width=920,height=720");
     if (!printWindow) {
       setError("Could not open the print window.");
       return;
     }
-    printWindow.document.write(buildInvoicePrintHtml(invoice));
+    printWindow.document.write(buildInvoicePrintHtml(fullInvoice));
     printWindow.document.close();
     printWindow.focus();
     printWindow.print();

@@ -148,10 +148,8 @@ class Sneaker(models.Model):
 
     @property
     def discounted_price(self):
-        if self.price and self.discount_percentage:
-            discount = self.price * (self.discount_percentage / 100)
-            return round(self.price - discount, 2)
-        return self.price
+        from .pricing import calculate_discounted_price
+        return calculate_discounted_price(self.price, self.discount_percentage)
 
 
 class SneakerSize(models.Model):
