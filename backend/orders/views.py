@@ -1,17 +1,19 @@
 import logging
 from datetime import timedelta
 
+from django.core.signing import BadSignature, SignatureExpired, TimestampSigner
 from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.dateparse import parse_date
 from rest_framework import generics, status
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.exceptions import ValidationError
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
-from config.permissions import IsCustomer, IsProductManager, IsSalesManager
+from config.permissions import IsCustomer, IsCustomerOrGuest, IsProductManager, IsSalesManager
+from config.security import CheckoutThrottle, InvoicePdfThrottle
 from products.models import Sneaker, SneakerImage
 from products.pricing import is_manager_user
 from products.querysets import sneaker_summary_queryset
@@ -128,13 +130,32 @@ class OrderListView(generics.ListAPIView):
         return base_queryset.filter(customer=user)
 
 
+INVOICE_RECEIPT_SIGNER = TimestampSigner(salt='solevault-invoice-receipt')
+INVOICE_RECEIPT_MAX_AGE_SECONDS = 60 * 60 * 24  # 24 hours
+
+
+def sign_invoice_download_token(invoice_id):
+    return INVOICE_RECEIPT_SIGNER.sign(str(invoice_id))
+
+
+def verify_invoice_download_token(token, invoice_id):
+    if not token:
+        return False
+    try:
+        unsigned = INVOICE_RECEIPT_SIGNER.unsign(token, max_age=INVOICE_RECEIPT_MAX_AGE_SECONDS)
+    except (BadSignature, SignatureExpired):
+        return False
+    return unsigned == str(invoice_id)
+
+
 class OrderCreateView(generics.CreateAPIView):
     """
     POST /api/orders/create/
-    Customers only. Returns the full order plus invoice_number.
+    Customers and guests. Returns the full order plus invoice_number and a signed receipt token.
     """
     serializer_class = OrderCreateSerializer
-    permission_classes = [IsCustomer]
+    permission_classes = [IsCustomerOrGuest]
+    throttle_classes = [CheckoutThrottle]
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
@@ -143,9 +164,13 @@ class OrderCreateView(generics.CreateAPIView):
         order = optimized_order_queryset().get(pk=order.pk)
         data = OrderSerializer(order, context={'request': request}).data
         try:
+            data['invoice_id'] = order.invoice.id
             data['invoice_number'] = order.invoice.invoice_number
+            data['invoice_download_token'] = sign_invoice_download_token(order.invoice.id)
         except Exception:
+            data['invoice_id'] = None
             data['invoice_number'] = None
+            data['invoice_download_token'] = None
         try:
             email_invoice_pdf(order.invoice)
             data['invoice_email_sent'] = True
@@ -313,6 +338,8 @@ class InvoiceListView(generics.ListAPIView):
             'order__id',
             'order__customer_id',
             'order__customer__email',
+            'order__guest_name',
+            'order__guest_email',
             'order__status',
             'order__total_price',
             'order__delivery_address',
@@ -336,12 +363,30 @@ class InvoiceListView(generics.ListAPIView):
 
 
 @api_view(['GET'])
-@permission_classes([IsSalesManager])
+@permission_classes([AllowAny])
+@throttle_classes([InvoicePdfThrottle])
 def invoice_pdf(request, pk):
     """
     GET /api/orders/invoices/<pk>/pdf/
-    Sales managers download an invoice PDF (works on both local disk and read-only serverless).
+    Accessible to Sales Managers or callers presenting a valid signed receipt ?token=...
     """
+    token = (request.query_params.get('token') or '').strip()
+    is_sales_manager = bool(
+        request.user and request.user.is_authenticated and request.user.role == 'sales_manager'
+    )
+    has_valid_token = verify_invoice_download_token(token, pk)
+
+    if not is_sales_manager and not has_valid_token:
+        if not request.user or not request.user.is_authenticated:
+            return Response(
+                {'detail': 'Authentication credentials were not provided.'},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
+        return Response(
+            {'detail': 'You do not have permission to perform this action.'},
+            status=status.HTTP_403_FORBIDDEN,
+        )
+
     try:
         invoice = Invoice.objects.select_related('order__customer').get(pk=pk)
     except Invoice.DoesNotExist:

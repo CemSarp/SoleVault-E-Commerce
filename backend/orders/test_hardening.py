@@ -244,15 +244,16 @@ class BackendHardeningRegressionTests(APITestCase):
             pdf_bytes = get_invoice_pdf_bytes(order.invoice)
             self.assertTrue(pdf_bytes.startswith(b'%PDF-'))
 
-    def test_payment_rejects_non_numeric_card_and_expired_date(self):
-        self.client.force_authenticate(self.customer)
-        bad_card = self.client.post('/api/payments/verify/', {
-            'card_number': 'abcdefghijklmnop',
+    def test_payment_rejects_expired_date_and_allows_guest_demo_card(self):
+        self.client.force_authenticate(user=None)
+        demo_card = self.client.post('/api/payments/verify/', {
+            'card_number': '4242',
             'expiry_month': '12',
             'expiry_year': '29',
-            'cvv': '123',
+            'cvv': '1',
         }, format='json')
-        self.assertEqual(bad_card.status_code, 400)
+        self.assertEqual(demo_card.status_code, 200)
+        self.assertTrue(demo_card.data['approved'])
 
         expired = self.client.post('/api/payments/verify/', {
             'card_number': '4242424242424242',
@@ -261,3 +262,59 @@ class BackendHardeningRegressionTests(APITestCase):
             'cvv': '123',
         }, format='json')
         self.assertEqual(expired.status_code, 400)
+
+    def test_guest_checkout_creates_order_and_signed_invoice_pdf_download(self):
+        self.client.force_authenticate(user=None)
+        res = self.client.post('/api/orders/create/', {
+            'guest_name': 'Alex Runner',
+            'guest_email': 'alex.runner@example.com',
+            'delivery_address': '42 Track Lane, Istanbul 34000, Turkey',
+            'credit_card_last4': '4242',
+            'items': [{'sneaker_id': self.sneaker.id, 'size_id': self.size.id, 'quantity': 2}],
+        }, format='json')
+        self.assertEqual(res.status_code, 201)
+        self.assertTrue(res.data['is_guest'])
+        self.assertEqual(res.data['customer_email'], 'alex.runner@example.com')
+        invoice_id = res.data['invoice_id']
+        token = res.data['invoice_download_token']
+        self.assertTrue(invoice_id and token)
+
+        # Without token, anonymous access is denied
+        denied = self.client.get(f'/api/orders/invoices/{invoice_id}/pdf/')
+        self.assertEqual(denied.status_code, 401)
+
+        # With valid signed token, guest can download their PDF
+        allowed = self.client.get(f'/api/orders/invoices/{invoice_id}/pdf/?token={token}')
+        self.assertEqual(allowed.status_code, 200)
+        self.assertEqual(allowed['Content-Type'], 'application/pdf')
+        self.assertTrue(allowed.content.startswith(b'%PDF-'))
+
+        # Guest cannot exceed 10 pairs in one checkout (anti-stock-drain guard)
+        too_many = self.client.post('/api/orders/create/', {
+            'guest_name': 'Bot',
+            'guest_email': 'bot@example.com',
+            'delivery_address': '1 Bot Way',
+            'credit_card_last4': '0000',
+            'items': [{'sneaker_id': self.sneaker.id, 'size_id': self.size.id, 'quantity': 11}],
+        }, format='json')
+        self.assertEqual(too_many.status_code, 400)
+
+    def test_ip_abuse_protection_blocks_probes_and_static_ips(self):
+        from django.core.cache import cache
+        from django.test import override_settings
+
+        cache.clear()
+        with override_settings(IP_ABUSE_PROTECTION_ENABLED=True, BLOCKED_IPS=['203.0.113.55']):
+            blocked = self.client.get('/api/health/', HTTP_X_VERCEL_FORWARDED_FOR='203.0.113.55')
+            self.assertEqual(blocked.status_code, 403)
+
+            # 3 exploit probes from same IP trigger automatic temporary ban
+            for _ in range(3):
+                probe = self.client.get('/.env', HTTP_X_VERCEL_FORWARDED_FOR='198.51.100.77')
+                self.assertEqual(probe.status_code, 403)
+
+            # Subsequent normal request from that IP is now banned with Retry-After
+            banned = self.client.get('/api/health/', HTTP_X_VERCEL_FORWARDED_FOR='198.51.100.77')
+            self.assertEqual(banned.status_code, 403)
+            self.assertIn('Retry-After', banned)
+        cache.clear()

@@ -171,18 +171,18 @@ function RevenueProfitTab({ accessToken }) {
             ) : (
               <ResponsiveContainer width="100%" height={340}>
                 <LineChart data={chartData} margin={{ top: 16, right: 20, bottom: 4, left: 8 }}>
-                  <CartesianGrid stroke="rgba(239, 233, 222, 0.08)" vertical={false} />
+                  <CartesianGrid stroke="rgba(220, 210, 244, 0.1)" vertical={false} />
                   <XAxis
                     dataKey="date"
-                    stroke="#8a847a"
-                    tick={{ fontSize: 12, fontFamily: "IBM Plex Mono, monospace", fill: "#8a847a" }}
+                    stroke="#9c8eb4"
+                    tick={{ fontSize: 12, fontFamily: "JetBrains Mono, monospace", fill: "#9c8eb4" }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <YAxis
-                    stroke="#8a847a"
+                    stroke="#9c8eb4"
                     tickFormatter={(v) => `$${Number(v).toLocaleString()}`}
-                    tick={{ fontSize: 12, fontFamily: "IBM Plex Mono, monospace", fill: "#8a847a" }}
+                    tick={{ fontSize: 12, fontFamily: "JetBrains Mono, monospace", fill: "#9c8eb4" }}
                     axisLine={false}
                     tickLine={false}
                     width={72}
@@ -190,41 +190,41 @@ function RevenueProfitTab({ accessToken }) {
                   <Tooltip
                     formatter={(value, name) => [formatCurrency(value), name]}
                     contentStyle={{
-                      background: "#1c1a18",
-                      border: "1px solid rgba(239, 233, 222, 0.12)",
+                      background: "#2a1937",
+                      border: "1px solid rgba(220, 210, 244, 0.22)",
                       borderRadius: 10,
-                      color: "#efe9de",
+                      color: "#dcd2f4",
                       fontSize: 13,
                     }}
                   />
-                  <Legend wrapperStyle={{ fontSize: 13, color: "#aaa398" }} />
+                  <Legend wrapperStyle={{ fontSize: 13, color: "#bfb3d8" }} />
                   <Line
                     type="monotone"
                     dataKey="profitValue"
                     name="Net profit"
-                    stroke="#e05a2b"
+                    stroke="#dfff66"
                     strokeWidth={2.5}
                     dot={false}
-                    activeDot={{ r: 5, fill: "#e05a2b" }}
+                    activeDot={{ r: 5, fill: "#dfff66" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="revenueValue"
                     name="Revenue"
-                    stroke="#efe9de"
+                    stroke="#dcd2f4"
                     strokeWidth={2}
                     dot={false}
-                    activeDot={{ r: 4, fill: "#efe9de" }}
+                    activeDot={{ r: 4, fill: "#dcd2f4" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="refundValue"
                     name="Refunds"
-                    stroke="#8a847a"
+                    stroke="#9c8eb4"
                     strokeWidth={1.75}
                     strokeDasharray="4 4"
                     dot={false}
-                    activeDot={{ r: 4, fill: "#8a847a" }}
+                    activeDot={{ r: 4, fill: "#9c8eb4" }}
                   />
                 </LineChart>
               </ResponsiveContainer>

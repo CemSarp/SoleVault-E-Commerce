@@ -90,6 +90,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
+    'config.security.IPAbuseProtectionMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -258,8 +259,13 @@ REST_FRAMEWORK = {
         ]
     ),
     'DEFAULT_THROTTLE_RATES': {
-        'anon': os.getenv('DRF_THROTTLE_ANON', '120/minute'),
-        'user': os.getenv('DRF_THROTTLE_USER', '300/minute'),
+        'anon': os.getenv('DRF_THROTTLE_ANON', '90/minute'),
+        'user': os.getenv('DRF_THROTTLE_USER', '240/minute'),
+        'auth_login': os.getenv('DRF_THROTTLE_AUTH_LOGIN', '10/minute'),
+        'auth_register': os.getenv('DRF_THROTTLE_AUTH_REGISTER', '5/minute'),
+        'checkout': os.getenv('DRF_THROTTLE_CHECKOUT', '10/minute'),
+        'payment': os.getenv('DRF_THROTTLE_PAYMENT', '15/minute'),
+        'invoice_pdf': os.getenv('DRF_THROTTLE_INVOICE_PDF', '20/minute'),
     },
 }
 
@@ -298,6 +304,11 @@ if IS_VERCEL:
                 CORS_ALLOWED_ORIGINS.append(origin)
 
 # ─── Security (production defaults) ───────────────────────────────────────────
+
+BLOCKED_IPS = env_csv('BLOCKED_IPS', '')
+IP_ABUSE_PROTECTION_ENABLED = env_bool('IP_ABUSE_PROTECTION_ENABLED', not RUNNING_TESTS)
+DATA_UPLOAD_MAX_MEMORY_SIZE = env_int('DATA_UPLOAD_MAX_MEMORY_SIZE', 2 * 1024 * 1024)  # 2 MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = env_int('FILE_UPLOAD_MAX_MEMORY_SIZE', 2 * 1024 * 1024)  # 2 MB
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_HSTS_SECONDS = env_int(

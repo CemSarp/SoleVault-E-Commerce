@@ -4,7 +4,8 @@ from rest_framework.test import APITestCase
 
 class PaymentVerifyTests(APITestCase):
     """
-    Tests for POST /api/payments/verify/ (mock banking endpoint).
+    Tests for POST /api/payments/verify/ (mock demo payment endpoint).
+    Allows both guests and authenticated customers and validates card expiry only.
     """
 
     def setUp(self):
@@ -19,19 +20,20 @@ class PaymentVerifyTests(APITestCase):
         self.client.force_authenticate(self.customer)
 
         self.valid_payload = {
-            'card_number':  '4111111111111111',
+            'card_number': '4111111111111111',
             'expiry_month': '12',
-            'expiry_year':  '28',
-            'cvv':          '123',
-            'amount':       '150.00',
+            'expiry_year': '28',
+            'cvv': '123',
+            'amount': '150.00',
         }
 
-    # ── Authentication ──────────────────────────────────────────────────
+    # ── Guest & authenticated access ────────────────────────────────────
 
-    def test_unauthenticated_request_returns_401(self):
+    def test_guest_request_is_allowed(self):
         self.client.force_authenticate(user=None)
         response = self.client.post('/api/payments/verify/', self.valid_payload, format='json')
-        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.data['approved'])
 
     # ── Happy path ──────────────────────────────────────────────────────
 
@@ -55,54 +57,43 @@ class PaymentVerifyTests(APITestCase):
         self.assertEqual(response.data['last4'], '1111')
 
     def test_card_number_with_spaces_is_accepted(self):
-        """Spaces in the card number should be stripped before validation."""
         payload = {**self.valid_payload, 'card_number': '4111 1111 1111 1111'}
         response = self.client.post('/api/payments/verify/', payload, format='json')
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.data['approved'])
         self.assertEqual(response.data['last4'], '1111')
 
-    def test_minimum_length_card_accepted(self):
-        """13-digit card (minimum valid length) should be accepted."""
-        payload = {**self.valid_payload, 'card_number': '4111111111111'}
+    def test_demo_card_and_cvv_formats_are_accepted_when_expiry_valid(self):
+        payload = {
+            'card_number': '1234',
+            'expiry_month': '12',
+            'expiry_year': '29',
+            'cvv': '9',
+        }
+        response = self.client.post('/api/payments/verify/', payload, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.data['approved'])
+        self.assertEqual(response.data['last4'], '1234')
+
+    def test_four_digit_expiry_year_accepted(self):
+        payload = {**self.valid_payload, 'expiry_month': '06', 'expiry_year': '2030'}
         response = self.client.post('/api/payments/verify/', payload, format='json')
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.data['approved'])
 
-    def test_minimum_length_cvv_accepted(self):
-        """3-digit CVV (standard) should be accepted."""
-        payload = {**self.valid_payload, 'cvv': '123'}
-        response = self.client.post('/api/payments/verify/', payload, format='json')
-        self.assertEqual(response.status_code, 200)
+    # ── Expiry validation (authoritative) ───────────────────────────────
 
-    def test_four_digit_cvv_accepted(self):
-        """4-digit CVV (Amex style) should also be accepted."""
-        payload = {**self.valid_payload, 'cvv': '1234'}
-        response = self.client.post('/api/payments/verify/', payload, format='json')
-        self.assertEqual(response.status_code, 200)
-
-    # ── Card number edge cases ──────────────────────────────────────────
-
-    def test_card_number_too_short_rejected(self):
-        """Card numbers shorter than 13 digits are rejected."""
-        payload = {**self.valid_payload, 'card_number': '411111111111'}  # 12 digits
-        response = self.client.post('/api/payments/verify/', payload, format='json')
-        self.assertEqual(response.status_code, 400)
-        self.assertFalse(response.data['approved'])
-        self.assertIn('reason', response.data)
-
-    def test_empty_card_number_rejected(self):
-        payload = {**self.valid_payload, 'card_number': ''}
+    def test_expired_card_rejected(self):
+        payload = {**self.valid_payload, 'expiry_month': '01', 'expiry_year': '2020'}
         response = self.client.post('/api/payments/verify/', payload, format='json')
         self.assertEqual(response.status_code, 400)
         self.assertFalse(response.data['approved'])
 
-    def test_missing_card_number_rejected(self):
-        payload = {k: v for k, v in self.valid_payload.items() if k != 'card_number'}
+    def test_invalid_month_rejected(self):
+        payload = {**self.valid_payload, 'expiry_month': '13', 'expiry_year': '30'}
         response = self.client.post('/api/payments/verify/', payload, format='json')
         self.assertEqual(response.status_code, 400)
-
-    # ── Expiry edge cases ───────────────────────────────────────────────
+        self.assertFalse(response.data['approved'])
 
     def test_missing_expiry_month_rejected(self):
         payload = {**self.valid_payload, 'expiry_month': ''}
@@ -117,26 +108,9 @@ class PaymentVerifyTests(APITestCase):
         self.assertFalse(response.data['approved'])
 
     def test_missing_both_expiry_fields_rejected(self):
-        payload = {k: v for k, v in self.valid_payload.items()
-                   if k not in ('expiry_month', 'expiry_year')}
-        response = self.client.post('/api/payments/verify/', payload, format='json')
-        self.assertEqual(response.status_code, 400)
-
-    # ── CVV edge cases ──────────────────────────────────────────────────
-
-    def test_cvv_too_short_rejected(self):
-        """CVV shorter than 3 characters is rejected."""
-        payload = {**self.valid_payload, 'cvv': '12'}
-        response = self.client.post('/api/payments/verify/', payload, format='json')
-        self.assertEqual(response.status_code, 400)
-        self.assertFalse(response.data['approved'])
-
-    def test_empty_cvv_rejected(self):
-        payload = {**self.valid_payload, 'cvv': ''}
-        response = self.client.post('/api/payments/verify/', payload, format='json')
-        self.assertEqual(response.status_code, 400)
-
-    def test_missing_cvv_rejected(self):
-        payload = {k: v for k, v in self.valid_payload.items() if k != 'cvv'}
+        payload = {
+            k: v for k, v in self.valid_payload.items()
+            if k not in ('expiry_month', 'expiry_year')
+        }
         response = self.client.post('/api/payments/verify/', payload, format='json')
         self.assertEqual(response.status_code, 400)

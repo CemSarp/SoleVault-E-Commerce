@@ -70,7 +70,8 @@ def render_invoice_pdf_bytes(invoice):
     document.drawRightString(width - 0.75 * inch, y, f'Issued: {issued_at}')
 
     y -= 0.35 * inch
-    document.drawString(0.75 * inch, y, f'Customer: {order.customer.email}')
+    customer_label = order.customer_display_email or order.customer_display_name
+    document.drawString(0.75 * inch, y, f'Customer: {customer_label}')
     y -= 0.25 * inch
     document.drawString(0.75 * inch, y, f'Card: **** **** **** {order.credit_card_last4 or "----"}')
 
@@ -171,9 +172,12 @@ def email_invoice_pdf(invoice):
     """Render PDF in memory (and cache if writable) and attach bytes directly to email."""
     pdf_bytes = get_invoice_pdf_bytes(invoice)
     order = invoice.order
+    recipient_email = order.customer_display_email
+    if not recipient_email:
+        return False
     subject = f'Your SoleVault invoice {invoice.invoice_number}'
     body = (
-        f'Hi {order.customer.first_name or order.customer.username},\n\n'
+        f'Hi {order.customer_display_name},\n\n'
         f'Thank you for your SoleVault order #{order.id}. '
         'Your invoice PDF is attached.\n\n'
         'SoleVault'
@@ -182,7 +186,7 @@ def email_invoice_pdf(invoice):
         subject=subject,
         body=body,
         from_email=settings.DEFAULT_FROM_EMAIL,
-        to=[order.customer.email],
+        to=[recipient_email],
     )
     message.attach(f'{invoice.invoice_number}.pdf', pdf_bytes, 'application/pdf')
     message.send(fail_silently=False)

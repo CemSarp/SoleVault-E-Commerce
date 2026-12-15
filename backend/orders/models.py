@@ -22,8 +22,12 @@ class Order(models.Model):
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
-        related_name='orders'
+        related_name='orders',
+        null=True,
+        blank=True,
     )
+    guest_name = models.CharField(max_length=150, blank=True)
+    guest_email = models.EmailField(blank=True)
     status = models.CharField(
         max_length=20,
         choices=STATUS_CHOICES,
@@ -66,8 +70,20 @@ class Order(models.Model):
         db_table = 'orders'
         ordering = ['-created_at']
 
+    @property
+    def customer_display_email(self):
+        if self.customer_id and self.customer:
+            return self.customer.email
+        return self.guest_email or ''
+
+    @property
+    def customer_display_name(self):
+        if self.customer_id and self.customer:
+            return self.customer.first_name or self.customer.username or self.customer.email
+        return self.guest_name or 'Guest'
+
     def __str__(self):
-        return f'Order #{self.id} — {self.customer.email} ({self.status})'
+        return f'Order #{self.id} — {self.customer_display_email or "guest"} ({self.status})'
 
     def calculate_total(self):
         """Recalculate total from items. Call before saving."""

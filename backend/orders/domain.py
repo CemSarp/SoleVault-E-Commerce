@@ -147,12 +147,22 @@ def validate_order_items_preview(items_data):
 
 
 @transaction.atomic
-def place_order(*, customer, delivery_address, credit_card_last4, items_data):
+def place_order(
+    *,
+    customer,
+    delivery_address,
+    credit_card_last4,
+    items_data,
+    guest_name='',
+    guest_email='',
+):
     """
     Atomically lock sizes in sorted order, validate active/price/ownership/stock,
     deduct inventory, increment popularity via F(), create Order + OrderItems + Invoice.
     """
     lines = _normalize_order_lines(items_data)
+    if customer is None and sum(qty for _, _, qty in lines) > 10:
+        raise DomainError('Guest orders are limited to 10 total pairs per checkout.')
     sneaker_ids = sorted({s_id for s_id, _, _ in lines})
     size_ids = sorted({sz_id for _, sz_id, _ in lines})
 
@@ -184,9 +194,11 @@ def place_order(*, customer, delivery_address, credit_card_last4, items_data):
 
     order = Order.objects.create(
         customer=customer,
+        guest_name='' if customer else (guest_name or '').strip()[:150],
+        guest_email='' if customer else (guest_email or '').strip().lower(),
         status='processing',
         delivery_address=delivery_address,
-        credit_card_last4=credit_card_last4,
+        credit_card_last4=(credit_card_last4 or '')[:4],
     )
 
     total = Decimal('0.00')

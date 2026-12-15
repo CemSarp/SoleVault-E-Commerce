@@ -47,20 +47,29 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
 class OrderCreateSerializer(serializers.ModelSerializer):
     """
-    Used when a customer places an order.
+    Used when a customer or guest places an order.
     Validates stock, deducts inventory, and snapshots the current price.
     """
     items = serializers.ListField(child=serializers.DictField(), write_only=True)
+    guest_name = serializers.CharField(max_length=150, required=False, allow_blank=True)
+    guest_email = serializers.EmailField(required=False, allow_blank=True)
 
     class Meta:
         model = Order
-        fields = ['id', 'delivery_address', 'credit_card_last4', 'items']
+        fields = ['id', 'delivery_address', 'credit_card_last4', 'guest_name', 'guest_email', 'items']
 
     def validate(self, attrs):
-        customer = self.context['request'].user
-        profile_errors = get_customer_profile_errors(customer)
-        if profile_errors:
-            raise serializers.ValidationError(profile_errors)
+        user = self.context['request'].user
+        if user and user.is_authenticated:
+            profile_errors = get_customer_profile_errors(user)
+            if profile_errors:
+                raise serializers.ValidationError(profile_errors)
+        else:
+            guest_email = (attrs.get('guest_email') or '').strip()
+            if not guest_email:
+                raise serializers.ValidationError({'guest_email': 'Email address is required for guest checkout.'})
+            if not (attrs.get('delivery_address') or '').strip():
+                raise serializers.ValidationError({'delivery_address': 'Delivery address is required.'})
         return attrs
 
     def validate_items(self, items):
@@ -71,13 +80,16 @@ class OrderCreateSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         items_data = validated_data.pop('items')
-        customer = self.context['request'].user
+        user = self.context['request'].user
+        customer = user if (user and user.is_authenticated) else None
         try:
             return place_order(
                 customer=customer,
                 delivery_address=validated_data.get('delivery_address', ''),
                 credit_card_last4=validated_data.get('credit_card_last4', ''),
                 items_data=items_data,
+                guest_name=validated_data.get('guest_name', ''),
+                guest_email=validated_data.get('guest_email', ''),
             )
         except DomainError as exc:
             raise serializers.ValidationError(exc.detail)
@@ -85,7 +97,9 @@ class OrderCreateSerializer(serializers.ModelSerializer):
 
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True, read_only=True)
-    customer_email = serializers.CharField(source='customer.email', read_only=True)
+    customer_email = serializers.CharField(source='customer_display_email', read_only=True)
+    is_guest = serializers.SerializerMethodField()
+    invoice_id = serializers.SerializerMethodField()
     invoice_number = serializers.SerializerMethodField()
     delivery_id = serializers.SerializerMethodField()
     delivery_status = serializers.SerializerMethodField()
@@ -97,9 +111,9 @@ class OrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = [
-            'id', 'customer', 'customer_email', 'status',
+            'id', 'customer', 'customer_email', 'guest_name', 'is_guest', 'status',
             'total_price', 'delivery_address', 'credit_card_last4',
-            'invoice_number', 'delivery_id', 'delivery_status',
+            'invoice_id', 'invoice_number', 'delivery_id', 'delivery_status',
             'delivery_status_label', 'delivery_is_completed',
             'items', 'refund_requested_at', 'refund_approved_at', 'refund_amount',
             'tracking_number', 'dispatched_at', 'delivered_at', 'delivery_notes',
@@ -107,6 +121,15 @@ class OrderSerializer(serializers.ModelSerializer):
             'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'customer', 'total_price', 'created_at', 'updated_at']
+
+    def get_is_guest(self, obj):
+        return obj.customer_id is None
+
+    def get_invoice_id(self, obj):
+        try:
+            return obj.invoice.id
+        except ObjectDoesNotExist:
+            return None
 
     def get_invoice_number(self, obj):
         try:
@@ -166,12 +189,12 @@ class InvoiceSerializer(serializers.ModelSerializer):
 
 
 class InvoiceListOrderSerializer(serializers.ModelSerializer):
-    customer_email = serializers.CharField(source='customer.email', read_only=True)
+    customer_email = serializers.CharField(source='customer_display_email', read_only=True)
 
     class Meta:
         model = Order
         fields = [
-            'id', 'customer', 'customer_email', 'status',
+            'id', 'customer', 'customer_email', 'guest_name', 'status',
             'total_price', 'delivery_address', 'credit_card_last4',
             'created_at', 'updated_at',
         ]
