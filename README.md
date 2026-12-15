@@ -1,10 +1,10 @@
 # SoleVault — Full-Stack Sneaker E-Commerce Platform
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-solevault--e--commerce.vercel.app-e05a2b?style=for-the-badge&logo=vercel&logoColor=white)](https://solevault-e-commerce.vercel.app)
-[![Backend](https://img.shields.io/badge/Django_6_+_DRF-140_Tests_Passing-161513?style=for-the-badge&logo=django&logoColor=white)](#testing)
-[![Frontend](https://img.shields.io/badge/React_19_+_Vite-ESLint_Clean-161513?style=for-the-badge&logo=react&logoColor=white)](#tech-stack)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-solevault--e--commerce.vercel.app-2a1937?style=for-the-badge&logo=vercel&logoColor=dfff66)](https://solevault-e-commerce.vercel.app)
+[![Backend](https://img.shields.io/badge/Django_6_+_DRF-137_Tests_Passing-2a1937?style=for-the-badge&logo=django&logoColor=dcd2f4)](#testing)
+[![Frontend](https://img.shields.io/badge/React_19_+_Vite-ESLint_Clean-2a1937?style=for-the-badge&logo=react&logoColor=dfff66)](#tech-stack)
 
-**SoleVault** is a production-hardened, role-based sneaker e-commerce platform built with **Django 6 / Django REST Framework** and **React 19 / Vite**. Beyond a shopper-facing storefront with live US-size inventory, guest-to-user cart merging, wishlists, checkout, returns, and downloadable PDF invoices, SoleVault models a real retail organization with strict separation of duties between **Customers**, **Product Managers**, and **Sales Managers**.
+**SoleVault** is a production-hardened, role-based sneaker e-commerce platform built with **Django 6 / Django REST Framework** and **React 19 / Vite**. Beyond a sporty storefront with live US-size inventory, **no-account guest checkout**, an **interactive 3D payment card**, wishlists, returns, and instant downloadable PDF invoices, SoleVault models a real retail organization with strict separation of duties between **Customers**, **Product Managers**, and **Sales Managers**.
 
 ---
 
@@ -29,7 +29,7 @@ Use any of the pre-seeded demo accounts below to test every role end-to-end:
 ## Visual Tour
 
 ### Storefront & Featured Drop
-Editorial dark-mode showcase highlighting featured sneakers on studio pedestals, live search, sort, and brand/category navigation.
+Sport-lab dark-mode showcase in **Black Plum (`#2a1937`)**, **Haze Lavender (`#dcd2f4`)**, and **Acid Citron (`#dfff66`)** highlighting featured sneakers on studio pedestals with live search, sort, and brand/category navigation.
 
 ![SoleVault Storefront Hero](docs/screenshots/storefront-hero.png)
 
@@ -42,6 +42,11 @@ Browse 25+ sneakers with server-side search, brand & category filters, effective
 Per-size stock counts, full product specs (SKU, model number, colorway, warranty), verified-buyer review submission, and related brand recommendations.
 
 ![SoleVault Sneaker Detail](docs/screenshots/sneaker-detail.png)
+
+### Guest Checkout & Interactive 3D Payment Card
+Shoppers can check out without creating an account. Structured shipping inputs pair with a sticky order summary sidebar and a 3D animated card that mirrors typed details live, flips to the back on CVV focus, validates card expiry, and issues a signed one-click PDF invoice receipt.
+
+![SoleVault Checkout with Interactive 3D Card](docs/screenshots/checkout-3d-card.png)
 
 ### Catalog Console (Product Manager)
 Manage products, size-level stock inventory, categories, fulfillment delivery transitions (`Processing → In Transit → Delivered`), and customer review moderation—with retail pricing controls strictly isolated from catalog staff.
@@ -108,9 +113,10 @@ flowchart LR
 | **Backend — Commerce** | [`backend/orders/domain.py`](backend/orders/domain.py) | Single source of truth for atomic checkout (`place_order`), idempotent cancellation (`cancel_customer_order`), 30-day return requests (`create_customer_return_request`), refund approval & restocking (`transition_return_request`), delivery state transitions (`transition_delivery`), and bounded sales/profit reporting (`compute_sales_summary`). |
 | **Backend — Pricing & Media** | [`backend/products/pricing.py`](backend/products/pricing.py) | Canonical `Decimal` discount calculation, effective unit price resolution, currency formatting, absolute media URL construction, image URL validation, and pricing-field write guards for Product Managers. |
 | **Backend — Documents** | [`backend/orders/services.py`](backend/orders/services.py) | Lazy-imported ReportLab multi-page wrapped PDF invoice renderer (`render_invoice_pdf_bytes`) that caches to disk when writable and streams directly from memory on read-only serverless filesystems. |
+| **Backend — Security** | [`backend/config/security.py`](backend/config/security.py) | Scoped DRF rate limiting (`auth_login`, `auth_register`, `checkout`, `payment`, `invoice_pdf`), static `BLOCKED_IPS` CIDR blocklist, automatic temporary IP banning on repeated exploit probes / 429s / auth failures, 2 MB payload cap, and hardened response headers. |
 | **Frontend — Networking** | [`frontend/src/lib/http.js`](frontend/src/lib/http.js) | Unified HTTP client supporting JSON, `FormData`, `Blob` PDF downloads, `AbortSignal`, and single-flight JWT refresh on `401` responses. |
 | **Frontend — Auth & Routing** | [`frontend/src/lib/auth.jsx`](frontend/src/lib/auth.jsx) & [`frontend/src/App.jsx`](frontend/src/App.jsx) | React Context auth state (`AuthProvider`, `useAuth`, `RequireRole`), role-based route protection, and `React.lazy` code splitting for manager consoles. |
-| **Frontend — Design System** | [`frontend/src/index.css`](frontend/src/index.css) & [`frontend/src/components/ui/Dialog.jsx`](frontend/src/components/ui/Dialog.jsx) | Editorial Warm Charcoal (`#161513`) + Alabaster (`#efe9de`) + Ember Clay (`#e05a2b`) theme, studio stone pedestals with `mix-blend-mode: multiply`, Lucide icons, and accessible native `<dialog>` modals. |
+| **Frontend — Design System** | [`frontend/src/index.css`](frontend/src/index.css) & [`frontend/src/components/InteractiveCreditCard.jsx`](frontend/src/components/InteractiveCreditCard.jsx) | Sport-lab Black Plum (`#2a1937`) + Haze Lavender (`#dcd2f4`) + Acid Citron (`#dfff66`) palette, `Space Grotesk` + `DM Sans` + `JetBrains Mono` typography, studio stone pedestals with `mix-blend-mode: multiply`, accessible native `<dialog>` modals, and 3D flippable payment card. |
 
 ---
 
@@ -131,9 +137,9 @@ flowchart LR
 | **Catalog** | `GET/POST /api/products/sneakers/`, `GET/PATCH/DELETE /sneakers/:id/`, `POST /sneakers/bulk-discount/`, `GET /brands/`, `GET/POST/DELETE /categories/` | Effective-price filtering & sorting, server-side search, RBAC-gated `cost_price` and pricing writes |
 | **Reviews & Wishlist** | `GET/POST /api/products/sneakers/:id/reviews/`, `PATCH /reviews/:id/moderate/`, `GET/POST/DELETE /wishlist/` | Verified-buyer check, moderation workflow, discount email alerts |
 | **Cart** | `GET /api/cart/`, `POST /cart/add/`, `PATCH/DELETE /cart/items/:id/`, `POST /cart/merge/` | Guest session cart persisted and merged on login |
-| **Orders & Fulfillment** | `GET /api/orders/`, `POST /orders/create/`, `POST /orders/:id/cancel/`, `GET/POST /orders/:id/returns/`, `GET/PATCH /orders/returns/:id/`, `GET/PATCH /orders/deliveries/:id/` | Row-locked stock deduction, 30-day return window, restocking on refund approval |
-| **Invoices & Reports** | `GET /api/orders/invoices/`, `GET /orders/invoices/:id/pdf/`, `GET /orders/reports/sales-summary/` | Date-range validated PDF streaming & revenue/cost/profit series |
-| **Payments** | `POST /api/payments/process/` | Simulated card validation (13–19 digits, non-expired `MM/YY`, 3–4 digit CVV) |
+| **Orders & Fulfillment** | `GET /api/orders/`, `POST /orders/create/`, `POST /orders/:id/cancel/`, `GET/POST /orders/:id/returns/`, `GET/PATCH /orders/returns/:id/`, `GET/PATCH /orders/deliveries/:id/` | Guest & customer checkout, row-locked stock deduction, 10-pair guest cap, 30-day return window, restocking on refund approval |
+| **Invoices & Reports** | `GET /api/orders/invoices/`, `GET /orders/invoices/:id/pdf/`, `GET /orders/reports/sales-summary/` | Sales Manager & signed-token guest PDF streaming, date-range validated revenue/cost/profit series |
+| **Payments** | `POST /api/payments/verify/` | Guest-enabled demo payment check with server-side expiry (`MM/YY`) validation and scoped throttling |
 
 ---
 
