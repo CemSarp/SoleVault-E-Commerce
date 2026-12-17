@@ -318,3 +318,24 @@ class BackendHardeningRegressionTests(APITestCase):
             self.assertEqual(banned.status_code, 403)
             self.assertIn('Retry-After', banned)
         cache.clear()
+
+    def test_admin_login_bruteforce_triggers_ip_ban(self):
+        from django.core.cache import cache
+        from django.test import override_settings
+
+        cache.clear()
+        with override_settings(IP_ABUSE_PROTECTION_ENABLED=True):
+            attacker_ip = '198.51.100.88'
+            # 6 failed admin login POSTs (weight 2 each -> 12 strikes) trigger a temp ban
+            for _ in range(6):
+                res = self.client.post(
+                    '/admin/login/',
+                    {'username': 'admin', 'password': 'wrong-password'},
+                    HTTP_X_VERCEL_FORWARDED_FOR=attacker_ip,
+                )
+                self.assertIn(res.status_code, (200, 403))
+
+            banned = self.client.get('/admin/login/', HTTP_X_VERCEL_FORWARDED_FOR=attacker_ip)
+            self.assertEqual(banned.status_code, 403)
+            self.assertIn('Retry-After', banned)
+        cache.clear()

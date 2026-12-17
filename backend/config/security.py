@@ -147,6 +147,12 @@ class IPAbuseProtectionMiddleware:
                 record_ip_strike(client_ip, weight=2)
             elif response.status_code in (400, 401) and path_lower.startswith('/api/auth/login'):
                 record_ip_strike(client_ip, weight=2)
+            elif (
+                request.method == 'POST'
+                and path_lower.startswith('/admin/login')
+                and response.status_code != 302
+            ):
+                record_ip_strike(client_ip, weight=2)
 
         response.setdefault('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
         response.setdefault('X-Content-Type-Options', 'nosniff')

@@ -189,6 +189,7 @@ DEMO_SQLITE_MODE = (
     and DATABASES['default'].get('ENGINE') == 'django.db.backends.sqlite3'
     and not RUNNING_TESTS
 )
+DJANGO_ADMIN_ENABLED = env_bool('DJANGO_ADMIN_ENABLED', not DEMO_SQLITE_MODE)
 
 # ─── Custom User Model ────────────────────────────────────────────────────────
 
